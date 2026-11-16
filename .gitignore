@@ -1,0 +1,52 @@
+# Local Python environments and transient analysis
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+*.tmp
+*.bak
+*.swp
+
+# IDE/OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# New solver runs are not archived manuscript evidence
+runs/
+results/
+LATEST_RUN.txt
+
+# Unreviewed legacy configs and internal development documents
+configs/
+docs/
+manuscript/
+tests/
+
+# Generated numerical publication artifacts not selected for the release
+publication/reports/
+publication/tables/*.tex
+publication/figures/*.svg
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.out
+*.toc
+
+# Retained: publication/figures/*.png, publication/tables/*.csv,
+# evidence/original_24h/, src/, scripts/, data/p4/, data/external/

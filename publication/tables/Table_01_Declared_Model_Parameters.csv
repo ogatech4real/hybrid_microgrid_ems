@@ -1,0 +1,13 @@
+Subsystem,Parameter,Prescribed value
+PV,Nameplate and tilt,400 kW; 60 degrees
+PV model,PR / albedo,0.82 / 0.20
+Demand model,Assumed distribution losses,5 percent
+Battery,Capacity / max power,400 kWh / 120 kW
+Battery,SOC range / initial,0.20-0.90 / 0.50
+Battery,Charge / discharge efficiency,0.95 / 0.95
+Hydrogen,Tank capacity / initial,100 kg / 0 kg
+Hydrogen,LHV,33.33 kWh/kg
+Electrolyser,Power / efficiency,10-80 kW / 0.65
+Fuel cell,Power / efficiency,5-60 kW / 0.55
+Diesel,Power / linear fuel model,20-200 kW / 3 L/h + 0.22 L/kWh
+Experiment,Step / window / horizon,1 h / 24 h / 12 h

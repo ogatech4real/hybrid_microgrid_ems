@@ -1,0 +1,61 @@
+{
+  "status": "GATE4F_FORECAST_AWARE_PHYSICAL_CONSISTENCY_REPLAY",
+  "case_count": 36,
+  "strict_pass_by_policy": {
+    "deterministic": 4,
+    "fixed_2kg": 4,
+    "adaptive_release": 4
+  },
+  "admissible_triplets": 4,
+  "emergency_release_events": 8,
+  "stopped_cases": [
+    {
+      "stress": "load_plus_5pct",
+      "offset": 1200,
+      "policy": "fixed_2kg",
+      "failure": "{'step_index': 1223, 'message': 'Physical balance or forecast-reference model/plant mismatch'}"
+    },
+    {
+      "stress": "load_plus_5pct",
+      "offset": 1200,
+      "policy": "adaptive_release",
+      "failure": "{'step_index': 1223, 'message': 'Physical balance or forecast-reference model/plant mismatch'}"
+    },
+    {
+      "stress": "load_plus_5pct",
+      "offset": 3200,
+      "policy": "fixed_2kg",
+      "failure": "{'step_index': 3221, 'message': 'Physical balance or forecast-reference model/plant mismatch'}"
+    },
+    {
+      "stress": "load_plus_5pct",
+      "offset": 5200,
+      "policy": "deterministic",
+      "failure": ""
+    },
+    {
+      "stress": "load_plus_5pct",
+      "offset": 5200,
+      "policy": "adaptive_release",
+      "failure": "{'step_index': 5223, 'message': 'Physical balance or forecast-reference model/plant mismatch'}"
+    },
+    {
+      "stress": "pv_minus_5pct",
+      "offset": 3200,
+      "policy": "adaptive_release",
+      "failure": ""
+    }
+  ],
+  "forecast_design": "Ex-ante unstressed reference history forecast; scaled realised load/PV\u2014no future observations fed to optimiser",
+  "adaptive_max_reserve_kg": 1.107869166163817,
+  "forecast_mismatch_max_kw": 11.185239560394393,
+  "adaptive_history_warmed_steps": 210,
+  "forecast_reference_max_mismatch": 1.931362354490318e-07,
+  "forecast_induced_max_mismatch": 0.5295114697179992,
+  "gate4_closed": false,
+  "production_qualified": false,
+  "fuel_savings_claim_authorised": false,
+  "unchanged_plant": true,
+  "unchanged_solver_tolerances": true,
+  "caveat": "Forecast-reference model residual checked separately from realised forecast-induced state deviations. Same 36 synthetic cases. No production change, no fuel-saving claim."
+}

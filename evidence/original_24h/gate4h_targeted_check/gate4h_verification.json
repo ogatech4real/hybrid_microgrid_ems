@@ -1,0 +1,32 @@
+{
+  "status": "GATE4H_SHADOW_EL_FIRST_HOUR_REOPTIMIZATION_CHECK",
+  "case_count": 2,
+  "case_results": [
+    {
+      "policy": "fixed_2kg",
+      "status": "STOPPED_UNCERTIFIED",
+      "completed_steps": 23,
+      "failure": "{'step_index': 1223, 'message': 'Primary reliability MILP not certified optimal: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)'}",
+      "strict_pass": false,
+      "engineering_unserved_kwh": 31.732010755195226,
+      "el_clipping_kwh": 15.46364287108803
+    },
+    {
+      "policy": "adaptive_release",
+      "status": "STOPPED_UNCERTIFIED",
+      "completed_steps": 23,
+      "failure": "{'step_index': 1223, 'message': 'Primary reliability MILP not certified optimal: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)'}",
+      "strict_pass": false,
+      "engineering_unserved_kwh": 32.1515377129294,
+      "el_clipping_kwh": 22.095366184792617
+    }
+  ],
+  "both_strict_pass": false,
+  "production_controller_modified": false,
+  "physical_simulator_modified": false,
+  "solver_tolerances_modified": false,
+  "reserve_formula_modified": false,
+  "gate3_closed": true,
+  "gate4_closed": false,
+  "caveat": "A rejected/infeasible reoptimization is an experimental negative result, not a correction success. No full 36-case replay."
+}

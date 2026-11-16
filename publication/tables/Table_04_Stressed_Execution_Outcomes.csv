@@ -1,0 +1,7 @@
+Condition,Policy,Executed h,Completed runs,Strict runs,Unserved (kWh),EL clip (kWh)
+Demand +5%,DET,96,4,0,119.890,0.000
+Demand +5%,FIX,92,2,0,108.981,64.719
+Demand +5%,ADAPT,94,2,0,109.089,56.889
+PV -5%,DET,96,4,0,26.929,0.000
+PV -5%,FIX,96,4,0,25.898,10.190
+PV -5%,ADAPT,96,4,0,26.913,19.708

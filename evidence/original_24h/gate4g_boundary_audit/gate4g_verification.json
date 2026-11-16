@@ -1,0 +1,46 @@
+{
+  "status": "GATE4G_READ_ONLY_FIRST_REMAINING_STOP_AUDIT",
+  "case_count": 2,
+  "target_step": 1223,
+  "cases": [
+    {
+      "policy": "fixed_2kg",
+      "status": "STOPPED_UNCERTIFIED",
+      "completed_steps": 23,
+      "failure": "{'step_index': 1223, 'message': 'Physical balance or forecast-reference model/plant mismatch'}"
+    },
+    {
+      "policy": "adaptive_release",
+      "status": "STOPPED_UNCERTIFIED",
+      "completed_steps": 23,
+      "failure": "{'step_index': 1223, 'message': 'Physical balance or forecast-reference model/plant mismatch'}"
+    }
+  ],
+  "boundary_rows": 48,
+  "target_step_captured_by_policy": {
+    "fixed_2kg": true,
+    "adaptive_release": true
+  },
+  "failed_boundary_rows": [
+    {
+      "policy": "fixed_2kg",
+      "step_index": 1223,
+      "forecast_reference_mismatch": 0.19501950195019502,
+      "forecast_soc_residual": 0.0,
+      "forecast_h2_residual_kg": -0.19501950195019502
+    },
+    {
+      "policy": "adaptive_release",
+      "step_index": 1223,
+      "forecast_reference_mismatch": 0.19501950195019502,
+      "forecast_soc_residual": 0.0,
+      "forecast_h2_residual_kg": -0.19501950195019502
+    }
+  ],
+  "controller_modified": false,
+  "plant_modified": false,
+  "solver_tolerances_modified": false,
+  "reserve_formula_modified": false,
+  "gate4_closed": false,
+  "limitation": "Read-only capture of existing Gate4F execution, no correction or wider campaign."
+}

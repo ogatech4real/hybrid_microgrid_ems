@@ -1,0 +1,4 @@
+Condition,DET strict /4,FIX strict /4,ADAPT strict /4
+Nominal,4/4,4/4,4/4
+Demand +5%,0/4,0/4,0/4
+PV -5%,0/4,0/4,0/4

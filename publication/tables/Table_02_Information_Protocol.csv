@@ -1,0 +1,5 @@
+Stage,Planning information,Unavailable to decision
+Before dispatch,Prior executed state; past forecast errors; reference lead-zero demand/PV,Unrevealed stressed demand/PV for current hour
+Optimisation,12-hour receding horizon; policy-specific reserve and terminal rules,Future realised operating inputs
+Paired diagnostics,"Same request, same prior state, two separate plant input branches",No replanning using paired diagnostic output
+After execution,Advance realised state; append observed history,No retrospective alteration of prior command

@@ -1,0 +1,6 @@
+Campaign / policy,Runs,Complete (24h),Strict accepted,Early stopped,Executed hours
+Aligned (all),36,36,36,0,864
+Mismatch (all),36,32,12,4,858
+Mismatch DET,12,12,4,0,288
+Mismatch FIX,12,10,4,2,284
+Mismatch ADAPT,12,10,4,2,286

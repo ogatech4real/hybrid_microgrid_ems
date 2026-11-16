@@ -1,0 +1,3 @@
+Policy,Status,Executed h,Unserved prefix (kWh),EL clip prefix (kWh),End H2 (kg)
+FIX,STOPPED_UNCERTIFIED,23,31.732,15.464,1.679
+ADAPT,STOPPED_UNCERTIFIED,23,32.152,22.095,0.912

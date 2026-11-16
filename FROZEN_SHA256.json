@@ -1,0 +1,14 @@
+{
+  "evidence/original_24h/gate4c_comparison/gate4c_cases.csv": "47632620c04ec75bbde842c68abca013788ff286be19409b019bfd43b3358d20",
+  "evidence/original_24h/gate4c_comparison/gate4c_dispatch_trace.csv": "a197f8c66d9e1941661a210ff93515a127c5fdad7b97d168cee31fac5b7d7741",
+  "evidence/original_24h/gate4c_comparison/gate4c_paired_admissibility.csv": "b92ebce8bfa2aa7b6c5867c4546a1a1218c14711d077af16fb53df36c1d2e124",
+  "evidence/original_24h/gate4c_comparison/gate4c_verification.json": "d1c79edab13931160a7e2050c2946552062cb47c36ebc5e5c4398e1e8ec6b983",
+  "evidence/original_24h/gate4f_forecast_consistency/gate4f_cases.csv": "584706d6141f54263c56a5a2b76d536b81b7fd49703ce7047bff256ed3e3a164",
+  "evidence/original_24h/gate4f_forecast_consistency/gate4f_dispatch_trace.csv": "c0a3cadd8bb086f8ea470d01dd3859d26001adc8846a483acd24aeacf1f38efc",
+  "evidence/original_24h/gate4f_forecast_consistency/gate4f_paired_admissibility.csv": "8a551afba6086a0cc5a8ec31e3f4641e819cb03763aa682dc72fcc901cca5704",
+  "evidence/original_24h/gate4f_forecast_consistency/gate4f_verification.json": "fc7de96880a325c5bebb6a45273b671052c7720d223476d575e493b717050e54",
+  "evidence/original_24h/gate4g_boundary_audit/gate4g_boundary_transitions.csv": "b17527fffd921dc480a6265f2baaef26c4883187ed01f09ff0f6cafb8086efd1",
+  "evidence/original_24h/gate4g_boundary_audit/gate4g_verification.json": "d3f7cd7401a4531e6895570b0f65f66b4a737f2de2de2e3f33170fe6c349f16e",
+  "evidence/original_24h/gate4h_targeted_check/gate4h_targeted_cases.csv": "c203b11e855b2ad69eb1b3f2a423953cf3b36381a6ba0733e1ddd8560649a123",
+  "evidence/original_24h/gate4h_targeted_check/gate4h_verification.json": "070d5765d8313d6ba927c1f679031cae76f4f0d9b4f7b698c93dcc285559742a"
+}

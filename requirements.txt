@@ -1,0 +1,7 @@
+# Research verification + plotting: interpreter Python 3.13/3.14; reexecution is solver-sensitive.
+numpy>=2.2,<3
+scipy>=1.17,<2
+pandas>=2.2,<3
+matplotlib>=3.10,<4
+PyYAML>=6,<7
+pytest>=8,<10

@@ -1,0 +1,18 @@
+{
+  "status": "GATE4C_PREDECLARED_36_RUN_COMPARISON",
+  "case_count": 36,
+  "strict_pass_by_policy": {
+    "deterministic": 12,
+    "fixed_2kg": 12,
+    "adaptive_release": 12
+  },
+  "admissible_triplets": 12,
+  "emergency_release_events": 0,
+  "stopped_cases": [],
+  "gate4_closed": false,
+  "production_qualified": false,
+  "fuel_savings_claim_authorised": false,
+  "unchanged_plant": true,
+  "unchanged_solver_tolerances": true,
+  "caveat": "Synthetic holdouts. Diesel units are model diagnostics. Evaluate paired fuel only for all-three-strict groups; a negative result is valid."
+}

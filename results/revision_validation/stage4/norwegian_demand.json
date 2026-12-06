@@ -1,0 +1,367 @@
+{
+  "source": "data/external/Energy community 400 v3.xlsx",
+  "source_md5": "8491f9ac848abce2def6409018bcdc06",
+  "meter_ids": [
+    "E-U 001",
+    "E-U 002",
+    "E-U 003",
+    "E-U 004",
+    "E-U 005",
+    "E-U 006",
+    "E-U 008",
+    "E-U 009",
+    "E-U 010",
+    "E-U 012"
+  ],
+  "load_scale": 1,
+  "aggregate_site_count": 10,
+  "aligned_source_hours": 6576,
+  "excluded_boundary": {
+    "workbook_row": 6578,
+    "raw_timestamp": "2024-09-30 23:59:27.105000",
+    "aligned_hour": "2024-10-01 00:00:00",
+    "load_kw": 21.279
+  },
+  "dispatch_day": "2024-01-02",
+  "minimum_kw": 42.516,
+  "maximum_kw": 60.371,
+  "demand_kwh": 1170.3220000000001,
+  "hours": [
+    {
+      "workbook_row": 2,
+      "raw_timestamp": "2024-01-01 00:00:00",
+      "aligned_hour": "2024-01-01 00:00:00",
+      "load_kw": 49.541000000000004,
+      "role": "history"
+    },
+    {
+      "workbook_row": 3,
+      "raw_timestamp": "2024-01-01 01:00:00",
+      "aligned_hour": "2024-01-01 01:00:00",
+      "load_kw": 57.493,
+      "role": "history"
+    },
+    {
+      "workbook_row": 4,
+      "raw_timestamp": "2024-01-01 01:59:59.990000",
+      "aligned_hour": "2024-01-01 02:00:00",
+      "load_kw": 54.231,
+      "role": "history"
+    },
+    {
+      "workbook_row": 5,
+      "raw_timestamp": "2024-01-01 02:59:59.985000",
+      "aligned_hour": "2024-01-01 03:00:00",
+      "load_kw": 52.65,
+      "role": "history"
+    },
+    {
+      "workbook_row": 6,
+      "raw_timestamp": "2024-01-01 03:59:59.980000",
+      "aligned_hour": "2024-01-01 04:00:00",
+      "load_kw": 51.526,
+      "role": "history"
+    },
+    {
+      "workbook_row": 7,
+      "raw_timestamp": "2024-01-01 04:59:59.975000",
+      "aligned_hour": "2024-01-01 05:00:00",
+      "load_kw": 49.266,
+      "role": "history"
+    },
+    {
+      "workbook_row": 8,
+      "raw_timestamp": "2024-01-01 05:59:59.970000",
+      "aligned_hour": "2024-01-01 06:00:00",
+      "load_kw": 49.292,
+      "role": "history"
+    },
+    {
+      "workbook_row": 9,
+      "raw_timestamp": "2024-01-01 06:59:59.965000",
+      "aligned_hour": "2024-01-01 07:00:00",
+      "load_kw": 46.963,
+      "role": "history"
+    },
+    {
+      "workbook_row": 10,
+      "raw_timestamp": "2024-01-01 07:59:59.960000",
+      "aligned_hour": "2024-01-01 08:00:00",
+      "load_kw": 48.491,
+      "role": "history"
+    },
+    {
+      "workbook_row": 11,
+      "raw_timestamp": "2024-01-01 08:59:59.955000",
+      "aligned_hour": "2024-01-01 09:00:00",
+      "load_kw": 51.381,
+      "role": "history"
+    },
+    {
+      "workbook_row": 12,
+      "raw_timestamp": "2024-01-01 09:59:59.950000",
+      "aligned_hour": "2024-01-01 10:00:00",
+      "load_kw": 55.484,
+      "role": "history"
+    },
+    {
+      "workbook_row": 13,
+      "raw_timestamp": "2024-01-01 10:59:59.945000",
+      "aligned_hour": "2024-01-01 11:00:00",
+      "load_kw": 50.836,
+      "role": "history"
+    },
+    {
+      "workbook_row": 14,
+      "raw_timestamp": "2024-01-01 11:59:59.940000",
+      "aligned_hour": "2024-01-01 12:00:00",
+      "load_kw": 51.127,
+      "role": "history"
+    },
+    {
+      "workbook_row": 15,
+      "raw_timestamp": "2024-01-01 12:59:59.935000",
+      "aligned_hour": "2024-01-01 13:00:00",
+      "load_kw": 49.232,
+      "role": "history"
+    },
+    {
+      "workbook_row": 16,
+      "raw_timestamp": "2024-01-01 13:59:59.930000",
+      "aligned_hour": "2024-01-01 14:00:00",
+      "load_kw": 47.888999999999996,
+      "role": "history"
+    },
+    {
+      "workbook_row": 17,
+      "raw_timestamp": "2024-01-01 14:59:59.925000",
+      "aligned_hour": "2024-01-01 15:00:00",
+      "load_kw": 52.298,
+      "role": "history"
+    },
+    {
+      "workbook_row": 18,
+      "raw_timestamp": "2024-01-01 15:59:59.920000",
+      "aligned_hour": "2024-01-01 16:00:00",
+      "load_kw": 48.655,
+      "role": "history"
+    },
+    {
+      "workbook_row": 19,
+      "raw_timestamp": "2024-01-01 16:59:59.915000",
+      "aligned_hour": "2024-01-01 17:00:00",
+      "load_kw": 51.285,
+      "role": "history"
+    },
+    {
+      "workbook_row": 20,
+      "raw_timestamp": "2024-01-01 17:59:59.910000",
+      "aligned_hour": "2024-01-01 18:00:00",
+      "load_kw": 45.585,
+      "role": "history"
+    },
+    {
+      "workbook_row": 21,
+      "raw_timestamp": "2024-01-01 18:59:59.905000",
+      "aligned_hour": "2024-01-01 19:00:00",
+      "load_kw": 46.080999999999996,
+      "role": "history"
+    },
+    {
+      "workbook_row": 22,
+      "raw_timestamp": "2024-01-01 19:59:59.900000",
+      "aligned_hour": "2024-01-01 20:00:00",
+      "load_kw": 49.339999999999996,
+      "role": "history"
+    },
+    {
+      "workbook_row": 23,
+      "raw_timestamp": "2024-01-01 20:59:59.895000",
+      "aligned_hour": "2024-01-01 21:00:00",
+      "load_kw": 47.009,
+      "role": "history"
+    },
+    {
+      "workbook_row": 24,
+      "raw_timestamp": "2024-01-01 21:59:59.890000",
+      "aligned_hour": "2024-01-01 22:00:00",
+      "load_kw": 50.378,
+      "role": "history"
+    },
+    {
+      "workbook_row": 25,
+      "raw_timestamp": "2024-01-01 22:59:59.885000",
+      "aligned_hour": "2024-01-01 23:00:00",
+      "load_kw": 52.78,
+      "role": "history"
+    },
+    {
+      "workbook_row": 26,
+      "raw_timestamp": "2024-01-01 23:59:59.880000",
+      "aligned_hour": "2024-01-02 00:00:00",
+      "load_kw": 53.919,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 27,
+      "raw_timestamp": "2024-01-02 00:59:59.875000",
+      "aligned_hour": "2024-01-02 01:00:00",
+      "load_kw": 49.046,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 28,
+      "raw_timestamp": "2024-01-02 01:59:59.870000",
+      "aligned_hour": "2024-01-02 02:00:00",
+      "load_kw": 50.246,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 29,
+      "raw_timestamp": "2024-01-02 02:59:59.865000",
+      "aligned_hour": "2024-01-02 03:00:00",
+      "load_kw": 49.134,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 30,
+      "raw_timestamp": "2024-01-02 03:59:59.860000",
+      "aligned_hour": "2024-01-02 04:00:00",
+      "load_kw": 54.574,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 31,
+      "raw_timestamp": "2024-01-02 04:59:59.855000",
+      "aligned_hour": "2024-01-02 05:00:00",
+      "load_kw": 50.188,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 32,
+      "raw_timestamp": "2024-01-02 05:59:59.850000",
+      "aligned_hour": "2024-01-02 06:00:00",
+      "load_kw": 48.665,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 33,
+      "raw_timestamp": "2024-01-02 06:59:59.845000",
+      "aligned_hour": "2024-01-02 07:00:00",
+      "load_kw": 44.724,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 34,
+      "raw_timestamp": "2024-01-02 07:59:59.840000",
+      "aligned_hour": "2024-01-02 08:00:00",
+      "load_kw": 42.516,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 35,
+      "raw_timestamp": "2024-01-02 08:59:59.835000",
+      "aligned_hour": "2024-01-02 09:00:00",
+      "load_kw": 43.904,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 36,
+      "raw_timestamp": "2024-01-02 09:59:59.830000",
+      "aligned_hour": "2024-01-02 10:00:00",
+      "load_kw": 44.846000000000004,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 37,
+      "raw_timestamp": "2024-01-02 10:59:59.825000",
+      "aligned_hour": "2024-01-02 11:00:00",
+      "load_kw": 48.158,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 38,
+      "raw_timestamp": "2024-01-02 11:59:59.820000",
+      "aligned_hour": "2024-01-02 12:00:00",
+      "load_kw": 44.267,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 39,
+      "raw_timestamp": "2024-01-02 12:59:59.815000",
+      "aligned_hour": "2024-01-02 13:00:00",
+      "load_kw": 45.217,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 40,
+      "raw_timestamp": "2024-01-02 13:59:59.810000",
+      "aligned_hour": "2024-01-02 14:00:00",
+      "load_kw": 46.316,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 41,
+      "raw_timestamp": "2024-01-02 14:59:59.805000",
+      "aligned_hour": "2024-01-02 15:00:00",
+      "load_kw": 45.843,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 42,
+      "raw_timestamp": "2024-01-02 15:59:59.800000",
+      "aligned_hour": "2024-01-02 16:00:00",
+      "load_kw": 44.376,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 43,
+      "raw_timestamp": "2024-01-02 16:59:59.795000",
+      "aligned_hour": "2024-01-02 17:00:00",
+      "load_kw": 48.993,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 44,
+      "raw_timestamp": "2024-01-02 17:59:59.790000",
+      "aligned_hour": "2024-01-02 18:00:00",
+      "load_kw": 47.128,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 45,
+      "raw_timestamp": "2024-01-02 18:59:59.785000",
+      "aligned_hour": "2024-01-02 19:00:00",
+      "load_kw": 53.098,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 46,
+      "raw_timestamp": "2024-01-02 19:59:59.780000",
+      "aligned_hour": "2024-01-02 20:00:00",
+      "load_kw": 51.057,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 47,
+      "raw_timestamp": "2024-01-02 20:59:59.775000",
+      "aligned_hour": "2024-01-02 21:00:00",
+      "load_kw": 53.31,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 48,
+      "raw_timestamp": "2024-01-02 21:59:59.770000",
+      "aligned_hour": "2024-01-02 22:00:00",
+      "load_kw": 50.426,
+      "role": "dispatch"
+    },
+    {
+      "workbook_row": 49,
+      "raw_timestamp": "2024-01-02 22:59:59.765000",
+      "aligned_hour": "2024-01-02 23:00:00",
+      "load_kw": 60.371,
+      "role": "dispatch"
+    }
+  ]
+}

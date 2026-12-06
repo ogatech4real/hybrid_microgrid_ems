@@ -1,0 +1,838 @@
+{
+  "manifest_sha256": "79f63a894e6c2c22b4cd96cd3368ea8eb8d632f2350f5579e64d9d2c42e37cce",
+  "environment": {
+    "python": "3.14.7",
+    "numpy": "2.4.2",
+    "scipy": "1.17.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "clipping_tolerance_kw": 1e-06,
+  "archived_trace": "evidence/original_24h/gate4f_forecast_consistency/gate4f_dispatch_trace.csv",
+  "cases": [
+    {
+      "case_id": "archive_det",
+      "policy": "deterministic",
+      "control": null,
+      "attempted_hours": 3,
+      "completed_hours": 3,
+      "requested_hours": 3,
+      "diagnostically_evaluable_hours": 3,
+      "active_fault_hours": 0,
+      "detected_hours": 0,
+      "active_fault_detection_rate": null,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "first_detection_step": null,
+      "detection_delay_hours": null,
+      "certification_failures": 0,
+      "stop_step": null,
+      "failure_reasons": {},
+      "adaptive_checks": 0,
+      "adaptive_releases": 0,
+      "adaptive_completed_history": 3,
+      "actual_clipping_hours_attempted": 0,
+      "actual_clipping_hours_certified": 0,
+      "final_certified_state": {
+        "battery": {
+          "soc": 0.44427147649149656
+        },
+        "h2": {
+          "m_kg": 0.0
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 5
+        }
+      },
+      "detection_state_effects": null,
+      "residual_envelopes": {
+        "soc": {
+          "matched_plan_residual": 5.551115123125783e-17,
+          "reference_plan_residual": 5.551115123125783e-17,
+          "total_residual": 5.551115123125783e-17,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.0,
+          "total_residual": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        }
+      },
+      "initial_state": {
+        "battery": {
+          "soc": 0.5
+        },
+        "h2": {
+          "m_kg": 0.0
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 2
+        }
+      },
+      "archive_comparison": {
+        "stress": "nominal",
+        "expected_hours": 3,
+        "matched_steps": true,
+        "max_abs_difference": {
+          "soc": 0.0,
+          "h2_kg": 0.0,
+          "diesel_fuel_l": 0.0,
+          "unserved_kwh": 0.0
+        },
+        "release_flags_match": true,
+        "tolerance": 1e-09,
+        "equivalent": true
+      }
+    },
+    {
+      "case_id": "archive_fix",
+      "policy": "fixed_2kg",
+      "control": null,
+      "attempted_hours": 3,
+      "completed_hours": 3,
+      "requested_hours": 3,
+      "diagnostically_evaluable_hours": 3,
+      "active_fault_hours": 0,
+      "detected_hours": 0,
+      "active_fault_detection_rate": null,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "first_detection_step": null,
+      "detection_delay_hours": null,
+      "certification_failures": 0,
+      "stop_step": null,
+      "failure_reasons": {},
+      "adaptive_checks": 0,
+      "adaptive_releases": 0,
+      "adaptive_completed_history": 3,
+      "actual_clipping_hours_attempted": 0,
+      "actual_clipping_hours_certified": 0,
+      "final_certified_state": {
+        "battery": {
+          "soc": 0.46687188827346526
+        },
+        "h2": {
+          "m_kg": 0.0
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 5
+        }
+      },
+      "detection_state_effects": null,
+      "residual_envelopes": {
+        "soc": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.0,
+          "total_residual": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.0,
+          "total_residual": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        }
+      },
+      "initial_state": {
+        "battery": {
+          "soc": 0.5
+        },
+        "h2": {
+          "m_kg": 0.0
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 2
+        }
+      },
+      "archive_comparison": {
+        "stress": "nominal",
+        "expected_hours": 3,
+        "matched_steps": true,
+        "max_abs_difference": {
+          "soc": 0.0,
+          "h2_kg": 0.0,
+          "diesel_fuel_l": 0.0,
+          "unserved_kwh": 0.0
+        },
+        "release_flags_match": true,
+        "tolerance": 1e-09,
+        "equivalent": true
+      }
+    },
+    {
+      "case_id": "archive_adapt_release",
+      "policy": "adaptive_release",
+      "control": null,
+      "attempted_hours": 10,
+      "completed_hours": 10,
+      "requested_hours": 10,
+      "diagnostically_evaluable_hours": 10,
+      "active_fault_hours": 0,
+      "detected_hours": 0,
+      "active_fault_detection_rate": null,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "first_detection_step": null,
+      "detection_delay_hours": null,
+      "certification_failures": 0,
+      "stop_step": null,
+      "failure_reasons": {},
+      "adaptive_checks": 1,
+      "adaptive_releases": 1,
+      "adaptive_completed_history": 10,
+      "actual_clipping_hours_attempted": 2,
+      "actual_clipping_hours_certified": 2,
+      "final_certified_state": {
+        "battery": {
+          "soc": 0.5094748052692117
+        },
+        "h2": {
+          "m_kg": 0.0
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 3
+        }
+      },
+      "detection_state_effects": null,
+      "residual_envelopes": {
+        "soc": {
+          "matched_plan_residual": 2.220446049250313e-16,
+          "reference_plan_residual": 2.220446049250313e-16,
+          "total_residual": 0.00443046474859532,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.0,
+          "total_residual": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        }
+      },
+      "initial_state": {
+        "battery": {
+          "soc": 0.5
+        },
+        "h2": {
+          "m_kg": 0.0
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 2
+        }
+      },
+      "archive_comparison": {
+        "stress": "load_plus_5pct",
+        "expected_hours": 10,
+        "matched_steps": true,
+        "max_abs_difference": {
+          "soc": 0.0,
+          "h2_kg": 0.0,
+          "diesel_fuel_l": 0.0,
+          "unserved_kwh": 0.0
+        },
+        "release_flags_match": true,
+        "tolerance": 1e-09,
+        "equivalent": true
+      }
+    },
+    {
+      "case_id": "el_matched",
+      "policy": "fixed_2kg",
+      "control": null,
+      "attempted_hours": 3,
+      "completed_hours": 3,
+      "requested_hours": 3,
+      "diagnostically_evaluable_hours": 3,
+      "active_fault_hours": 0,
+      "detected_hours": 0,
+      "active_fault_detection_rate": null,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "first_detection_step": null,
+      "detection_delay_hours": null,
+      "certification_failures": 0,
+      "stop_step": null,
+      "failure_reasons": {},
+      "adaptive_checks": 0,
+      "adaptive_releases": 0,
+      "adaptive_completed_history": 3,
+      "actual_clipping_hours_attempted": 0,
+      "actual_clipping_hours_certified": 0,
+      "final_certified_state": {
+        "battery": {
+          "soc": 0.4736842105263158
+        },
+        "h2": {
+          "m_kg": 1.75
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 5
+        }
+      },
+      "detection_state_effects": null,
+      "residual_envelopes": {
+        "soc": {
+          "matched_plan_residual": 5.551115123125783e-17,
+          "reference_plan_residual": 5.551115123125783e-17,
+          "total_residual": 5.551115123125783e-17,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.0,
+          "total_residual": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        }
+      },
+      "initial_state": {
+        "battery": {
+          "soc": 0.5
+        },
+        "h2": {
+          "m_kg": 1.554980498049805
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 2
+        }
+      }
+    },
+    {
+      "case_id": "el_forecast_only",
+      "policy": "fixed_2kg",
+      "control": null,
+      "attempted_hours": 3,
+      "completed_hours": 3,
+      "requested_hours": 3,
+      "diagnostically_evaluable_hours": 3,
+      "active_fault_hours": 0,
+      "detected_hours": 0,
+      "active_fault_detection_rate": null,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "first_detection_step": null,
+      "detection_delay_hours": null,
+      "certification_failures": 0,
+      "stop_step": null,
+      "failure_reasons": {},
+      "adaptive_checks": 0,
+      "adaptive_releases": 0,
+      "adaptive_completed_history": 3,
+      "actual_clipping_hours_attempted": 3,
+      "actual_clipping_hours_certified": 3,
+      "final_certified_state": {
+        "battery": {
+          "soc": 0.41527626446855237
+        },
+        "h2": {
+          "m_kg": 1.554980498049805
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 5
+        }
+      },
+      "detection_state_effects": null,
+      "residual_envelopes": {
+        "soc": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.0,
+          "total_residual": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        },
+        "h2_kg": {
+          "matched_plan_residual": 8.881784197001252e-16,
+          "reference_plan_residual": 8.881784197001252e-16,
+          "total_residual": 0.19501950195019502,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        }
+      },
+      "initial_state": {
+        "battery": {
+          "soc": 0.5
+        },
+        "h2": {
+          "m_kg": 1.554980498049805
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 2
+        }
+      }
+    },
+    {
+      "case_id": "battery_efficiency",
+      "policy": "fixed_2kg",
+      "control": "archive_fix",
+      "attempted_hours": 1,
+      "completed_hours": 0,
+      "requested_hours": 3,
+      "diagnostically_evaluable_hours": 1,
+      "active_fault_hours": 1,
+      "detected_hours": 1,
+      "active_fault_detection_rate": 1.0,
+      "false_alarm_count": null,
+      "false_alarm_rate": null,
+      "first_detection_step": 1200,
+      "detection_delay_hours": 0,
+      "certification_failures": 1,
+      "stop_step": 1200,
+      "failure_reasons": {
+        "PR_soc_from_plan": 1
+      },
+      "adaptive_checks": 0,
+      "adaptive_releases": 0,
+      "adaptive_completed_history": 0,
+      "actual_clipping_hours_attempted": 0,
+      "actual_clipping_hours_certified": 0,
+      "final_certified_state": null,
+      "detection_state_effects": {
+        "soc": {
+          "matched_plan_residual": 0.0,
+          "forecast_effect_matched": 0.0,
+          "parameter_effect_reference": -0.001189496741987206,
+          "parameter_effect_actual": -0.001189496741987206,
+          "interaction": 0.0,
+          "total_residual": -0.001189496741987206,
+          "forecast_effect_plant": 0.0,
+          "reference_plan_residual": -0.001189496741987206,
+          "closure_error": 0.0,
+          "reference_detection": true,
+          "actual_detection": true
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "forecast_effect_matched": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0,
+          "interaction": 0.0,
+          "total_residual": 0.0,
+          "forecast_effect_plant": 0.0,
+          "reference_plan_residual": 0.0,
+          "closure_error": 0.0,
+          "reference_detection": false,
+          "actual_detection": false
+        }
+      },
+      "residual_envelopes": {
+        "soc": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.001189496741987206,
+          "total_residual": 0.001189496741987206,
+          "parameter_effect_reference": 0.001189496741987206,
+          "parameter_effect_actual": 0.001189496741987206
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.0,
+          "total_residual": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        }
+      },
+      "initial_state": {
+        "battery": {
+          "soc": 0.5
+        },
+        "h2": {
+          "m_kg": 0.0
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 2
+        }
+      }
+    },
+    {
+      "case_id": "el_efficiency",
+      "policy": "fixed_2kg",
+      "control": "el_matched",
+      "attempted_hours": 1,
+      "completed_hours": 0,
+      "requested_hours": 3,
+      "diagnostically_evaluable_hours": 1,
+      "active_fault_hours": 1,
+      "detected_hours": 1,
+      "active_fault_detection_rate": 1.0,
+      "false_alarm_count": null,
+      "false_alarm_rate": null,
+      "first_detection_step": 24,
+      "detection_delay_hours": 0,
+      "certification_failures": 1,
+      "stop_step": 24,
+      "failure_reasons": {
+        "PR_h2_kg_from_plan": 1
+      },
+      "adaptive_checks": 0,
+      "adaptive_releases": 0,
+      "adaptive_completed_history": 0,
+      "actual_clipping_hours_attempted": 0,
+      "actual_clipping_hours_certified": 0,
+      "final_certified_state": null,
+      "detection_state_effects": {
+        "soc": {
+          "matched_plan_residual": 0.0,
+          "forecast_effect_matched": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0,
+          "interaction": 0.0,
+          "total_residual": 0.0,
+          "forecast_effect_plant": 0.0,
+          "reference_plan_residual": 0.0,
+          "closure_error": 0.0,
+          "reference_detection": false,
+          "actual_detection": false
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "forecast_effect_matched": 0.0,
+          "parameter_effect_reference": -0.015001500150015001,
+          "parameter_effect_actual": -0.015001500150015001,
+          "interaction": 0.0,
+          "total_residual": -0.015001500150015001,
+          "forecast_effect_plant": 0.0,
+          "reference_plan_residual": -0.015001500150015001,
+          "closure_error": 0.0,
+          "reference_detection": true,
+          "actual_detection": true
+        }
+      },
+      "residual_envelopes": {
+        "soc": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.0,
+          "total_residual": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.015001500150015001,
+          "total_residual": 0.015001500150015001,
+          "parameter_effect_reference": 0.015001500150015001,
+          "parameter_effect_actual": 0.015001500150015001
+        }
+      },
+      "initial_state": {
+        "battery": {
+          "soc": 0.5
+        },
+        "h2": {
+          "m_kg": 1.554980498049805
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 2
+        }
+      }
+    },
+    {
+      "case_id": "el_minimum",
+      "policy": "fixed_2kg",
+      "control": "el_matched",
+      "attempted_hours": 1,
+      "completed_hours": 0,
+      "requested_hours": 3,
+      "diagnostically_evaluable_hours": 1,
+      "active_fault_hours": 1,
+      "detected_hours": 1,
+      "active_fault_detection_rate": 1.0,
+      "false_alarm_count": null,
+      "false_alarm_rate": null,
+      "first_detection_step": 24,
+      "detection_delay_hours": 0,
+      "certification_failures": 1,
+      "stop_step": 24,
+      "failure_reasons": {
+        "PR_h2_kg_from_plan": 1
+      },
+      "adaptive_checks": 0,
+      "adaptive_releases": 0,
+      "adaptive_completed_history": 0,
+      "actual_clipping_hours_attempted": 1,
+      "actual_clipping_hours_certified": 0,
+      "final_certified_state": null,
+      "detection_state_effects": {
+        "soc": {
+          "matched_plan_residual": 0.0,
+          "forecast_effect_matched": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0,
+          "interaction": 0.0,
+          "total_residual": 0.0,
+          "forecast_effect_plant": 0.0,
+          "reference_plan_residual": 0.0,
+          "closure_error": 0.0,
+          "reference_detection": false,
+          "actual_detection": false
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "forecast_effect_matched": 0.0,
+          "parameter_effect_reference": -0.19501950195019502,
+          "parameter_effect_actual": -0.19501950195019502,
+          "interaction": 0.0,
+          "total_residual": -0.19501950195019502,
+          "forecast_effect_plant": 0.0,
+          "reference_plan_residual": -0.19501950195019502,
+          "closure_error": 0.0,
+          "reference_detection": true,
+          "actual_detection": true
+        }
+      },
+      "residual_envelopes": {
+        "soc": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.0,
+          "total_residual": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.19501950195019502,
+          "total_residual": 0.19501950195019502,
+          "parameter_effect_reference": 0.19501950195019502,
+          "parameter_effect_actual": 0.19501950195019502
+        }
+      },
+      "initial_state": {
+        "battery": {
+          "soc": 0.5
+        },
+        "h2": {
+          "m_kg": 1.554980498049805
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 2
+        }
+      }
+    },
+    {
+      "case_id": "el_combined",
+      "policy": "fixed_2kg",
+      "control": "el_forecast_only",
+      "attempted_hours": 1,
+      "completed_hours": 0,
+      "requested_hours": 3,
+      "diagnostically_evaluable_hours": 1,
+      "active_fault_hours": 1,
+      "detected_hours": 1,
+      "active_fault_detection_rate": 1.0,
+      "false_alarm_count": null,
+      "false_alarm_rate": null,
+      "first_detection_step": 24,
+      "detection_delay_hours": 0,
+      "certification_failures": 1,
+      "stop_step": 24,
+      "failure_reasons": {
+        "PR_h2_kg_from_plan": 1
+      },
+      "adaptive_checks": 0,
+      "adaptive_releases": 0,
+      "adaptive_completed_history": 0,
+      "actual_clipping_hours_attempted": 1,
+      "actual_clipping_hours_certified": 0,
+      "final_certified_state": null,
+      "detection_state_effects": {
+        "soc": {
+          "matched_plan_residual": 0.0,
+          "forecast_effect_matched": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0,
+          "interaction": 0.0,
+          "total_residual": 0.0,
+          "forecast_effect_plant": 0.0,
+          "reference_plan_residual": 0.0,
+          "closure_error": 0.0,
+          "reference_detection": false,
+          "actual_detection": false
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "forecast_effect_matched": -0.19501950195019502,
+          "parameter_effect_reference": -0.015001500150015001,
+          "parameter_effect_actual": 0.0,
+          "interaction": 0.015001500150015001,
+          "total_residual": -0.19501950195019502,
+          "forecast_effect_plant": -0.18001800180018002,
+          "reference_plan_residual": -0.015001500150015001,
+          "closure_error": 0.0,
+          "reference_detection": true,
+          "actual_detection": false
+        }
+      },
+      "residual_envelopes": {
+        "soc": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.0,
+          "total_residual": 0.0,
+          "parameter_effect_reference": 0.0,
+          "parameter_effect_actual": 0.0
+        },
+        "h2_kg": {
+          "matched_plan_residual": 0.0,
+          "reference_plan_residual": 0.015001500150015001,
+          "total_residual": 0.19501950195019502,
+          "parameter_effect_reference": 0.015001500150015001,
+          "parameter_effect_actual": 0.0
+        }
+      },
+      "initial_state": {
+        "battery": {
+          "soc": 0.5
+        },
+        "h2": {
+          "m_kg": 1.554980498049805
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 2
+        }
+      }
+    }
+  ]
+}

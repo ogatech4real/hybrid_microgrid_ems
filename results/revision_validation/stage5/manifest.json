@@ -1,0 +1,33 @@
+{
+  "configuration": "stage5_experimental_zero_stage2_allowance",
+  "frozen_stage2_allowance_kwh": 0.00001,
+  "stage2_allowance_kwh": 0,
+  "solver_time_limit_s": 12,
+  "max_solver_wall_s": 5400,
+  "max_runs": 45,
+  "max_attempted_hours": 684,
+  "dates": [
+    {"day":"2024-02-06", "first_workbook_row":866, "min_kw":42.501, "max_kw":51.609, "demand_kwh":1145.893},
+    {"day":"2024-05-07", "first_workbook_row":3050, "min_kw":14.073, "max_kw":26.012, "demand_kwh":457.066},
+    {"day":"2024-09-03", "first_workbook_row":5906, "min_kw":11.273, "max_kw":26.770, "demand_kwh":404.876}
+  ],
+  "source":"data/external/Energy community 400 v3.xlsx",
+  "source_md5":"8491f9ac848abce2def6409018bcdc06",
+  "meters":["E-U 001","E-U 002","E-U 003","E-U 004","E-U 005","E-U 006","E-U 008","E-U 009","E-U 010","E-U 012"],
+  "load_scale":1,
+  "policies":["deterministic","fixed_2kg","adaptive_release"],
+  "arms": {
+    "daily_reference":{"battery_kwh":400, "tank_kg":100, "forecast":"nowcast", "hours":24},
+    "daily_battery":{"battery_kwh":200, "tank_kg":100, "forecast":"nowcast", "hours":24},
+    "daily_forecast":{"battery_kwh":400, "tank_kg":100, "forecast":"lag24", "hours":24},
+    "tank_control":{"battery_kwh":400, "tank_kg":100, "forecast":"declared_fixture", "hours":2},
+    "tank_contrast":{"battery_kwh":400, "tank_kg":2.5, "forecast":"declared_fixture", "hours":2}
+  },
+  "daily":{"initial_usable_battery_kwh":60, "terminal_usable_battery_kwh":[58,62], "pv_kw":0, "horizon":12},
+  "tank_fixture":{"initial_and_terminal_soc":0.9, "first_hour_pv_surplus_kw":45, "second_hour_synthetic_demand_kw":32, "second_hour_pv_kw":0, "diesel_down_count":1},
+  "initial_h2_kg":2,
+  "terminal_h2_kg":[1.75,2.05],
+  "terminal_approach_guard_kg":0.000001,
+  "qualification_flow":"February daily_reference for all policies, then February FIX tank_control and tank_contrast; scientific disqualifications do not stop the matrix",
+  "strict":{"raw_shed_kwh":0.0000001,"electrolyser_clipping_kwh":0.0000001,"balance_kw":0.000001,"state_reference":0.001,"terminal_slack":0.000000001,"pair_soc":0.005,"pair_h2_kg":0.01,"paired_battery_kwh":1,"tank_activation_kg":0.000001}
+}

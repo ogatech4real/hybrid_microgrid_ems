@@ -1,0 +1,73 @@
+date,contrast,left,right,eligible,reason,delta_diesel_fuel_l,delta_battery_throughput_kwh,delta_h2_produced_kg,delta_h2_consumed_kg,delta_raw_unserved_kwh,delta_engineering_unserved_kwh_physical,delta_engineering_loss_events
+2024-02-06,policy:daily_reference,deterministic,fixed_2kg,False,within-arm terminal mismatch,,,,,,,
+2024-02-06,policy:daily_reference,deterministic,adaptive_release,False,within-arm terminal mismatch,,,,,,,
+2024-02-06,policy:daily_reference,fixed_2kg,adaptive_release,False,within-arm terminal mismatch,,,,,,,
+2024-02-06,policy:daily_battery,deterministic,fixed_2kg,True,,-3.6504896052416598,-75.21436253462525,-0.7885947685677506,-0.7885947685677497,2.12683204381392e-11,0.0,0
+2024-02-06,policy:daily_battery,deterministic,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-02-06,policy:daily_battery,fixed_2kg,adaptive_release,True,,3.6504896052416598,75.21436253462525,0.7885947685677506,0.7885947685677497,-2.12683204381392e-11,0.0,0
+2024-02-06,policy:daily_forecast,deterministic,fixed_2kg,False,triplet strict acceptance failed,,,,,,,
+2024-02-06,policy:daily_forecast,deterministic,adaptive_release,False,triplet strict acceptance failed,,,,,,,
+2024-02-06,policy:daily_forecast,fixed_2kg,adaptive_release,False,triplet strict acceptance failed,,,,,,,
+2024-02-06,policy:tank_control,deterministic,fixed_2kg,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-02-06,policy:tank_control,deterministic,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-02-06,policy:tank_control,fixed_2kg,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-02-06,policy:tank_contrast,deterministic,fixed_2kg,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-02-06,policy:tank_contrast,deterministic,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-02-06,policy:tank_contrast,fixed_2kg,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-02-06,factor:battery,deterministic:daily_reference,deterministic:daily_battery,False,daily_reference: within-arm terminal mismatch,,,,,,,
+2024-02-06,factor:battery,fixed_2kg:daily_reference,fixed_2kg:daily_battery,False,daily_reference: within-arm terminal mismatch; cross-arm terminal mismatch,,,,,,,
+2024-02-06,factor:battery,adaptive_release:daily_reference,adaptive_release:daily_battery,False,daily_reference: within-arm terminal mismatch,,,,,,,
+2024-02-06,factor:forecast,deterministic:daily_reference,deterministic:daily_forecast,False,daily_reference: within-arm terminal mismatch; daily_forecast: triplet strict acceptance failed,,,,,,,
+2024-02-06,factor:forecast,fixed_2kg:daily_reference,fixed_2kg:daily_forecast,False,daily_reference: within-arm terminal mismatch; daily_forecast: triplet strict acceptance failed; cross-arm terminal mismatch,,,,,,,
+2024-02-06,factor:forecast,adaptive_release:daily_reference,adaptive_release:daily_forecast,False,daily_reference: within-arm terminal mismatch; daily_forecast: triplet strict acceptance failed; cross-arm terminal mismatch,,,,,,,
+2024-02-06,factor:tank,deterministic:tank_control,deterministic:tank_contrast,True,,1.4107166372010091,0.0,-0.34979943544792746,-0.34979943544792724,-7.105427357601002e-15,0.0,0
+2024-02-06,factor:tank,fixed_2kg:tank_control,fixed_2kg:tank_contrast,True,,1.4107166372010091,0.0,-0.34979943544792746,-0.34979943544792724,-7.105427357601002e-15,0.0,0
+2024-02-06,factor:tank,adaptive_release:tank_control,adaptive_release:tank_contrast,True,,1.4107166372010091,0.0,-0.34979943544792746,-0.34979943544792724,-7.105427357601002e-15,0.0,0
+2024-05-07,policy:daily_reference,deterministic,fixed_2kg,False,within-arm terminal mismatch,,,,,,,
+2024-05-07,policy:daily_reference,deterministic,adaptive_release,False,within-arm terminal mismatch,,,,,,,
+2024-05-07,policy:daily_reference,fixed_2kg,adaptive_release,False,within-arm terminal mismatch,,,,,,,
+2024-05-07,policy:daily_battery,deterministic,fixed_2kg,False,within-arm terminal mismatch,,,,,,,
+2024-05-07,policy:daily_battery,deterministic,adaptive_release,False,within-arm terminal mismatch,,,,,,,
+2024-05-07,policy:daily_battery,fixed_2kg,adaptive_release,False,within-arm terminal mismatch,,,,,,,
+2024-05-07,policy:daily_forecast,deterministic,fixed_2kg,False,triplet strict acceptance failed,,,,,,,
+2024-05-07,policy:daily_forecast,deterministic,adaptive_release,False,triplet strict acceptance failed,,,,,,,
+2024-05-07,policy:daily_forecast,fixed_2kg,adaptive_release,False,triplet strict acceptance failed,,,,,,,
+2024-05-07,policy:tank_control,deterministic,fixed_2kg,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-05-07,policy:tank_control,deterministic,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-05-07,policy:tank_control,fixed_2kg,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-05-07,policy:tank_contrast,deterministic,fixed_2kg,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-05-07,policy:tank_contrast,deterministic,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-05-07,policy:tank_contrast,fixed_2kg,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-05-07,factor:battery,deterministic:daily_reference,deterministic:daily_battery,False,daily_reference: within-arm terminal mismatch; daily_battery: within-arm terminal mismatch,,,,,,,
+2024-05-07,factor:battery,fixed_2kg:daily_reference,fixed_2kg:daily_battery,False,daily_reference: within-arm terminal mismatch; daily_battery: within-arm terminal mismatch; cross-arm terminal mismatch,,,,,,,
+2024-05-07,factor:battery,adaptive_release:daily_reference,adaptive_release:daily_battery,False,daily_reference: within-arm terminal mismatch; daily_battery: within-arm terminal mismatch,,,,,,,
+2024-05-07,factor:forecast,deterministic:daily_reference,deterministic:daily_forecast,False,daily_reference: within-arm terminal mismatch; daily_forecast: triplet strict acceptance failed; cross-arm terminal mismatch,,,,,,,
+2024-05-07,factor:forecast,fixed_2kg:daily_reference,fixed_2kg:daily_forecast,False,daily_reference: within-arm terminal mismatch; daily_forecast: triplet strict acceptance failed; cross-arm terminal mismatch,,,,,,,
+2024-05-07,factor:forecast,adaptive_release:daily_reference,adaptive_release:daily_forecast,False,daily_reference: within-arm terminal mismatch; daily_forecast: triplet strict acceptance failed; cross-arm terminal mismatch,,,,,,,
+2024-05-07,factor:tank,deterministic:tank_control,deterministic:tank_contrast,True,,1.4107166372010091,0.0,-0.3497994354479276,-0.34979943544792724,0.0,0.0,0
+2024-05-07,factor:tank,fixed_2kg:tank_control,fixed_2kg:tank_contrast,True,,1.4107166372010091,0.0,-0.3497994354479276,-0.34979943544792724,0.0,0.0,0
+2024-05-07,factor:tank,adaptive_release:tank_control,adaptive_release:tank_contrast,True,,1.4107166372010091,0.0,-0.3497994354479276,-0.34979943544792724,0.0,0.0,0
+2024-09-03,policy:daily_reference,deterministic,fixed_2kg,False,within-arm terminal mismatch,,,,,,,
+2024-09-03,policy:daily_reference,deterministic,adaptive_release,False,within-arm terminal mismatch,,,,,,,
+2024-09-03,policy:daily_reference,fixed_2kg,adaptive_release,False,within-arm terminal mismatch,,,,,,,
+2024-09-03,policy:daily_battery,deterministic,fixed_2kg,False,within-arm terminal mismatch,,,,,,,
+2024-09-03,policy:daily_battery,deterministic,adaptive_release,False,within-arm terminal mismatch,,,,,,,
+2024-09-03,policy:daily_battery,fixed_2kg,adaptive_release,False,within-arm terminal mismatch,,,,,,,
+2024-09-03,policy:daily_forecast,deterministic,fixed_2kg,False,triplet strict acceptance failed,,,,,,,
+2024-09-03,policy:daily_forecast,deterministic,adaptive_release,False,triplet strict acceptance failed,,,,,,,
+2024-09-03,policy:daily_forecast,fixed_2kg,adaptive_release,False,triplet strict acceptance failed,,,,,,,
+2024-09-03,policy:tank_control,deterministic,fixed_2kg,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-09-03,policy:tank_control,deterministic,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-09-03,policy:tank_control,fixed_2kg,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-09-03,policy:tank_contrast,deterministic,fixed_2kg,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-09-03,policy:tank_contrast,deterministic,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-09-03,policy:tank_contrast,fixed_2kg,adaptive_release,True,,0.0,0.0,0.0,0.0,0.0,0.0,0
+2024-09-03,factor:battery,deterministic:daily_reference,deterministic:daily_battery,False,daily_reference: within-arm terminal mismatch; daily_battery: within-arm terminal mismatch; cross-arm terminal mismatch,,,,,,,
+2024-09-03,factor:battery,fixed_2kg:daily_reference,fixed_2kg:daily_battery,False,daily_reference: within-arm terminal mismatch; daily_battery: within-arm terminal mismatch; cross-arm terminal mismatch,,,,,,,
+2024-09-03,factor:battery,adaptive_release:daily_reference,adaptive_release:daily_battery,False,daily_reference: within-arm terminal mismatch; daily_battery: within-arm terminal mismatch; cross-arm terminal mismatch,,,,,,,
+2024-09-03,factor:forecast,deterministic:daily_reference,deterministic:daily_forecast,False,daily_reference: within-arm terminal mismatch; daily_forecast: triplet strict acceptance failed; cross-arm terminal mismatch,,,,,,,
+2024-09-03,factor:forecast,fixed_2kg:daily_reference,fixed_2kg:daily_forecast,False,daily_reference: within-arm terminal mismatch; daily_forecast: triplet strict acceptance failed; cross-arm terminal mismatch,,,,,,,
+2024-09-03,factor:forecast,adaptive_release:daily_reference,adaptive_release:daily_forecast,False,daily_reference: within-arm terminal mismatch; daily_forecast: triplet strict acceptance failed; cross-arm terminal mismatch,,,,,,,
+2024-09-03,factor:tank,deterministic:tank_control,deterministic:tank_contrast,True,,1.410716637201011,0.0,-0.3497994354479276,-0.34979943544792724,0.0,0.0,0
+2024-09-03,factor:tank,fixed_2kg:tank_control,fixed_2kg:tank_contrast,True,,1.410716637201011,0.0,-0.3497994354479276,-0.34979943544792724,0.0,0.0,0
+2024-09-03,factor:tank,adaptive_release:tank_control,adaptive_release:tank_contrast,True,,1.410716637201011,0.0,-0.3497994354479276,-0.34979943544792724,0.0,0.0,0

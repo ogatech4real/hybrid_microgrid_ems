@@ -1,0 +1,512 @@
+[
+  {
+    "policy": "deterministic",
+    "certified": true,
+    "completed_hours": 1,
+    "reasons": [],
+    "terminal_bounds": {
+      "soc": [
+        0.5,
+        0.5
+      ],
+      "h2_kg": [
+        2.15,
+        2.17
+      ]
+    },
+    "plan": {
+      "p_bat_ch_kw": 0.0,
+      "p_bat_dis_kw": 0.0,
+      "p_el_kw": 0.0,
+      "u_el": 0,
+      "p_fc_kw": 19.99999,
+      "u_fc": 1,
+      "p_dg_kw": 0.0,
+      "u_dg": 0,
+      "predicted_unserved_kw": 1e-05,
+      "planned_soc": 0.5,
+      "planned_h2_kg": 2.1589823527807326
+    },
+    "actual": {
+      "load_kw": 20.0,
+      "pv_kw": 0.0,
+      "p_pv_used_kw": 0.0,
+      "p_pv_curt_kw": 0.0,
+      "p_dump_kw": 0.0,
+      "p_surplus_kw": 0.0,
+      "p_served_kw": 19.99999,
+      "p_bat_ch_kw": 0.0,
+      "p_bat_dis_kw": 0.0,
+      "u_el": 0.0,
+      "p_el_kw": 0.0,
+      "p_comp_kw": 0.0,
+      "u_fc": 1.0,
+      "p_fc_kw": 19.99999,
+      "u_dg": 0.0,
+      "p_dg_kw": 0.0,
+      "p_curt_kw": 0.0,
+      "p_unserved_kw": 9.999999999621423e-06,
+      "p_balance_error_kw": 0.0,
+      "h2_produced_kg": 0.0,
+      "h2_consumed_kg": 1.0910176472192672,
+      "soc": 0.5,
+      "h2_kg": 2.1589823527807326,
+      "diesel_fuel_l": 0.0,
+      "bat_throughput_kwh": 0.0,
+      "el_stress": 0.0,
+      "fc_stress": 0.08999998000000001,
+      "p_bat_ch_requested_kw": 0.0,
+      "p_bat_dis_requested_kw": 0.0,
+      "p_el_requested_kw": 0.0,
+      "p_fc_requested_kw": 19.99999,
+      "p_dg_requested_kw": 0.0
+    },
+    "frozen_checks": {
+      "PR_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "PA_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "PA_fuel_cell_minimum": {
+        "value": 19.99999,
+        "threshold": 5.0,
+        "passed": true
+      },
+      "PR_soc_from_plan": {
+        "value": 0.0,
+        "threshold": 0.001,
+        "passed": true
+      },
+      "PR_h2_kg_from_plan": {
+        "value": 0.0,
+        "threshold": 0.001,
+        "passed": true
+      }
+    },
+    "qualification": {
+      "MR_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "MA_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "complete_finite_cells": {
+        "passed": true
+      },
+      "finite_plan_state": {
+        "passed": true
+      },
+      "attribution_identity": {
+        "passed": true
+      },
+      "witness_fc_power": {
+        "value": 9.999999999621423e-06,
+        "threshold": 2e-05,
+        "passed": true
+      },
+      "witness_fc_on": {
+        "value": 1.0,
+        "passed": true
+      },
+      "witness_positive_h2_use": {
+        "value": 1.0910176472192672,
+        "passed": true
+      },
+      "witness_h2_oracle": {
+        "value": 0.0,
+        "threshold": 1e-09,
+        "passed": true
+      },
+      "witness_h2_inventory": {
+        "value": 2.220446049250313e-16,
+        "threshold": 1e-09,
+        "passed": true
+      },
+      "witness_unserved_kwh": {
+        "value": 9.999999999621423e-06,
+        "threshold": 2e-05,
+        "passed": true
+      },
+      "witness_terminal": {
+        "passed": true
+      },
+      "witness_optimal_stages": {
+        "passed": true
+      },
+      "witness_zero_h2_produced_kg": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_el_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_dg_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_bat_ch_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_bat_dis_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      }
+    }
+  },
+  {
+    "policy": "fixed_2kg",
+    "certified": true,
+    "completed_hours": 1,
+    "reasons": [],
+    "terminal_bounds": {
+      "soc": [
+        0.5,
+        0.5
+      ],
+      "h2_kg": [
+        2.15,
+        2.17
+      ]
+    },
+    "plan": {
+      "p_bat_ch_kw": 0.0,
+      "p_bat_dis_kw": 0.0,
+      "p_el_kw": 0.0,
+      "u_el": 0,
+      "p_fc_kw": 19.99999,
+      "u_fc": 1,
+      "p_dg_kw": 0.0,
+      "u_dg": 0,
+      "predicted_unserved_kw": 1e-05,
+      "planned_soc": 0.5,
+      "planned_h2_kg": 2.1589823527807326
+    },
+    "actual": {
+      "load_kw": 20.0,
+      "pv_kw": 0.0,
+      "p_pv_used_kw": 0.0,
+      "p_pv_curt_kw": 0.0,
+      "p_dump_kw": 0.0,
+      "p_surplus_kw": 0.0,
+      "p_served_kw": 19.99999,
+      "p_bat_ch_kw": 0.0,
+      "p_bat_dis_kw": 0.0,
+      "u_el": 0.0,
+      "p_el_kw": 0.0,
+      "p_comp_kw": 0.0,
+      "u_fc": 1.0,
+      "p_fc_kw": 19.99999,
+      "u_dg": 0.0,
+      "p_dg_kw": 0.0,
+      "p_curt_kw": 0.0,
+      "p_unserved_kw": 9.999999999621423e-06,
+      "p_balance_error_kw": 0.0,
+      "h2_produced_kg": 0.0,
+      "h2_consumed_kg": 1.0910176472192672,
+      "soc": 0.5,
+      "h2_kg": 2.1589823527807326,
+      "diesel_fuel_l": 0.0,
+      "bat_throughput_kwh": 0.0,
+      "el_stress": 0.0,
+      "fc_stress": 0.08999998000000001,
+      "p_bat_ch_requested_kw": 0.0,
+      "p_bat_dis_requested_kw": 0.0,
+      "p_el_requested_kw": 0.0,
+      "p_fc_requested_kw": 19.99999,
+      "p_dg_requested_kw": 0.0
+    },
+    "frozen_checks": {
+      "PR_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "PA_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "PA_fuel_cell_minimum": {
+        "value": 19.99999,
+        "threshold": 5.0,
+        "passed": true
+      },
+      "PR_soc_from_plan": {
+        "value": 0.0,
+        "threshold": 0.001,
+        "passed": true
+      },
+      "PR_h2_kg_from_plan": {
+        "value": 0.0,
+        "threshold": 0.001,
+        "passed": true
+      }
+    },
+    "qualification": {
+      "MR_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "MA_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "complete_finite_cells": {
+        "passed": true
+      },
+      "finite_plan_state": {
+        "passed": true
+      },
+      "attribution_identity": {
+        "passed": true
+      },
+      "witness_fc_power": {
+        "value": 9.999999999621423e-06,
+        "threshold": 2e-05,
+        "passed": true
+      },
+      "witness_fc_on": {
+        "value": 1.0,
+        "passed": true
+      },
+      "witness_positive_h2_use": {
+        "value": 1.0910176472192672,
+        "passed": true
+      },
+      "witness_h2_oracle": {
+        "value": 0.0,
+        "threshold": 1e-09,
+        "passed": true
+      },
+      "witness_h2_inventory": {
+        "value": 2.220446049250313e-16,
+        "threshold": 1e-09,
+        "passed": true
+      },
+      "witness_unserved_kwh": {
+        "value": 9.999999999621423e-06,
+        "threshold": 2e-05,
+        "passed": true
+      },
+      "witness_terminal": {
+        "passed": true
+      },
+      "witness_optimal_stages": {
+        "passed": true
+      },
+      "witness_zero_h2_produced_kg": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_el_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_dg_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_bat_ch_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_bat_dis_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      }
+    }
+  },
+  {
+    "policy": "adaptive_release",
+    "certified": true,
+    "completed_hours": 1,
+    "reasons": [],
+    "terminal_bounds": {
+      "soc": [
+        0.5,
+        0.5
+      ],
+      "h2_kg": [
+        2.15,
+        2.17
+      ]
+    },
+    "plan": {
+      "p_bat_ch_kw": 0.0,
+      "p_bat_dis_kw": 0.0,
+      "p_el_kw": 0.0,
+      "u_el": 0,
+      "p_fc_kw": 19.99999,
+      "u_fc": 1,
+      "p_dg_kw": 0.0,
+      "u_dg": 0,
+      "predicted_unserved_kw": 1e-05,
+      "planned_soc": 0.5,
+      "planned_h2_kg": 2.1589823527807326
+    },
+    "actual": {
+      "load_kw": 20.0,
+      "pv_kw": 0.0,
+      "p_pv_used_kw": 0.0,
+      "p_pv_curt_kw": 0.0,
+      "p_dump_kw": 0.0,
+      "p_surplus_kw": 0.0,
+      "p_served_kw": 19.99999,
+      "p_bat_ch_kw": 0.0,
+      "p_bat_dis_kw": 0.0,
+      "u_el": 0.0,
+      "p_el_kw": 0.0,
+      "p_comp_kw": 0.0,
+      "u_fc": 1.0,
+      "p_fc_kw": 19.99999,
+      "u_dg": 0.0,
+      "p_dg_kw": 0.0,
+      "p_curt_kw": 0.0,
+      "p_unserved_kw": 9.999999999621423e-06,
+      "p_balance_error_kw": 0.0,
+      "h2_produced_kg": 0.0,
+      "h2_consumed_kg": 1.0910176472192672,
+      "soc": 0.5,
+      "h2_kg": 2.1589823527807326,
+      "diesel_fuel_l": 0.0,
+      "bat_throughput_kwh": 0.0,
+      "el_stress": 0.0,
+      "fc_stress": 0.08999998000000001,
+      "p_bat_ch_requested_kw": 0.0,
+      "p_bat_dis_requested_kw": 0.0,
+      "p_el_requested_kw": 0.0,
+      "p_fc_requested_kw": 19.99999,
+      "p_dg_requested_kw": 0.0
+    },
+    "frozen_checks": {
+      "PR_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "PA_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "PA_fuel_cell_minimum": {
+        "value": 19.99999,
+        "threshold": 5.0,
+        "passed": true
+      },
+      "PR_soc_from_plan": {
+        "value": 0.0,
+        "threshold": 0.001,
+        "passed": true
+      },
+      "PR_h2_kg_from_plan": {
+        "value": 0.0,
+        "threshold": 0.001,
+        "passed": true
+      }
+    },
+    "qualification": {
+      "MR_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "MA_balance": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "complete_finite_cells": {
+        "passed": true
+      },
+      "finite_plan_state": {
+        "passed": true
+      },
+      "attribution_identity": {
+        "passed": true
+      },
+      "witness_fc_power": {
+        "value": 9.999999999621423e-06,
+        "threshold": 2e-05,
+        "passed": true
+      },
+      "witness_fc_on": {
+        "value": 1.0,
+        "passed": true
+      },
+      "witness_positive_h2_use": {
+        "value": 1.0910176472192672,
+        "passed": true
+      },
+      "witness_h2_oracle": {
+        "value": 0.0,
+        "threshold": 1e-09,
+        "passed": true
+      },
+      "witness_h2_inventory": {
+        "value": 2.220446049250313e-16,
+        "threshold": 1e-09,
+        "passed": true
+      },
+      "witness_unserved_kwh": {
+        "value": 9.999999999621423e-06,
+        "threshold": 2e-05,
+        "passed": true
+      },
+      "witness_terminal": {
+        "passed": true
+      },
+      "witness_optimal_stages": {
+        "passed": true
+      },
+      "witness_zero_h2_produced_kg": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_el_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_dg_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_bat_ch_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      },
+      "witness_zero_p_bat_dis_kw": {
+        "value": 0.0,
+        "threshold": 1e-06,
+        "passed": true
+      }
+    }
+  }
+]

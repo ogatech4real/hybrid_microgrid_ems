@@ -1,0 +1,907 @@
+{
+  "provenance": {
+    "kind": "provenance",
+    "inputs": {
+      "results\\revision_validation\\stage4\\certified_attempts.jsonl": "cd0c8d61a6765b274ce17f1d44949a197e14a41ed1a0d0ad4c337d7c0577c7f9",
+      "results\\revision_validation\\stage4\\rejected_attempts.jsonl": "f3c1be5d25579e7473403b0e52e9a0346ae9653494f8a68c0799030d072f1914",
+      "results\\revision_validation\\stage4\\measured_summary.json": "a59c523b6e2a907df49ba1521a2464ae5c2d392fd33511685c2d3322df2a9e66",
+      "results\\revision_validation\\stage4\\norwegian_demand.json": "4470f2a421b9b79af3c15e3dea1538ac6a4894914b299f217a32d9f0d3adfd6a"
+    },
+    "source_hashes": {
+      "src\\experiments\\model_mismatch_validation.py": "77b092ecdb7badd4f8f2b9854c68f5a035fb4bca7abe25fa7449d61c5c572ff7",
+      "src\\experiments\\stage4_validation.py": "7a6bb0b75c472498b8b82386537a91b8164175511363b4bb99235fe50223c75d",
+      "src\\experiments\\model_mismatch_pilot.py": "cca2e57bec5f2c0018852438f3ff16898ad6fdedcc7f599d635b7b84336c00b0",
+      "src\\controllers\\milp_deterministic.py": "9dbacb648085d6a2e6661c4b4fc72a44d9ee45fc1099be34588460619896b6a9"
+    },
+    "audit_runner_sha256": "d5e2866bb8fc1f43162ecf16ec30b52f79029714c61b2937bd69fd336c1ef7d0",
+    "environment": {
+      "python": "3.14.7",
+      "scipy": "1.17.1",
+      "numpy": "2.4.2",
+      "platform": "Windows-11-10.0.26300-SP0"
+    },
+    "original_bands": {
+      "soc": [
+        0.495,
+        0.505
+      ],
+      "h2_kg": [
+        3.245,
+        3.255
+      ]
+    },
+    "h2_handoff_guard_kg": 1e-06,
+    "alternative": {
+      "id": "guarded_approach",
+      "remaining_hours_2_to_12": {
+        "soc": [
+          0.495,
+          0.505
+        ],
+        "h2_kg": [
+          3.2450010000000002,
+          3.255
+        ]
+      },
+      "remaining_hour_1": {
+        "soc": [
+          0.495,
+          0.505
+        ],
+        "h2_kg": [
+          3.245,
+          3.255
+        ]
+      },
+      "reason": "Protect the one-step handoff against the observed 5.06e-8 kg deficit. The 1e-6 kg guard is far below one minimum electrolyser interval; final bands stay fixed."
+    },
+    "local_probes": [
+      "replay six original boundaries",
+      "snap only final inherited H2 to exact floor for DET and ADAPT",
+      "zero Stage 2 allowance only at the two original FIX shedding hours"
+    ],
+    "comparison_limits": {
+      "raw_unserved_kwh": 1e-07,
+      "electrolyser_clipping_kwh": 1e-07,
+      "pairwise_soc": 0.005,
+      "pairwise_h2_kg": 0.01
+    }
+  },
+  "exact_original_boundary_replays": 6,
+  "local_probe_outcomes": {
+    "floor_snap": [
+      {
+        "policy": "deterministic",
+        "stage_statuses": [
+          0,
+          0
+        ],
+        "certified": true,
+        "final_state": {
+          "battery": {
+            "soc": 0.49499997625
+          },
+          "h2": {
+            "m_kg": 3.245
+          },
+          "el": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "fc": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "dg": {
+            "u_on": 1,
+            "up_count": 1,
+            "down_count": 0
+          }
+        }
+      },
+      {
+        "policy": "adaptive_release",
+        "stage_statuses": [
+          0,
+          0
+        ],
+        "certified": true,
+        "final_state": {
+          "battery": {
+            "soc": 0.49499997625
+          },
+          "h2": {
+            "m_kg": 3.245
+          },
+          "el": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "fc": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "dg": {
+            "u_on": 1,
+            "up_count": 1,
+            "down_count": 0
+          }
+        }
+      }
+    ],
+    "fix_allowance": [
+      {
+        "step": 24,
+        "original_unserved_kw": 1.0000000003174137e-05,
+        "original_stage1_shed_kwh": 0.0,
+        "original_stage2_shed_kwh": 1e-05,
+        "zero_cap_unserved_kw": 0.0,
+        "zero_cap_certified": true
+      },
+      {
+        "step": 44,
+        "original_unserved_kw": 1.0000000003174137e-05,
+        "original_stage1_shed_kwh": 0.0,
+        "original_stage2_shed_kwh": 1e-05,
+        "zero_cap_unserved_kw": 0.0,
+        "zero_cap_certified": true
+      }
+    ]
+  },
+  "original": {
+    "cases": [
+      {
+        "case_id": "january_2_deterministic",
+        "policy": "deterministic",
+        "control": null,
+        "attempted_hours": 24,
+        "completed_hours": 23,
+        "requested_hours": 24,
+        "diagnostically_evaluable_hours": 23,
+        "active_fault_hours": 0,
+        "detected_hours": 0,
+        "active_fault_detection_rate": null,
+        "false_alarm_count": 0,
+        "false_alarm_rate": 0.0,
+        "first_detection_step": null,
+        "detection_delay_hours": null,
+        "certification_failures": 1,
+        "stop_step": 47,
+        "failure_reasons": {
+          "optimization_error": 1
+        },
+        "adaptive_checks": 0,
+        "adaptive_releases": 0,
+        "adaptive_completed_history": 23,
+        "actual_clipping_hours_attempted": 0,
+        "actual_clipping_hours_certified": 0,
+        "final_certified_state": {
+          "battery": {
+            "soc": 0.31098822798582976
+          },
+          "h2": {
+            "m_kg": 3.244999949426001
+          },
+          "el": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "fc": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "dg": {
+            "u_on": 0,
+            "up_count": 0,
+            "down_count": 3
+          }
+        },
+        "detection_state_effects": null,
+        "residual_envelopes": {
+          "soc": {
+            "matched_plan_residual": 1.1102230246251565e-16,
+            "reference_plan_residual": 1.1102230246251565e-16,
+            "total_residual": 1.1102230246251565e-16,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          },
+          "h2_kg": {
+            "matched_plan_residual": 1.8311001603876775e-09,
+            "reference_plan_residual": 1.8311001603876775e-09,
+            "total_residual": 1.8311001603876775e-09,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          }
+        },
+        "status": "STOPPED_UNCERTIFIED",
+        "completed_steps": 23,
+        "hours": 24,
+        "joint_reserve_met": false,
+        "el_clipping_kwh": 9.389317767727334e-08,
+        "reliability": {
+          "raw_unserved_kwh": 3.0000000039720476e-05,
+          "engineering_unserved_kwh": 0.0,
+          "engineering_lolp_fraction": 0.0,
+          "engineering_loss_event_count": 0,
+          "shortfall_event_threshold_kw": 0.001,
+          "shortfall_energy_threshold_kwh_per_step": 0.001
+        },
+        "diesel_fuel_l": 290.8852862042266,
+        "flows_kwh": {
+          "load_kw": 1109.951,
+          "pv_kw": 0.0,
+          "p_dg_kw": 1213.114937291939,
+          "p_bat_ch_kw": 651.7918245258896,
+          "p_bat_dis_kw": 660.066595,
+          "p_el_kw": 166.3936127913363,
+          "p_comp_kw": 4.6224999747130004,
+          "p_fc_kw": 59.577375,
+          "p_pv_curt_kw": 0.0,
+          "p_dump_kw": 3.907985046680551e-14
+        },
+        "h2_produced_kg": 3.244999949426001,
+        "h2_consumed_kg": 3.25,
+        "initial": {
+          "soc": 0.5,
+          "h2_kg": 3.25
+        },
+        "final": {
+          "soc": 0.31098822798582976,
+          "h2_kg": 3.244999949426001
+        },
+        "final_planned": null,
+        "electrical_max_abs_kw_by_cell": {
+          "MR": 1.3766765505351941e-14,
+          "MA": 1.3766765505351941e-14,
+          "PR": 1.3766765505351941e-14,
+          "PA": 1.3766765505351941e-14
+        },
+        "engineering_unserved_kwh": 3.0000000039720476e-05,
+        "strict_pass": false
+      },
+      {
+        "case_id": "january_2_fixed_2kg",
+        "policy": "fixed_2kg",
+        "control": null,
+        "attempted_hours": 24,
+        "completed_hours": 24,
+        "requested_hours": 24,
+        "diagnostically_evaluable_hours": 24,
+        "active_fault_hours": 0,
+        "detected_hours": 0,
+        "active_fault_detection_rate": null,
+        "false_alarm_count": 0,
+        "false_alarm_rate": 0.0,
+        "first_detection_step": null,
+        "detection_delay_hours": null,
+        "certification_failures": 0,
+        "stop_step": null,
+        "failure_reasons": {},
+        "adaptive_checks": 0,
+        "adaptive_releases": 0,
+        "adaptive_completed_history": 24,
+        "actual_clipping_hours_attempted": 0,
+        "actual_clipping_hours_certified": 0,
+        "final_certified_state": {
+          "battery": {
+            "soc": 0.5049999999999999
+          },
+          "h2": {
+            "m_kg": 3.245
+          },
+          "el": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "fc": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "dg": {
+            "u_on": 1,
+            "up_count": 3,
+            "down_count": 0
+          }
+        },
+        "detection_state_effects": null,
+        "residual_envelopes": {
+          "soc": {
+            "matched_plan_residual": 1.1102230246251565e-16,
+            "reference_plan_residual": 1.1102230246251565e-16,
+            "total_residual": 1.1102230246251565e-16,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          },
+          "h2_kg": {
+            "matched_plan_residual": 4.440892098500626e-16,
+            "reference_plan_residual": 4.440892098500626e-16,
+            "total_residual": 4.440892098500626e-16,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          }
+        },
+        "status": "COMPLETE",
+        "completed_steps": 24,
+        "hours": 24,
+        "joint_reserve_met": true,
+        "el_clipping_kwh": 0.0,
+        "reliability": {
+          "raw_unserved_kwh": 2.0000000048980837e-05,
+          "engineering_unserved_kwh": 0.0,
+          "engineering_lolp_fraction": 0.0,
+          "engineering_loss_event_count": 0,
+          "shortfall_event_threshold_kw": 0.001,
+          "shortfall_energy_threshold_kwh_per_step": 0.001
+        },
+        "diesel_fuel_l": 317.5849613573407,
+        "flows_kwh": {
+          "load_kw": 1170.3220000000001,
+          "pv_kw": 0.0,
+          "p_dg_kw": 1307.2043698060943,
+          "p_bat_ch_kw": 763.7348698060943,
+          "p_bat_dis_kw": 687.37072,
+          "p_el_kw": 76.65899999999999,
+          "p_comp_kw": 2.7475,
+          "p_fc_kw": 27.49725,
+          "p_pv_curt_kw": 0.0,
+          "p_dump_kw": 8.608990000000055
+        },
+        "h2_produced_kg": 1.4949999999999999,
+        "h2_consumed_kg": 1.5,
+        "initial": {
+          "soc": 0.5,
+          "h2_kg": 3.25
+        },
+        "final": {
+          "soc": 0.5049999999999999,
+          "h2_kg": 3.245
+        },
+        "final_planned": {
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 48.97999,
+          "p_el_kw": 0.0,
+          "u_el": 0,
+          "p_fc_kw": 0.0,
+          "u_fc": 0,
+          "p_dg_kw": 20.0,
+          "u_dg": 1,
+          "predicted_unserved_kw": 0.0,
+          "planned_soc": 0.505,
+          "planned_h2_kg": 3.245
+        },
+        "electrical_max_abs_kw_by_cell": {
+          "MR": 7.327471962526033e-15,
+          "MA": 7.327471962526033e-15,
+          "PR": 7.327471962526033e-15,
+          "PA": 7.327471962526033e-15
+        },
+        "engineering_unserved_kwh": 2.0000000048980837e-05,
+        "strict_pass": false
+      },
+      {
+        "case_id": "january_2_adaptive_release",
+        "policy": "adaptive_release",
+        "control": null,
+        "attempted_hours": 24,
+        "completed_hours": 23,
+        "requested_hours": 24,
+        "diagnostically_evaluable_hours": 23,
+        "active_fault_hours": 0,
+        "detected_hours": 0,
+        "active_fault_detection_rate": null,
+        "false_alarm_count": 0,
+        "false_alarm_rate": 0.0,
+        "first_detection_step": null,
+        "detection_delay_hours": null,
+        "certification_failures": 1,
+        "stop_step": 47,
+        "failure_reasons": {
+          "optimization_error": 1
+        },
+        "adaptive_checks": 0,
+        "adaptive_releases": 0,
+        "adaptive_completed_history": 23,
+        "actual_clipping_hours_attempted": 0,
+        "actual_clipping_hours_certified": 0,
+        "final_certified_state": {
+          "battery": {
+            "soc": 0.31098822798582976
+          },
+          "h2": {
+            "m_kg": 3.244999949426001
+          },
+          "el": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "fc": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "dg": {
+            "u_on": 0,
+            "up_count": 0,
+            "down_count": 3
+          }
+        },
+        "detection_state_effects": null,
+        "residual_envelopes": {
+          "soc": {
+            "matched_plan_residual": 1.1102230246251565e-16,
+            "reference_plan_residual": 1.1102230246251565e-16,
+            "total_residual": 1.1102230246251565e-16,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          },
+          "h2_kg": {
+            "matched_plan_residual": 1.8311001603876775e-09,
+            "reference_plan_residual": 1.8311001603876775e-09,
+            "total_residual": 1.8311001603876775e-09,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          }
+        },
+        "status": "STOPPED_UNCERTIFIED",
+        "completed_steps": 23,
+        "hours": 24,
+        "joint_reserve_met": false,
+        "el_clipping_kwh": 9.389317767727334e-08,
+        "reliability": {
+          "raw_unserved_kwh": 3.0000000039720476e-05,
+          "engineering_unserved_kwh": 0.0,
+          "engineering_lolp_fraction": 0.0,
+          "engineering_loss_event_count": 0,
+          "shortfall_event_threshold_kw": 0.001,
+          "shortfall_energy_threshold_kwh_per_step": 0.001
+        },
+        "diesel_fuel_l": 290.8852862042266,
+        "flows_kwh": {
+          "load_kw": 1109.951,
+          "pv_kw": 0.0,
+          "p_dg_kw": 1213.114937291939,
+          "p_bat_ch_kw": 651.7918245258896,
+          "p_bat_dis_kw": 660.066595,
+          "p_el_kw": 166.3936127913363,
+          "p_comp_kw": 4.6224999747130004,
+          "p_fc_kw": 59.577375,
+          "p_pv_curt_kw": 0.0,
+          "p_dump_kw": 3.907985046680551e-14
+        },
+        "h2_produced_kg": 3.244999949426001,
+        "h2_consumed_kg": 3.25,
+        "initial": {
+          "soc": 0.5,
+          "h2_kg": 3.25
+        },
+        "final": {
+          "soc": 0.31098822798582976,
+          "h2_kg": 3.244999949426001
+        },
+        "final_planned": null,
+        "electrical_max_abs_kw_by_cell": {
+          "MR": 1.3766765505351941e-14,
+          "MA": 1.3766765505351941e-14,
+          "PR": 1.3766765505351941e-14,
+          "PA": 1.3766765505351941e-14
+        },
+        "engineering_unserved_kwh": 3.0000000039720476e-05,
+        "strict_pass": false
+      }
+    ],
+    "inventory_pairs": [
+      {
+        "left": "deterministic",
+        "right": "fixed_2kg",
+        "both_complete": false,
+        "last_certified_soc_gap": 0.19401177201417014,
+        "last_certified_h2_gap_kg": 5.057399921071237e-08,
+        "terminal_pair_matched": false
+      },
+      {
+        "left": "deterministic",
+        "right": "adaptive_release",
+        "both_complete": false,
+        "last_certified_soc_gap": 0.0,
+        "last_certified_h2_gap_kg": 0.0,
+        "terminal_pair_matched": false
+      },
+      {
+        "left": "fixed_2kg",
+        "right": "adaptive_release",
+        "both_complete": false,
+        "last_certified_soc_gap": 0.19401177201417014,
+        "last_certified_h2_gap_kg": 5.057399921071237e-08,
+        "terminal_pair_matched": false
+      }
+    ],
+    "jointly_admissible": false
+  },
+  "guarded_approach": {
+    "cases": [
+      {
+        "case_id": "guarded_approach_deterministic",
+        "policy": "deterministic",
+        "control": null,
+        "attempted_hours": 24,
+        "completed_hours": 24,
+        "requested_hours": 24,
+        "diagnostically_evaluable_hours": 24,
+        "active_fault_hours": 0,
+        "detected_hours": 0,
+        "active_fault_detection_rate": null,
+        "false_alarm_count": 0,
+        "false_alarm_rate": 0.0,
+        "first_detection_step": null,
+        "detection_delay_hours": null,
+        "certification_failures": 0,
+        "stop_step": null,
+        "failure_reasons": {},
+        "adaptive_checks": 0,
+        "adaptive_releases": 0,
+        "adaptive_completed_history": 24,
+        "actual_clipping_hours_attempted": 0,
+        "actual_clipping_hours_certified": 0,
+        "final_certified_state": {
+          "battery": {
+            "soc": 0.5049999999999999
+          },
+          "h2": {
+            "m_kg": 3.2450010000000002
+          },
+          "el": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "fc": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "dg": {
+            "u_on": 1,
+            "up_count": 3,
+            "down_count": 0
+          }
+        },
+        "detection_state_effects": null,
+        "residual_envelopes": {
+          "soc": {
+            "matched_plan_residual": 1.1102230246251565e-16,
+            "reference_plan_residual": 1.1102230246251565e-16,
+            "total_residual": 1.1102230246251565e-16,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          },
+          "h2_kg": {
+            "matched_plan_residual": 0.0,
+            "reference_plan_residual": 0.0,
+            "total_residual": 0.0,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          }
+        },
+        "status": "COMPLETE",
+        "completed_steps": 24,
+        "hours": 24,
+        "joint_reserve_met": true,
+        "el_clipping_kwh": 0.0,
+        "reliability": {
+          "raw_unserved_kwh": 2.0000000034769982e-05,
+          "engineering_unserved_kwh": 0.0,
+          "engineering_lolp_fraction": 0.0,
+          "engineering_loss_event_count": 0,
+          "shortfall_event_threshold_kw": 0.001,
+          "shortfall_energy_threshold_kwh_per_step": 0.001
+        },
+        "diesel_fuel_l": 328.11321467027534,
+        "flows_kwh": {
+          "load_kw": 1170.3220000000001,
+          "pv_kw": 0.0,
+          "p_dg_kw": 1368.6964303194331,
+          "p_bat_ch_kw": 783.8632631578948,
+          "p_bat_dis_kw": 705.536595,
+          "p_el_kw": 166.39366666153845,
+          "p_comp_kw": 4.6225005,
+          "p_fc_kw": 59.577375,
+          "p_pv_curt_kw": 0.0,
+          "p_dump_kw": 8.608990000000027
+        },
+        "h2_produced_kg": 3.2450010000000002,
+        "h2_consumed_kg": 3.25,
+        "initial": {
+          "soc": 0.5,
+          "h2_kg": 3.25
+        },
+        "final": {
+          "soc": 0.5049999999999999,
+          "h2_kg": 3.2450010000000002
+        },
+        "final_planned": {
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 48.97999,
+          "p_el_kw": 0.0,
+          "u_el": 0,
+          "p_fc_kw": 0.0,
+          "u_fc": 0,
+          "p_dg_kw": 20.0,
+          "u_dg": 1,
+          "predicted_unserved_kw": 0.0,
+          "planned_soc": 0.505,
+          "planned_h2_kg": 3.2450010000000002
+        },
+        "electrical_max_abs_kw_by_cell": {
+          "MR": 4.440892098500626e-15,
+          "MA": 4.440892098500626e-15,
+          "PR": 4.440892098500626e-15,
+          "PA": 4.440892098500626e-15
+        },
+        "engineering_unserved_kwh": 2.0000000034769982e-05,
+        "strict_pass": false
+      },
+      {
+        "case_id": "guarded_approach_fixed_2kg",
+        "policy": "fixed_2kg",
+        "control": null,
+        "attempted_hours": 24,
+        "completed_hours": 24,
+        "requested_hours": 24,
+        "diagnostically_evaluable_hours": 24,
+        "active_fault_hours": 0,
+        "detected_hours": 0,
+        "active_fault_detection_rate": null,
+        "false_alarm_count": 0,
+        "false_alarm_rate": 0.0,
+        "first_detection_step": null,
+        "detection_delay_hours": null,
+        "certification_failures": 0,
+        "stop_step": null,
+        "failure_reasons": {},
+        "adaptive_checks": 0,
+        "adaptive_releases": 0,
+        "adaptive_completed_history": 24,
+        "actual_clipping_hours_attempted": 0,
+        "actual_clipping_hours_certified": 0,
+        "final_certified_state": {
+          "battery": {
+            "soc": 0.5049999999999999
+          },
+          "h2": {
+            "m_kg": 3.2450010000000002
+          },
+          "el": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "fc": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "dg": {
+            "u_on": 1,
+            "up_count": 3,
+            "down_count": 0
+          }
+        },
+        "detection_state_effects": null,
+        "residual_envelopes": {
+          "soc": {
+            "matched_plan_residual": 1.1102230246251565e-16,
+            "reference_plan_residual": 1.1102230246251565e-16,
+            "total_residual": 1.1102230246251565e-16,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          },
+          "h2_kg": {
+            "matched_plan_residual": 3.1086244689504383e-15,
+            "reference_plan_residual": 3.1086244689504383e-15,
+            "total_residual": 3.1086244689504383e-15,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          }
+        },
+        "status": "COMPLETE",
+        "completed_steps": 24,
+        "hours": 24,
+        "joint_reserve_met": true,
+        "el_clipping_kwh": 0.0,
+        "reliability": {
+          "raw_unserved_kwh": 2.0000000048980837e-05,
+          "engineering_unserved_kwh": 0.0,
+          "engineering_lolp_fraction": 0.0,
+          "engineering_loss_event_count": 0,
+          "shortfall_event_threshold_kw": 0.001,
+          "shortfall_energy_threshold_kwh_per_step": 0.001
+        },
+        "diesel_fuel_l": 317.58497274826385,
+        "flows_kwh": {
+          "load_kw": 1170.3220000000001,
+          "pv_kw": 0.0,
+          "p_dg_kw": 1307.2044215830176,
+          "p_bat_ch_kw": 763.7348698060945,
+          "p_bat_dis_kw": 687.3707200000002,
+          "p_el_kw": 76.65905127692308,
+          "p_comp_kw": 2.7475005,
+          "p_fc_kw": 27.49725,
+          "p_pv_curt_kw": 0.0,
+          "p_dump_kw": 8.608990000000198
+        },
+        "h2_produced_kg": 1.4950010000000002,
+        "h2_consumed_kg": 1.5,
+        "initial": {
+          "soc": 0.5,
+          "h2_kg": 3.25
+        },
+        "final": {
+          "soc": 0.5049999999999999,
+          "h2_kg": 3.2450010000000002
+        },
+        "final_planned": {
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 48.97999,
+          "p_el_kw": 0.0,
+          "u_el": 0,
+          "p_fc_kw": 0.0,
+          "u_fc": 0,
+          "p_dg_kw": 20.0,
+          "u_dg": 1,
+          "predicted_unserved_kw": 0.0,
+          "planned_soc": 0.505,
+          "planned_h2_kg": 3.2450010000000002
+        },
+        "electrical_max_abs_kw_by_cell": {
+          "MR": 8.215650382226158e-15,
+          "MA": 8.215650382226158e-15,
+          "PR": 8.215650382226158e-15,
+          "PA": 8.215650382226158e-15
+        },
+        "engineering_unserved_kwh": 2.0000000048980837e-05,
+        "strict_pass": false
+      },
+      {
+        "case_id": "guarded_approach_adaptive_release",
+        "policy": "adaptive_release",
+        "control": null,
+        "attempted_hours": 24,
+        "completed_hours": 24,
+        "requested_hours": 24,
+        "diagnostically_evaluable_hours": 24,
+        "active_fault_hours": 0,
+        "detected_hours": 0,
+        "active_fault_detection_rate": null,
+        "false_alarm_count": 0,
+        "false_alarm_rate": 0.0,
+        "first_detection_step": null,
+        "detection_delay_hours": null,
+        "certification_failures": 0,
+        "stop_step": null,
+        "failure_reasons": {},
+        "adaptive_checks": 0,
+        "adaptive_releases": 0,
+        "adaptive_completed_history": 24,
+        "actual_clipping_hours_attempted": 0,
+        "actual_clipping_hours_certified": 0,
+        "final_certified_state": {
+          "battery": {
+            "soc": 0.5049999999999999
+          },
+          "h2": {
+            "m_kg": 3.2450010000000002
+          },
+          "el": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "fc": {
+            "u_on": 0,
+            "p_prev": 0.0
+          },
+          "dg": {
+            "u_on": 1,
+            "up_count": 3,
+            "down_count": 0
+          }
+        },
+        "detection_state_effects": null,
+        "residual_envelopes": {
+          "soc": {
+            "matched_plan_residual": 1.1102230246251565e-16,
+            "reference_plan_residual": 1.1102230246251565e-16,
+            "total_residual": 1.1102230246251565e-16,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          },
+          "h2_kg": {
+            "matched_plan_residual": 0.0,
+            "reference_plan_residual": 0.0,
+            "total_residual": 0.0,
+            "parameter_effect_reference": 0.0,
+            "parameter_effect_actual": 0.0
+          }
+        },
+        "status": "COMPLETE",
+        "completed_steps": 24,
+        "hours": 24,
+        "joint_reserve_met": true,
+        "el_clipping_kwh": 0.0,
+        "reliability": {
+          "raw_unserved_kwh": 2.0000000034769982e-05,
+          "engineering_unserved_kwh": 0.0,
+          "engineering_lolp_fraction": 0.0,
+          "engineering_loss_event_count": 0,
+          "shortfall_event_threshold_kw": 0.001,
+          "shortfall_energy_threshold_kwh_per_step": 0.001
+        },
+        "diesel_fuel_l": 328.11321467027534,
+        "flows_kwh": {
+          "load_kw": 1170.3220000000001,
+          "pv_kw": 0.0,
+          "p_dg_kw": 1368.6964303194331,
+          "p_bat_ch_kw": 783.8632631578948,
+          "p_bat_dis_kw": 705.536595,
+          "p_el_kw": 166.39366666153845,
+          "p_comp_kw": 4.6225005,
+          "p_fc_kw": 59.577375,
+          "p_pv_curt_kw": 0.0,
+          "p_dump_kw": 8.608990000000027
+        },
+        "h2_produced_kg": 3.2450010000000002,
+        "h2_consumed_kg": 3.25,
+        "initial": {
+          "soc": 0.5,
+          "h2_kg": 3.25
+        },
+        "final": {
+          "soc": 0.5049999999999999,
+          "h2_kg": 3.2450010000000002
+        },
+        "final_planned": {
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 48.97999,
+          "p_el_kw": 0.0,
+          "u_el": 0,
+          "p_fc_kw": 0.0,
+          "u_fc": 0,
+          "p_dg_kw": 20.0,
+          "u_dg": 1,
+          "predicted_unserved_kw": 0.0,
+          "planned_soc": 0.505,
+          "planned_h2_kg": 3.2450010000000002
+        },
+        "electrical_max_abs_kw_by_cell": {
+          "MR": 4.440892098500626e-15,
+          "MA": 4.440892098500626e-15,
+          "PR": 4.440892098500626e-15,
+          "PA": 4.440892098500626e-15
+        },
+        "engineering_unserved_kwh": 2.0000000034769982e-05,
+        "strict_pass": false
+      }
+    ],
+    "inventory_pairs": [
+      {
+        "left": "deterministic",
+        "right": "fixed_2kg",
+        "both_complete": true,
+        "last_certified_soc_gap": 0.0,
+        "last_certified_h2_gap_kg": 0.0,
+        "terminal_pair_matched": true
+      },
+      {
+        "left": "deterministic",
+        "right": "adaptive_release",
+        "both_complete": true,
+        "last_certified_soc_gap": 0.0,
+        "last_certified_h2_gap_kg": 0.0,
+        "terminal_pair_matched": true
+      },
+      {
+        "left": "fixed_2kg",
+        "right": "adaptive_release",
+        "both_complete": true,
+        "last_certified_soc_gap": 0.0,
+        "last_certified_h2_gap_kg": 0.0,
+        "terminal_pair_matched": true
+      }
+    ],
+    "jointly_admissible": false
+  }
+}

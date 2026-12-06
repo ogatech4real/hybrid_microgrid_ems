@@ -1,0 +1,887 @@
+{
+  "source_md5": "8491f9ac848abce2def6409018bcdc06",
+  "meter_ids": [
+    "E-U 001",
+    "E-U 002",
+    "E-U 003",
+    "E-U 004",
+    "E-U 005",
+    "E-U 006",
+    "E-U 008",
+    "E-U 009",
+    "E-U 010",
+    "E-U 012"
+  ],
+  "blocks": {
+    "2024-02-06": [
+      {
+        "workbook_row": 842,
+        "raw_timestamp": "2024-02-04 23:59:55.800000",
+        "aligned_hour": "2024-02-05 00:00:00",
+        "load_kw": 56.095
+      },
+      {
+        "workbook_row": 843,
+        "raw_timestamp": "2024-02-05 00:59:55.795000",
+        "aligned_hour": "2024-02-05 01:00:00",
+        "load_kw": 54.675
+      },
+      {
+        "workbook_row": 844,
+        "raw_timestamp": "2024-02-05 01:59:55.790000",
+        "aligned_hour": "2024-02-05 02:00:00",
+        "load_kw": 55.65
+      },
+      {
+        "workbook_row": 845,
+        "raw_timestamp": "2024-02-05 02:59:55.785000",
+        "aligned_hour": "2024-02-05 03:00:00",
+        "load_kw": 53.5
+      },
+      {
+        "workbook_row": 846,
+        "raw_timestamp": "2024-02-05 03:59:55.780000",
+        "aligned_hour": "2024-02-05 04:00:00",
+        "load_kw": 52.281
+      },
+      {
+        "workbook_row": 847,
+        "raw_timestamp": "2024-02-05 04:59:55.775000",
+        "aligned_hour": "2024-02-05 05:00:00",
+        "load_kw": 46.866
+      },
+      {
+        "workbook_row": 848,
+        "raw_timestamp": "2024-02-05 05:59:55.770000",
+        "aligned_hour": "2024-02-05 06:00:00",
+        "load_kw": 44.975
+      },
+      {
+        "workbook_row": 849,
+        "raw_timestamp": "2024-02-05 06:59:55.765000",
+        "aligned_hour": "2024-02-05 07:00:00",
+        "load_kw": 48.492
+      },
+      {
+        "workbook_row": 850,
+        "raw_timestamp": "2024-02-05 07:59:55.760000",
+        "aligned_hour": "2024-02-05 08:00:00",
+        "load_kw": 42.415
+      },
+      {
+        "workbook_row": 851,
+        "raw_timestamp": "2024-02-05 08:59:55.755000",
+        "aligned_hour": "2024-02-05 09:00:00",
+        "load_kw": 39.189
+      },
+      {
+        "workbook_row": 852,
+        "raw_timestamp": "2024-02-05 09:59:55.750000",
+        "aligned_hour": "2024-02-05 10:00:00",
+        "load_kw": 38.643
+      },
+      {
+        "workbook_row": 853,
+        "raw_timestamp": "2024-02-05 10:59:55.745000",
+        "aligned_hour": "2024-02-05 11:00:00",
+        "load_kw": 36.161
+      },
+      {
+        "workbook_row": 854,
+        "raw_timestamp": "2024-02-05 11:59:55.740000",
+        "aligned_hour": "2024-02-05 12:00:00",
+        "load_kw": 36.349
+      },
+      {
+        "workbook_row": 855,
+        "raw_timestamp": "2024-02-05 12:59:55.735000",
+        "aligned_hour": "2024-02-05 13:00:00",
+        "load_kw": 37.419000000000004
+      },
+      {
+        "workbook_row": 856,
+        "raw_timestamp": "2024-02-05 13:59:55.730000",
+        "aligned_hour": "2024-02-05 14:00:00",
+        "load_kw": 36.166
+      },
+      {
+        "workbook_row": 857,
+        "raw_timestamp": "2024-02-05 14:59:55.725000",
+        "aligned_hour": "2024-02-05 15:00:00",
+        "load_kw": 37.115
+      },
+      {
+        "workbook_row": 858,
+        "raw_timestamp": "2024-02-05 15:59:55.720000",
+        "aligned_hour": "2024-02-05 16:00:00",
+        "load_kw": 37.571
+      },
+      {
+        "workbook_row": 859,
+        "raw_timestamp": "2024-02-05 16:59:55.715000",
+        "aligned_hour": "2024-02-05 17:00:00",
+        "load_kw": 39.761
+      },
+      {
+        "workbook_row": 860,
+        "raw_timestamp": "2024-02-05 17:59:55.710000",
+        "aligned_hour": "2024-02-05 18:00:00",
+        "load_kw": 42.508
+      },
+      {
+        "workbook_row": 861,
+        "raw_timestamp": "2024-02-05 18:59:55.705000",
+        "aligned_hour": "2024-02-05 19:00:00",
+        "load_kw": 45.135
+      },
+      {
+        "workbook_row": 862,
+        "raw_timestamp": "2024-02-05 19:59:55.700000",
+        "aligned_hour": "2024-02-05 20:00:00",
+        "load_kw": 49.105
+      },
+      {
+        "workbook_row": 863,
+        "raw_timestamp": "2024-02-05 20:59:55.695000",
+        "aligned_hour": "2024-02-05 21:00:00",
+        "load_kw": 50.337
+      },
+      {
+        "workbook_row": 864,
+        "raw_timestamp": "2024-02-05 21:59:55.690000",
+        "aligned_hour": "2024-02-05 22:00:00",
+        "load_kw": 50.166
+      },
+      {
+        "workbook_row": 865,
+        "raw_timestamp": "2024-02-05 22:59:55.685000",
+        "aligned_hour": "2024-02-05 23:00:00",
+        "load_kw": 50.582
+      },
+      {
+        "workbook_row": 866,
+        "raw_timestamp": "2024-02-05 23:59:55.680000",
+        "aligned_hour": "2024-02-06 00:00:00",
+        "load_kw": 48.868
+      },
+      {
+        "workbook_row": 867,
+        "raw_timestamp": "2024-02-06 00:59:55.675000",
+        "aligned_hour": "2024-02-06 01:00:00",
+        "load_kw": 51.609
+      },
+      {
+        "workbook_row": 868,
+        "raw_timestamp": "2024-02-06 01:59:55.670000",
+        "aligned_hour": "2024-02-06 02:00:00",
+        "load_kw": 47.128
+      },
+      {
+        "workbook_row": 869,
+        "raw_timestamp": "2024-02-06 02:59:55.665000",
+        "aligned_hour": "2024-02-06 03:00:00",
+        "load_kw": 46.506
+      },
+      {
+        "workbook_row": 870,
+        "raw_timestamp": "2024-02-06 03:59:55.660000",
+        "aligned_hour": "2024-02-06 04:00:00",
+        "load_kw": 50.933
+      },
+      {
+        "workbook_row": 871,
+        "raw_timestamp": "2024-02-06 04:59:55.655000",
+        "aligned_hour": "2024-02-06 05:00:00",
+        "load_kw": 49.163
+      },
+      {
+        "workbook_row": 872,
+        "raw_timestamp": "2024-02-06 05:59:55.650000",
+        "aligned_hour": "2024-02-06 06:00:00",
+        "load_kw": 49.595
+      },
+      {
+        "workbook_row": 873,
+        "raw_timestamp": "2024-02-06 06:59:55.645000",
+        "aligned_hour": "2024-02-06 07:00:00",
+        "load_kw": 48.38
+      },
+      {
+        "workbook_row": 874,
+        "raw_timestamp": "2024-02-06 07:59:55.640000",
+        "aligned_hour": "2024-02-06 08:00:00",
+        "load_kw": 48.202
+      },
+      {
+        "workbook_row": 875,
+        "raw_timestamp": "2024-02-06 08:59:55.635000",
+        "aligned_hour": "2024-02-06 09:00:00",
+        "load_kw": 49.353
+      },
+      {
+        "workbook_row": 876,
+        "raw_timestamp": "2024-02-06 09:59:55.630000",
+        "aligned_hour": "2024-02-06 10:00:00",
+        "load_kw": 49.658
+      },
+      {
+        "workbook_row": 877,
+        "raw_timestamp": "2024-02-06 10:59:55.625000",
+        "aligned_hour": "2024-02-06 11:00:00",
+        "load_kw": 44.414
+      },
+      {
+        "workbook_row": 878,
+        "raw_timestamp": "2024-02-06 11:59:55.620000",
+        "aligned_hour": "2024-02-06 12:00:00",
+        "load_kw": 44.643
+      },
+      {
+        "workbook_row": 879,
+        "raw_timestamp": "2024-02-06 12:59:55.615000",
+        "aligned_hour": "2024-02-06 13:00:00",
+        "load_kw": 42.501
+      },
+      {
+        "workbook_row": 880,
+        "raw_timestamp": "2024-02-06 13:59:55.610000",
+        "aligned_hour": "2024-02-06 14:00:00",
+        "load_kw": 45.278
+      },
+      {
+        "workbook_row": 881,
+        "raw_timestamp": "2024-02-06 14:59:55.605000",
+        "aligned_hour": "2024-02-06 15:00:00",
+        "load_kw": 43.211
+      },
+      {
+        "workbook_row": 882,
+        "raw_timestamp": "2024-02-06 15:59:55.600000",
+        "aligned_hour": "2024-02-06 16:00:00",
+        "load_kw": 46.22
+      },
+      {
+        "workbook_row": 883,
+        "raw_timestamp": "2024-02-06 16:59:55.595000",
+        "aligned_hour": "2024-02-06 17:00:00",
+        "load_kw": 48.253
+      },
+      {
+        "workbook_row": 884,
+        "raw_timestamp": "2024-02-06 17:59:55.590000",
+        "aligned_hour": "2024-02-06 18:00:00",
+        "load_kw": 47.68
+      },
+      {
+        "workbook_row": 885,
+        "raw_timestamp": "2024-02-06 18:59:55.585000",
+        "aligned_hour": "2024-02-06 19:00:00",
+        "load_kw": 46.351
+      },
+      {
+        "workbook_row": 886,
+        "raw_timestamp": "2024-02-06 19:59:55.580000",
+        "aligned_hour": "2024-02-06 20:00:00",
+        "load_kw": 49.364
+      },
+      {
+        "workbook_row": 887,
+        "raw_timestamp": "2024-02-06 20:59:55.575000",
+        "aligned_hour": "2024-02-06 21:00:00",
+        "load_kw": 48.122
+      },
+      {
+        "workbook_row": 888,
+        "raw_timestamp": "2024-02-06 21:59:55.570000",
+        "aligned_hour": "2024-02-06 22:00:00",
+        "load_kw": 50.086
+      },
+      {
+        "workbook_row": 889,
+        "raw_timestamp": "2024-02-06 22:59:55.565000",
+        "aligned_hour": "2024-02-06 23:00:00",
+        "load_kw": 50.375
+      }
+    ],
+    "2024-05-07": [
+      {
+        "workbook_row": 3026,
+        "raw_timestamp": "2024-05-05 23:59:44.880000",
+        "aligned_hour": "2024-05-06 00:00:00",
+        "load_kw": 15.126
+      },
+      {
+        "workbook_row": 3027,
+        "raw_timestamp": "2024-05-06 00:59:44.875000",
+        "aligned_hour": "2024-05-06 01:00:00",
+        "load_kw": 19.344
+      },
+      {
+        "workbook_row": 3028,
+        "raw_timestamp": "2024-05-06 01:59:44.870000",
+        "aligned_hour": "2024-05-06 02:00:00",
+        "load_kw": 21.38
+      },
+      {
+        "workbook_row": 3029,
+        "raw_timestamp": "2024-05-06 02:59:44.865000",
+        "aligned_hour": "2024-05-06 03:00:00",
+        "load_kw": 18.802
+      },
+      {
+        "workbook_row": 3030,
+        "raw_timestamp": "2024-05-06 03:59:44.860000",
+        "aligned_hour": "2024-05-06 04:00:00",
+        "load_kw": 22.967
+      },
+      {
+        "workbook_row": 3031,
+        "raw_timestamp": "2024-05-06 04:59:44.855000",
+        "aligned_hour": "2024-05-06 05:00:00",
+        "load_kw": 21.116
+      },
+      {
+        "workbook_row": 3032,
+        "raw_timestamp": "2024-05-06 05:59:44.850000",
+        "aligned_hour": "2024-05-06 06:00:00",
+        "load_kw": 26.937
+      },
+      {
+        "workbook_row": 3033,
+        "raw_timestamp": "2024-05-06 06:59:44.845000",
+        "aligned_hour": "2024-05-06 07:00:00",
+        "load_kw": 27.476
+      },
+      {
+        "workbook_row": 3034,
+        "raw_timestamp": "2024-05-06 07:59:44.840000",
+        "aligned_hour": "2024-05-06 08:00:00",
+        "load_kw": 24.324
+      },
+      {
+        "workbook_row": 3035,
+        "raw_timestamp": "2024-05-06 08:59:44.835000",
+        "aligned_hour": "2024-05-06 09:00:00",
+        "load_kw": 24.621
+      },
+      {
+        "workbook_row": 3036,
+        "raw_timestamp": "2024-05-06 09:59:44.830000",
+        "aligned_hour": "2024-05-06 10:00:00",
+        "load_kw": 18.149
+      },
+      {
+        "workbook_row": 3037,
+        "raw_timestamp": "2024-05-06 10:59:44.825000",
+        "aligned_hour": "2024-05-06 11:00:00",
+        "load_kw": 16.137999999999998
+      },
+      {
+        "workbook_row": 3038,
+        "raw_timestamp": "2024-05-06 11:59:44.820000",
+        "aligned_hour": "2024-05-06 12:00:00",
+        "load_kw": 16.18
+      },
+      {
+        "workbook_row": 3039,
+        "raw_timestamp": "2024-05-06 12:59:44.815000",
+        "aligned_hour": "2024-05-06 13:00:00",
+        "load_kw": 15.97
+      },
+      {
+        "workbook_row": 3040,
+        "raw_timestamp": "2024-05-06 13:59:44.810000",
+        "aligned_hour": "2024-05-06 14:00:00",
+        "load_kw": 15.311
+      },
+      {
+        "workbook_row": 3041,
+        "raw_timestamp": "2024-05-06 14:59:44.805000",
+        "aligned_hour": "2024-05-06 15:00:00",
+        "load_kw": 16.21
+      },
+      {
+        "workbook_row": 3042,
+        "raw_timestamp": "2024-05-06 15:59:44.800000",
+        "aligned_hour": "2024-05-06 16:00:00",
+        "load_kw": 18.852999999999998
+      },
+      {
+        "workbook_row": 3043,
+        "raw_timestamp": "2024-05-06 16:59:44.795000",
+        "aligned_hour": "2024-05-06 17:00:00",
+        "load_kw": 18.186
+      },
+      {
+        "workbook_row": 3044,
+        "raw_timestamp": "2024-05-06 17:59:44.790000",
+        "aligned_hour": "2024-05-06 18:00:00",
+        "load_kw": 20.862000000000002
+      },
+      {
+        "workbook_row": 3045,
+        "raw_timestamp": "2024-05-06 18:59:44.785000",
+        "aligned_hour": "2024-05-06 19:00:00",
+        "load_kw": 22.409
+      },
+      {
+        "workbook_row": 3046,
+        "raw_timestamp": "2024-05-06 19:59:44.780000",
+        "aligned_hour": "2024-05-06 20:00:00",
+        "load_kw": 19.693
+      },
+      {
+        "workbook_row": 3047,
+        "raw_timestamp": "2024-05-06 20:59:44.775000",
+        "aligned_hour": "2024-05-06 21:00:00",
+        "load_kw": 20.988
+      },
+      {
+        "workbook_row": 3048,
+        "raw_timestamp": "2024-05-06 21:59:44.770000",
+        "aligned_hour": "2024-05-06 22:00:00",
+        "load_kw": 23.083
+      },
+      {
+        "workbook_row": 3049,
+        "raw_timestamp": "2024-05-06 22:59:44.765000",
+        "aligned_hour": "2024-05-06 23:00:00",
+        "load_kw": 25.625
+      },
+      {
+        "workbook_row": 3050,
+        "raw_timestamp": "2024-05-06 23:59:44.760000",
+        "aligned_hour": "2024-05-07 00:00:00",
+        "load_kw": 16.873
+      },
+      {
+        "workbook_row": 3051,
+        "raw_timestamp": "2024-05-07 00:59:44.755000",
+        "aligned_hour": "2024-05-07 01:00:00",
+        "load_kw": 15.197000000000001
+      },
+      {
+        "workbook_row": 3052,
+        "raw_timestamp": "2024-05-07 01:59:44.750000",
+        "aligned_hour": "2024-05-07 02:00:00",
+        "load_kw": 17.862000000000002
+      },
+      {
+        "workbook_row": 3053,
+        "raw_timestamp": "2024-05-07 02:59:44.745000",
+        "aligned_hour": "2024-05-07 03:00:00",
+        "load_kw": 18.435
+      },
+      {
+        "workbook_row": 3054,
+        "raw_timestamp": "2024-05-07 03:59:44.740000",
+        "aligned_hour": "2024-05-07 04:00:00",
+        "load_kw": 21.049
+      },
+      {
+        "workbook_row": 3055,
+        "raw_timestamp": "2024-05-07 04:59:44.735000",
+        "aligned_hour": "2024-05-07 05:00:00",
+        "load_kw": 18.631
+      },
+      {
+        "workbook_row": 3056,
+        "raw_timestamp": "2024-05-07 05:59:44.730000",
+        "aligned_hour": "2024-05-07 06:00:00",
+        "load_kw": 19.078
+      },
+      {
+        "workbook_row": 3057,
+        "raw_timestamp": "2024-05-07 06:59:44.725000",
+        "aligned_hour": "2024-05-07 07:00:00",
+        "load_kw": 20.085
+      },
+      {
+        "workbook_row": 3058,
+        "raw_timestamp": "2024-05-07 07:59:44.720000",
+        "aligned_hour": "2024-05-07 08:00:00",
+        "load_kw": 19.297
+      },
+      {
+        "workbook_row": 3059,
+        "raw_timestamp": "2024-05-07 08:59:44.715000",
+        "aligned_hour": "2024-05-07 09:00:00",
+        "load_kw": 14.073
+      },
+      {
+        "workbook_row": 3060,
+        "raw_timestamp": "2024-05-07 09:59:44.710000",
+        "aligned_hour": "2024-05-07 10:00:00",
+        "load_kw": 16.021
+      },
+      {
+        "workbook_row": 3061,
+        "raw_timestamp": "2024-05-07 10:59:44.705000",
+        "aligned_hour": "2024-05-07 11:00:00",
+        "load_kw": 16.957
+      },
+      {
+        "workbook_row": 3062,
+        "raw_timestamp": "2024-05-07 11:59:44.700000",
+        "aligned_hour": "2024-05-07 12:00:00",
+        "load_kw": 16.739
+      },
+      {
+        "workbook_row": 3063,
+        "raw_timestamp": "2024-05-07 12:59:44.695000",
+        "aligned_hour": "2024-05-07 13:00:00",
+        "load_kw": 20.365
+      },
+      {
+        "workbook_row": 3064,
+        "raw_timestamp": "2024-05-07 13:59:44.690000",
+        "aligned_hour": "2024-05-07 14:00:00",
+        "load_kw": 16.921
+      },
+      {
+        "workbook_row": 3065,
+        "raw_timestamp": "2024-05-07 14:59:44.685000",
+        "aligned_hour": "2024-05-07 15:00:00",
+        "load_kw": 16.001
+      },
+      {
+        "workbook_row": 3066,
+        "raw_timestamp": "2024-05-07 15:59:44.680000",
+        "aligned_hour": "2024-05-07 16:00:00",
+        "load_kw": 15.462
+      },
+      {
+        "workbook_row": 3067,
+        "raw_timestamp": "2024-05-07 16:59:44.675000",
+        "aligned_hour": "2024-05-07 17:00:00",
+        "load_kw": 20.205
+      },
+      {
+        "workbook_row": 3068,
+        "raw_timestamp": "2024-05-07 17:59:44.670000",
+        "aligned_hour": "2024-05-07 18:00:00",
+        "load_kw": 20.896
+      },
+      {
+        "workbook_row": 3069,
+        "raw_timestamp": "2024-05-07 18:59:44.665000",
+        "aligned_hour": "2024-05-07 19:00:00",
+        "load_kw": 21.198
+      },
+      {
+        "workbook_row": 3070,
+        "raw_timestamp": "2024-05-07 19:59:44.660000",
+        "aligned_hour": "2024-05-07 20:00:00",
+        "load_kw": 21.389
+      },
+      {
+        "workbook_row": 3071,
+        "raw_timestamp": "2024-05-07 20:59:44.655000",
+        "aligned_hour": "2024-05-07 21:00:00",
+        "load_kw": 22.988
+      },
+      {
+        "workbook_row": 3072,
+        "raw_timestamp": "2024-05-07 21:59:44.650000",
+        "aligned_hour": "2024-05-07 22:00:00",
+        "load_kw": 26.012
+      },
+      {
+        "workbook_row": 3073,
+        "raw_timestamp": "2024-05-07 22:59:44.645000",
+        "aligned_hour": "2024-05-07 23:00:00",
+        "load_kw": 25.332
+      }
+    ],
+    "2024-09-03": [
+      {
+        "workbook_row": 5882,
+        "raw_timestamp": "2024-09-01 23:59:30.600000",
+        "aligned_hour": "2024-09-02 00:00:00",
+        "load_kw": 10.873000000000001
+      },
+      {
+        "workbook_row": 5883,
+        "raw_timestamp": "2024-09-02 00:59:30.595000",
+        "aligned_hour": "2024-09-02 01:00:00",
+        "load_kw": 12.683
+      },
+      {
+        "workbook_row": 5884,
+        "raw_timestamp": "2024-09-02 01:59:30.590000",
+        "aligned_hour": "2024-09-02 02:00:00",
+        "load_kw": 10.134
+      },
+      {
+        "workbook_row": 5885,
+        "raw_timestamp": "2024-09-02 02:59:30.585000",
+        "aligned_hour": "2024-09-02 03:00:00",
+        "load_kw": 9.378
+      },
+      {
+        "workbook_row": 5886,
+        "raw_timestamp": "2024-09-02 03:59:30.580000",
+        "aligned_hour": "2024-09-02 04:00:00",
+        "load_kw": 8.887
+      },
+      {
+        "workbook_row": 5887,
+        "raw_timestamp": "2024-09-02 04:59:30.575000",
+        "aligned_hour": "2024-09-02 05:00:00",
+        "load_kw": 12.817
+      },
+      {
+        "workbook_row": 5888,
+        "raw_timestamp": "2024-09-02 05:59:30.570000",
+        "aligned_hour": "2024-09-02 06:00:00",
+        "load_kw": 15.604
+      },
+      {
+        "workbook_row": 5889,
+        "raw_timestamp": "2024-09-02 06:59:30.565000",
+        "aligned_hour": "2024-09-02 07:00:00",
+        "load_kw": 15.623999999999999
+      },
+      {
+        "workbook_row": 5890,
+        "raw_timestamp": "2024-09-02 07:59:30.560000",
+        "aligned_hour": "2024-09-02 08:00:00",
+        "load_kw": 11.39
+      },
+      {
+        "workbook_row": 5891,
+        "raw_timestamp": "2024-09-02 08:59:30.555000",
+        "aligned_hour": "2024-09-02 09:00:00",
+        "load_kw": 14.026
+      },
+      {
+        "workbook_row": 5892,
+        "raw_timestamp": "2024-09-02 09:59:30.550000",
+        "aligned_hour": "2024-09-02 10:00:00",
+        "load_kw": 17.285
+      },
+      {
+        "workbook_row": 5893,
+        "raw_timestamp": "2024-09-02 10:59:30.545000",
+        "aligned_hour": "2024-09-02 11:00:00",
+        "load_kw": 18.248
+      },
+      {
+        "workbook_row": 5894,
+        "raw_timestamp": "2024-09-02 11:59:30.540000",
+        "aligned_hour": "2024-09-02 12:00:00",
+        "load_kw": 13.513
+      },
+      {
+        "workbook_row": 5895,
+        "raw_timestamp": "2024-09-02 12:59:30.535000",
+        "aligned_hour": "2024-09-02 13:00:00",
+        "load_kw": 12.877
+      },
+      {
+        "workbook_row": 5896,
+        "raw_timestamp": "2024-09-02 13:59:30.530000",
+        "aligned_hour": "2024-09-02 14:00:00",
+        "load_kw": 12.03
+      },
+      {
+        "workbook_row": 5897,
+        "raw_timestamp": "2024-09-02 14:59:30.525000",
+        "aligned_hour": "2024-09-02 15:00:00",
+        "load_kw": 16.141
+      },
+      {
+        "workbook_row": 5898,
+        "raw_timestamp": "2024-09-02 15:59:30.520000",
+        "aligned_hour": "2024-09-02 16:00:00",
+        "load_kw": 15.291
+      },
+      {
+        "workbook_row": 5899,
+        "raw_timestamp": "2024-09-02 16:59:30.515000",
+        "aligned_hour": "2024-09-02 17:00:00",
+        "load_kw": 18.998
+      },
+      {
+        "workbook_row": 5900,
+        "raw_timestamp": "2024-09-02 17:59:30.510000",
+        "aligned_hour": "2024-09-02 18:00:00",
+        "load_kw": 26.185000000000002
+      },
+      {
+        "workbook_row": 5901,
+        "raw_timestamp": "2024-09-02 18:59:30.505000",
+        "aligned_hour": "2024-09-02 19:00:00",
+        "load_kw": 28.946
+      },
+      {
+        "workbook_row": 5902,
+        "raw_timestamp": "2024-09-02 19:59:30.500000",
+        "aligned_hour": "2024-09-02 20:00:00",
+        "load_kw": 28.32
+      },
+      {
+        "workbook_row": 5903,
+        "raw_timestamp": "2024-09-02 20:59:30.495000",
+        "aligned_hour": "2024-09-02 21:00:00",
+        "load_kw": 20.683
+      },
+      {
+        "workbook_row": 5904,
+        "raw_timestamp": "2024-09-02 21:59:30.490000",
+        "aligned_hour": "2024-09-02 22:00:00",
+        "load_kw": 22.32
+      },
+      {
+        "workbook_row": 5905,
+        "raw_timestamp": "2024-09-02 22:59:30.485000",
+        "aligned_hour": "2024-09-02 23:00:00",
+        "load_kw": 18.4
+      },
+      {
+        "workbook_row": 5906,
+        "raw_timestamp": "2024-09-02 23:59:30.480000",
+        "aligned_hour": "2024-09-03 00:00:00",
+        "load_kw": 17.512
+      },
+      {
+        "workbook_row": 5907,
+        "raw_timestamp": "2024-09-03 00:59:30.475000",
+        "aligned_hour": "2024-09-03 01:00:00",
+        "load_kw": 15.386000000000001
+      },
+      {
+        "workbook_row": 5908,
+        "raw_timestamp": "2024-09-03 01:59:30.470000",
+        "aligned_hour": "2024-09-03 02:00:00",
+        "load_kw": 15.248999999999999
+      },
+      {
+        "workbook_row": 5909,
+        "raw_timestamp": "2024-09-03 02:59:30.465000",
+        "aligned_hour": "2024-09-03 03:00:00",
+        "load_kw": 12.928
+      },
+      {
+        "workbook_row": 5910,
+        "raw_timestamp": "2024-09-03 03:59:30.460000",
+        "aligned_hour": "2024-09-03 04:00:00",
+        "load_kw": 12.554
+      },
+      {
+        "workbook_row": 5911,
+        "raw_timestamp": "2024-09-03 04:59:30.455000",
+        "aligned_hour": "2024-09-03 05:00:00",
+        "load_kw": 14.865
+      },
+      {
+        "workbook_row": 5912,
+        "raw_timestamp": "2024-09-03 05:59:30.450000",
+        "aligned_hour": "2024-09-03 06:00:00",
+        "load_kw": 19.494
+      },
+      {
+        "workbook_row": 5913,
+        "raw_timestamp": "2024-09-03 06:59:30.445000",
+        "aligned_hour": "2024-09-03 07:00:00",
+        "load_kw": 12.205
+      },
+      {
+        "workbook_row": 5914,
+        "raw_timestamp": "2024-09-03 07:59:30.440000",
+        "aligned_hour": "2024-09-03 08:00:00",
+        "load_kw": 11.794
+      },
+      {
+        "workbook_row": 5915,
+        "raw_timestamp": "2024-09-03 08:59:30.435000",
+        "aligned_hour": "2024-09-03 09:00:00",
+        "load_kw": 11.658999999999999
+      },
+      {
+        "workbook_row": 5916,
+        "raw_timestamp": "2024-09-03 09:59:30.430000",
+        "aligned_hour": "2024-09-03 10:00:00",
+        "load_kw": 11.273
+      },
+      {
+        "workbook_row": 5917,
+        "raw_timestamp": "2024-09-03 10:59:30.425000",
+        "aligned_hour": "2024-09-03 11:00:00",
+        "load_kw": 12.031
+      },
+      {
+        "workbook_row": 5918,
+        "raw_timestamp": "2024-09-03 11:59:30.420000",
+        "aligned_hour": "2024-09-03 12:00:00",
+        "load_kw": 13.112
+      },
+      {
+        "workbook_row": 5919,
+        "raw_timestamp": "2024-09-03 12:59:30.415000",
+        "aligned_hour": "2024-09-03 13:00:00",
+        "load_kw": 15.24
+      },
+      {
+        "workbook_row": 5920,
+        "raw_timestamp": "2024-09-03 13:59:30.410000",
+        "aligned_hour": "2024-09-03 14:00:00",
+        "load_kw": 11.716
+      },
+      {
+        "workbook_row": 5921,
+        "raw_timestamp": "2024-09-03 14:59:30.405000",
+        "aligned_hour": "2024-09-03 15:00:00",
+        "load_kw": 19.794999999999998
+      },
+      {
+        "workbook_row": 5922,
+        "raw_timestamp": "2024-09-03 15:59:30.400000",
+        "aligned_hour": "2024-09-03 16:00:00",
+        "load_kw": 21.09
+      },
+      {
+        "workbook_row": 5923,
+        "raw_timestamp": "2024-09-03 16:59:30.395000",
+        "aligned_hour": "2024-09-03 17:00:00",
+        "load_kw": 21.922
+      },
+      {
+        "workbook_row": 5924,
+        "raw_timestamp": "2024-09-03 17:59:30.390000",
+        "aligned_hour": "2024-09-03 18:00:00",
+        "load_kw": 22.357
+      },
+      {
+        "workbook_row": 5925,
+        "raw_timestamp": "2024-09-03 18:59:30.385000",
+        "aligned_hour": "2024-09-03 19:00:00",
+        "load_kw": 26.77
+      },
+      {
+        "workbook_row": 5926,
+        "raw_timestamp": "2024-09-03 19:59:30.380000",
+        "aligned_hour": "2024-09-03 20:00:00",
+        "load_kw": 25.291
+      },
+      {
+        "workbook_row": 5927,
+        "raw_timestamp": "2024-09-03 20:59:30.375000",
+        "aligned_hour": "2024-09-03 21:00:00",
+        "load_kw": 23.005
+      },
+      {
+        "workbook_row": 5928,
+        "raw_timestamp": "2024-09-03 21:59:30.370000",
+        "aligned_hour": "2024-09-03 22:00:00",
+        "load_kw": 17.427
+      },
+      {
+        "workbook_row": 5929,
+        "raw_timestamp": "2024-09-03 22:59:30.365000",
+        "aligned_hour": "2024-09-03 23:00:00",
+        "load_kw": 20.201
+      }
+    ]
+  }
+}

@@ -1,295 +1,314 @@
 <div align="center">
 
-# HYDROGEN EMS
+# Hydrogen Microgrid EMS — Execution-Aware Dispatch and Validation
 
-### Execution-aware energy intelligence for resilient, islanded communities
+**Reliability-first predictive dispatch for a synthetic islanded PV–battery–hydrogen–diesel community microgrid**
 
-**From predictive dispatch to independently checked plant behaviour**
+*Optimisation · Executability · Forecast-input attribution · Controlled model–plant mismatch · Measured-data qualification*
 
-[![Python](https://img.shields.io/badge/Python-3.14%20research%20baseline-3776AB?logo=python&logoColor=white)](#reproduce--verify)
-[![Research](https://img.shields.io/badge/Status-Research%20prototype-725CC3)](#scope--limitations)
-[![Evidence](https://img.shields.io/badge/Evidence-Frozen%20%26%20hash--verified-167D7F)](#reproduce--verify)
-[![System](https://img.shields.io/badge/System-PV%20%7C%20Battery%20%7C%20Hydrogen%20%7C%20Diesel-DA8E20)](#the-energy-system)
+**Research software and supporting evidence — not an operational controller**
 
-**[Explore the system](#the-energy-system)** · **[Discover the findings](#evidence-at-a-glance)** · **[Understand the workflow](#how-the-execution-aware-method-works)** · **[Verify the research](#reproduce--verify)** · **[Industrial relevance](#why-this-matters-beyond-academia)**
+[System](#system-and-study-boundary) · [Method](#execution-aware-method) · [Results](#verified-research-results) · [Evidence](#evidence-map) · [Reproduction](#verification-and-reproduction) · [Data](#data-provenance-and-licensing) · [Citation](#citation-and-versioned-archiving)
 
 </div>
 
 ---
 
-> **The central engineering question:** What happens when an energy management optimiser proposes a technically feasible schedule, but an independently constrained supervisory plant does not execute that schedule exactly?
->
-> This research makes that difference observable. It evaluates **what was planned**, **what the simulated plant actually executed**, **why their states diverged**, and **what the resulting energy flows mean**—without confusing forecast error with execution inconsistency.
+## Research overview
 
-## The energy system
+An optimised dispatch can be mathematically feasible yet fail to execute as planned when component limits, commitment conditions, demand errors or differences between model parameters and plant behaviour are enforced. This project studies that gap through an independently implemented hourly execution simulator and a two-stage, reliability-first, mixed-integer linear programming (MILP) energy management system (EMS).
 
-<div align="center">
-  <img src="publication/figures/Figure_01_System_Architecture.png" alt="Synthetic islanded microgrid architecture showing solar PV, battery storage, diesel generation, electrolyser, hydrogen tank, fuel cell, community AC bus, and supervisory hydrogen EMS" width="100%">
-  <sub>Figure 1 · Research microgrid and supervised energy pathways. Synthetic case study, not a deployed installation.</sub>
-</div>
+The study evaluates **three reserve policies** and separates:
 
-The study models an islanded community energy system combining **solar generation**, **short-duration battery storage**, **hydrogen production and recovery**, and **dispatchable diesel backup**. The supervisory controller coordinates these resources to prioritise electricity service under uncertain demand and photovoltaic (PV) output.
+1. **Planner–executor consistency** with common inputs and parameters.
+2. **Forecast-input response** when demand or PV differs from the reference inputs.
+3. **Controlled parameter mismatch** using a four-cell diagnostic comparison.
+4. **Operational acceptability**, including unserved electricity, unexecuted electrolyser requests and terminal stored energy.
 
-| Model element | Research configuration | Operational role |
-|:--|:--|:--|
-| Solar PV | **400 kW** | Renewable generation |
-| Battery | **400 kWh**, ±**120 kW** | Fast electrical energy buffering |
-| Electrolyser | **10–80 kW** when ON | Convert electricity into stored hydrogen |
-| Hydrogen tank | **100 kg** | Chemical energy inventory |
-| Fuel cell | **5–60 kW** when ON | Recover electricity from hydrogen |
-| Diesel generator | **20–200 kW** when ON | Dispatchable support for electricity service |
-| Supervisory timestep | **1 hour** | Independently constrained component operation |
-| Predictive horizon | Up to **12 hours** | Receding-horizon dispatch planning |
+The main manuscript is **“Execution-Aware Hydrogen Dispatch for Resilient Islanded Energy Communities Under Forecast Uncertainty”**, by Adewale Ogabi, Michael Short, Geetika Aggarwal and Gobind Pillai, School of Computing, Engineering & Digital Technologies, Teesside University, UK. **Do not treat this README as a claim that the manuscript has been accepted or published.**
 
-<details>
-<summary><strong>What is—and is not—represented in this model?</strong></summary>
+## System and study boundary
 
-The independent supervisory simulator enforces component power limits, converter minimum operating power, hydrogen availability, ramp restrictions, diesel minimum ON/OFF durations and electrical balancing. Hydrogen-production auxiliaries and diesel fuel use are modelled.
+![Synthetic islanded PV–battery–hydrogen–diesel microgrid](publication/figures/Figure_01_System_Architecture.png)
 
-This is an **hourly synthetic simulation**. It does **not** validate voltage or frequency dynamics, electrochemical and thermal transients, hydrogen-pressure behaviour, equipment failures, a physical microgrid or field deployment.
+The original case is a **synthetic**, hourly, islanded system informed by reconstructed electricity demand for Shageluk, Alaska, and solar-resource inputs. It is **not** a digital replica of a measured Shageluk installation.
 
-</details>
+| Subsystem | Original research configuration |
+|---|---|
+| PV | 400 kW |
+| Battery | 400 kWh, charge/discharge power limit 120 kW, SOC range 0.20–0.90 |
+| Electrolyser | 10–80 kW when committed ON; nominal efficiency 0.65 |
+| Hydrogen tank | 100 kg baseline |
+| Fuel cell | 5–60 kW when ON; nominal efficiency 0.55 |
+| Diesel backup | 20–200 kW when ON; prescribed linear fuel model |
+| Control interval / evaluation | 1 hour / 24-hour windows |
+| Maximum predictive horizon | 12 hours |
 
-## How the execution-aware method works
+The supervisory simulation enforces electrical balance, inventory availability, converter operating limits, ON–ON ramp restrictions, diesel minimum ON/OFF durations and equipment commitment. **Voltage/frequency dynamics, converter transients, pressure/thermal phenomena, wear, communication failures, hardware safety certification and deployed SCADA control are not validated.**
 
-A feasible mathematical schedule is only the beginning. Each control decision is checked against an independently implemented plant model, using the **same prior state and requested action** for two parallel diagnostic transitions.
+### Reserve policies
 
-```mermaid
-flowchart TD
-    A[Prior executed plant state] --> B[Reference inputs and historical forecasts]
-    B --> C[Reserve policy: DET / FIX / ADAPT]
-    C --> D[Reliability-first MILP]
-    D --> E[First-action executability adapter]
-    E --> F[Reference-input simulator]
-    E --> G[Realised-input simulator]
-    A --> F
-    A --> G
-    F --> H[Optimiser-to-simulator consistency check]
-    D -. Predicted next state .-> H
-    F --> I[Forecast-induced state difference]
-    G --> I
-    H --> J{Mandatory checks pass?}
-    I --> J
-    J -->|Yes| K[Advance realised state and update history]
-    K --> B
-    J -->|No| L[Stop uncertified; preserve executed prefix]
-    style H fill:#eaf4ff,stroke:#3679a8,color:#132b44
-    style I fill:#eaf9f3,stroke:#2d8870,color:#17362d
-    style L fill:#fff2f0,stroke:#bc5e56,color:#612821
+| Policy | Mechanism | Original terminal hydrogen rule |
+|---|---|---|
+| **DET** — deterministic | No additional positive hydrogen reserve in earlier horizons | 0–0.25 kg |
+| **FIX** — fixed reserve | 1.75 kg minimum reserve in earlier horizons | 1.75–2.25 kg |
+| **ADAPT** — adaptive reserve | Reserve up to 2 kg based on completed-hour net-demand forecast errors, with conditional emergency release | Dynamic horizon-end reserve, subject to tank capacity |
+
+Each policy uses the same two-stage MILP: first minimise predicted unserved energy; then minimise a fuel-dominated objective subject to the reliability bound. The original Stage 2 allowance is **10⁻⁵ kWh**. The separately configured measured-demand sensitivity campaign sets that allowance to **zero**; it does not retroactively change the original frozen experiments.
+
+## Execution-aware method
+
+![First-step dispatch and four-cell diagnostic workflow](publication/figures/Figure_02_24-Hour%20EMS%20Dispatch%20and%20Evaluation%20Workflow.png)
+
+At each dispatch boundary, the optimiser issues the **first control action** from a receding-horizon plan. An adapter checks selected executable-command constraints. Independent simulated executions start from the **same preceding state and issued action**, preventing diagnostic branches from changing the command retrospectively.
+
+### Original paired transitions
+
+- **Reference execution:** the simulator applies the command to reference demand and PV.
+- **Realised execution:** the simulator applies the same command to realised demand and PV.
+- **Reference residual:** reference simulation minus the optimiser's predicted next state, testing matched-parameter planner–executor consistency.
+- **Forecast-input deviation:** realised execution minus reference execution, testing response to different operating inputs under matched parameters.
+
+Only an approved, certified realised transition advances the original closed-loop state. A failed transition is retained as a rejected attempt; later hours are not imputed.
+
+### Four-cell (`2 × 2`) diagnostic extension
+
+The study-specific four-cell comparison additionally varies the execution-plant parameter vector while keeping the preceding state and issued command fixed:
+
+| Cell | Parameters | Demand/PV inputs |
+|---|---|---|
+| **MR** | Matched optimiser parameters | Reference inputs |
+| **MA** | Matched optimiser parameters | Actual inputs |
+| **PR** | Independently altered plant parameters | Reference inputs |
+| **PA** | Independently altered plant parameters | Actual inputs |
+
+For battery SOC or hydrogen inventory `q`, the signed contrasts are:
+
+```text
+L = q(MR) - optimiser first-step prediction
+F = q(MA) - q(MR)
+M = q(PR) - q(MR)
+I = [q(PA) - q(MA)] - M
+q(PA) - optimiser prediction = L + F + M + I
 ```
 
-<div align="center">
-  <img src="publication/figures/Figure_02_24-Hour EMS Dispatch and Evaluation Workflow.png" alt="Workflow diagram showing forecasting, reserve selection, MILP dispatch, executable command adapter, reference/realised simulator branches and mandatory certification" width="100%">
-  <sub>Figure 2 · First-step predictive dispatch and paired execution diagnostics.</sub>
-</div>
+Here **L** is planner–executor discrepancy; **F** is the matched-parameter input response; **M** is the parameter effect under reference inputs; **I** is their interaction. This is a **controlled simulator-based attribution identity**, not an experimentally validated physical fault classifier or a general statistical fault-detection rate. Only a certified **PA** transition advances the altered-plant closed-loop experiment.
 
-<details>
-<summary><strong>Why are there two simulator branches?</strong></summary>
+### Operational acceptance versus comparative eligibility
 
-- The **reference-input transition** applies the selected command under the planning inputs. Comparison with the optimiser's predicted next state tests **optimisation–execution agreement**.
-- The **realised-input transition** applies the same command and prior state under the actual prescribed demand/PV condition. Its difference from the reference-input transition isolates the **additional forecast-mismatch response**.
-- Only the **realised transition** advances the operating trajectory. The reference branch is diagnostic; it cannot retrospectively change the already selected command.
+The study explicitly distinguishes:
 
-The validation uses distinct battery-state and hydrogen-inventory numerical checks. Their software-defined maximum is a **consistency statistic**, not a common physical-unit error norm.
+- **Certified transition:** the attempted hourly solve, adapter and applicable execution checks pass.
+- **Completed run:** all requested hourly transitions are certified.
+- **Strictly accepted run:** completion plus terminal SOC/H₂ requirements, raw unserved energy ≤ **10⁻⁷ kWh** and electrolyser-command clipping ≤ **10⁻⁷ kWh** per window.
+- **Eligible policy comparison:** strictly accepted cases also satisfy the applicable matching rules for realised inputs, duration, plant configuration and terminal stored energy.
 
-</details>
+These **10⁻⁷ kWh limits are numerical near-zero research thresholds**, not field-calibrated service standards. The original nominal policy comparisons use identical conditions and strict acceptance but **do not equalise terminal hydrogen inventories**. The subsequent sensitivity campaign applies stricter terminal matching; a low diesel total alone is not evidence of policy superiority.
 
-### Three reserve-management strategies
+## Verified research results
 
-| Policy | How it operates | Interpretation |
-|:--|:--|:--|
-| **DET** · Deterministic | No added positive reserve during earlier horizons; final hydrogen band **0–0.25 kg** | Baseline dispatch |
-| **FIX** · Fixed reserve | **1.75 kg** reserve during earlier horizons; final band **1.75–2.25 kg** | Prescribed inventory retention |
-| **ADAPT** · Adaptive reserve | History-based reserve of up to **2 kg**, with conditional emergency release | Responds to completed-hour forecast errors |
+The figures and values below are **reported outputs of the accompanying archived research and revision evidence**, not results newly recomputed by this README.
 
-All three share the same reliability-first MILP formulation. Their terminal hydrogen obligations differ and **must not be treated as energy-equivalent outcomes**.
+### Original 24-hour campaigns
 
-## Evidence at a glance
+![Archived campaign dispositions](publication/figures/Figure_03_Experimental_Disposition.png)
 
-<div align="center">
+| Measure | Archived result |
+|---|---:|
+| Original aligned-input runs | **36/36** completed and strictly accepted |
+| Original forecast-mismatch runs | **32/36** completed |
+| Strictly accepted forecast-mismatch runs | **12/36** |
+| Completed but non-strict forecast-mismatch runs | **20** |
+| Early stopped mismatch runs | **4** |
+| Certified forecast-mismatch hourly transitions | **858** |
+| Maximum recorded matched-reference consistency statistic | **1.931362 × 10⁻⁷** (software bound 10⁻³) |
+| Largest realised-minus-reference SOC difference | **0.0113315** (dimensionless) |
+| Largest realised-minus-reference hydrogen inventory difference | **0.529511 kg** |
+| Selected ADAPT emergency reserve releases | **8** |
 
-| **36 / 36** | **32 / 36** | **12 / 36** | **858** |
-|:--:|:--:|:--:|:--:|
-| Aligned-input runs strictly accepted | Mismatch runs completed | Mismatch runs strictly accepted | Certified mismatch transitions |
+Each campaign is **4 starting offsets × 3 operating conditions × 3 policies = 36 runs**. Original offsets are zero-based hourly indices **1200, 3200, 5200, 7200** in an 8,760-hour constructed input series. A step identifier such as **1223** refers to the absolute hourly index, not 1,223 elapsed hours in a 24-hour run. Original forecast mismatch uses reference planning inputs versus nominal, **demand +5%** or **PV −5%** realised conditions. These are **prescribed stresses**, not calibrated forecast-error samples.
 
-</div>
+![Archived paired forecast deviations](publication/figures/Figure_04_Forecast_State_Deviations.png)
 
-Each campaign includes **36 independent 24-hour simulations** across four fixed operating windows, three conditions (nominal, demand +5%, PV −5%) and three reserve policies. The mismatch campaign also recorded **20 completed but non-strict runs** and **4 early terminations**.
+**Electrolyser forensics.** Four original demand-+5% runs stopped at uncertified first-step executions: FIX and ADAPT at index **1223**, FIX at **3221**, and ADAPT at **5223**. At several boundaries, reconciliation lowered a nominal **10 kW** electrolyser command below minimum stable power, switching electrolysis OFF and causing a hydrogen residual of approximately **−0.195020 kg**. At step 3221, a near-integer commitment/power rounding effect was recorded; its numerical origin was not fully established. The forced-OFF counterfactual was not a feasible universal recovery strategy.
 
-<div align="center">
-  <a href="publication/figures/Figure_03_Experimental_Disposition.png"><img src="publication/figures/Figure_03_Experimental_Disposition.png" alt="Comparison of strict acceptance, complete non-strict outcomes and early stops in two experimental campaigns" width="75%"></a>
-  <sub>Figure 3 · Run dispositions. Click to view at full resolution.</sub>
-</div>
+**Conditional energy comparison.** Across four strictly accepted original nominal windows (**96 hours per policy**), FIX utilised approximately **101.5 kWh** more PV and produced **7.00 kg** hydrogen compared with DET, while using approximately **56.08 L** more modelled diesel. FIX retained **1.75 kg** hydrogen at each endpoint whereas DET and ADAPT retained zero. These are **inventory-conditioned descriptive outcomes**, not matched-energy policy rankings. The original nominal runs did not dispatch the fuel cell.
 
-<details>
-<summary><strong>Result A · Does independently executed dispatch match the optimiser under reference inputs?</strong></summary>
+### Controlled plant-parameter interventions
 
-Across **858 certified mismatch transitions**, the maximum recorded reference-input consistency statistic was **1.931362 × 10⁻⁷**, below the prescribed **10⁻³** numerical threshold. Rejected attempts were not counted among certified transitions. This establishes close **numerical agreement in the tested, certified synthetic transitions**, not universal field reliability.
+- **22** matched-parameter control hours certified, with **no parameter-mismatch flags**.
+- **4/4** deliberately imposed parameter interventions produced detectable parameter-dependent contrasts at the **first active hour**; each altered-plant attempted transition was rejected.
+- Interventions: battery charge efficiency **0.95 → 0.90**, electrolyser conversion efficiency **0.65 → 0.60**, electrolyser minimum power **10 → 11 kW**, and combined **demand +5%** plus electrolyser efficiency change.
 
-</details>
+These tests demonstrate sensitivity to the **four prescribed parameter changes**, not identification of unknown field faults, fault persistence or post-rejection recovery.
 
-<details>
-<summary><strong>Result B · What changes when the realised demand or PV differs?</strong></summary>
+### Separately qualified measured-data evidence
 
-The largest recorded additional differences between the reference-input and realised-input transitions were **0.0113315** in battery state of charge (dimensionless) and **0.529511 kg** in hydrogen inventory. These quantities are distinct from the reference-input consistency statistic.
+**HY2RES electrolyser production:** a proportional pilot-scale production-flow coefficient of **189.6932 NL/kWh** was fitted to **355** eligible five-minute development bins across nine episodes, then evaluated **without refitting** on **102** eligible bins from the **12 April 2024** episode. The held-out normalised absolute production-flow error was **0.8685%**, with signed integrated bias **−0.0630%**. This supports the fitted **normal-litre-domain production relation under the sampled pilot conditions**; it does not calibrate the synthetic P4-scale electrolyser efficiency or validate the fuel cell or entire microgrid.
 
-<a href="publication/figures/Figure_04_Forecast_State_Deviations.png"><img src="publication/figures/Figure_04_Forecast_State_Deviations.png" alt="Absolute differences in battery state of charge and hydrogen inventory under forecast mismatch" width="100%"></a>
+**Fuel-cell witnesses:** three separate one-hour, solver-backed simulation witnesses each executed approximately **20 kW** fuel-cell power, consumed **1.091018 kg** hydrogen and ended at approximately **2.158982 kg** inventory. They used their **own acceptance envelope** and are not original strictly accepted 24-hour runs.
 
-<sub>Figure 4 · Absolute forecast-induced storage-state deviations across certified transitions.</sub>
+**Norwegian measured residential demand:** the **2 January 2024** case used unscaled measurements from **ten** residential meters, **1,170.322 kWh** total, with **zero simulated PV**. A declared planning guard permitted completion by all three policies with equal terminal inventories, but strict acceptance still failed because raw unserved energy was approximately **2 × 10⁻⁵ kWh**. These are simulated dispatch results using measured load, not measurements of a co-located operational hydrogen microgrid.
 
-</details>
+### Capacity and causal-forecast sensitivity (separate configuration)
 
-<details>
-<summary><strong>Result C · Why can a very small imbalance stop hydrogen production?</strong></summary>
+**45 runs / 684 certified hourly transitions**, over **6 February, 7 May and 3 September 2024** from the Norwegian dataset, using DET/FIX/ADAPT in five configurations per date:
 
-At one audited stressed boundary, both FIX and ADAPT requested **10 kW** of electrolyser power. The independent simulator executed **0 kW** after a roughly **10⁻⁵ kW** reference electrical shortfall pushed the requested operation below the electrolyser's **10 kW minimum stable power**. The resulting optimiser–simulator hydrogen-inventory difference was about **0.195 kg**. Targeted reoptimisation with the first-step electrolyser OFF was infeasible in those two instances.
+| Configuration | Runs complete | Strict |
+|---|---:|---:|
+| 400 kWh battery, 100 kg tank, current-hour nowcast | 9 | 9 |
+| 200 kWh battery, 100 kg tank, current-hour nowcast | 9 | 9 |
+| 400 kWh battery, 100 kg tank, **causal lag-24** lead-zero forecast | 9 | 0 |
+| 100 kg tank, two-hour declared excitation fixture | 9 | 9 |
+| 2.50 kg tank, matching two-hour fixture | 9 | 9 |
+| **Total** | **45** | **36** |
 
-Four mismatch runs terminated early overall. The targeted audit identified the mechanism for **two** of them; the other two have recorded certification stops, but their mechanisms were not uniquely established by that audit.
+**Lag-24** is an established seasonal-persistence baseline: current-hour demand is forecast using the corresponding hour of the **preceding day**. All **216** lag-24 execution hours used measured demand; all **1,998** logged historical forecast source indices preceded issue. Date-level lead-zero demand MAEs were **5.1783**, **2.8458** and **3.3140 kW**. All nine lag-24 windows completed but accumulated **17.774–73.976 kWh** raw unserved energy per window; Stage 2 had predicted zero shedding to recorded precision. This is a limited causal-forecast stress evaluation, **not** a calibrated operational forecast model or seasonal reliability estimate.
 
-</details>
+**Hydrogen capacity:** in the declared, partly synthetic **two-hour** fixture, the **2.50 kg** tank reached capacity, reducing fuel-cell electricity from **20.160973** to **13.748625 kWh** and increasing modelled diesel use by approximately **1.410717 L** per fixture versus the nonbinding 100 kg tank. These repeated controlled responses are not independent whole-day tank-sizing observations.
 
-<details>
-<summary><strong>Result D · Does greater PV utilisation necessarily reduce diesel use?</strong></summary>
+**Battery capacity and policy ranking:** no **200-versus-400 kWh** fuel comparison satisfied the predeclared terminal-matching eligibility requirements. One within-configuration February **200 kWh** three-policy group qualified; FIX used **3.650490 L** less diesel than either DET or ADAPT in that group. There is **no general fuel-performance ranking** of the reserve policies or battery capacities from these limited matched results.
 
-Not in these trials. Across **four strictly accepted nominal windows** (96 hours per policy), FIX utilised about **101.5 kWh more PV electricity** and produced **7.00 kg of hydrogen**, but consumed approximately **56.08 L more modelled diesel fuel** than DET. FIX finished each window with **1.75 kg hydrogen**; DET and ADAPT finished with zero. The result is a **descriptive operating trade-off**, not proof of lower efficiency or controller superiority under equal terminal energy.
+## Repository organisation
 
-ADAPT selected **eight** conditional emergency reserve releases under stress, but the trials did **not** establish consistent reliability or diesel-saving superiority for the adaptive reserve mechanism.
+```text
+src/                          Scientific implementation
+  controllers/                MILP, receding-horizon and reserve policies
+  models/                     Battery, H2, converters and diesel models
+  sim/                        Independent component simulation and metrics
+  experiments/                Original, four-cell and measured-data drivers
+  forecasting/                Forecast utilities
+scripts/pipeline.py           Original archive verification/reproduction/publication
+configs/                      Experiment configuration (local; not necessarily released)
+data/p4/                       Constructed original hourly inputs
+  external/                   Third-party inputs (availability/licensing varies)
+evidence/original_24h/         12 frozen original evidence files
+results/revision_validation/   Separate revision evidence; must be included explicitly in public release
+results/gate4f_failure_forensics/  Separate forensic replay/report (local unless published)
+publication/figures/           Figures 1–4 used by manuscript
+publication/tables/            Original publication-generator CSVs, not all nine revised manuscript tables
+FROZEN_SHA256.json             Archived evidence hash manifest
+SCIENTIFIC_SOURCE_SHA256.json  Original scientific source hash manifest
+requirements*.txt              Dependency specifications
+LICENSE                        Rights-clearance notice; not an open-source grant
+```
 
-</details>
+**Important distinction:** the `publication/tables/` CSV generator predates the complete revised nine-table manuscript. Its existing CSVs must **not** be presented as a full mirror of the latest nine manuscript tables. The original archival evidence and subsequent revision evidence are separate sets. The manuscript PDF is not automatically updated by the original publication pipeline.
 
-## Why this matters beyond academia
+## Evidence map
 
-The research targets a practical gap between **optimisation-based scheduling** and **executable supervisory decisions**. Potential areas of application include:
+Use the published files from the exact versioned GitHub/Zenodo release being cited. Links below resolve **only if the corresponding files have actually been committed to that release**. In the supplied local working copy, `results/` is ignored by `.gitignore` and therefore requires selective release staging.
 
-| Application opportunity | What this research contributes |
-|:--|:--|
-| **Microgrid EMS engineering** | Separate planning assumptions from component operating constraints |
-| **Hydrogen plant integration** | Identify minimum-load, commitment and power-balance conflicts before claiming executable dispatch |
-| **Digital twins and supervisory QA** | Compare predicted, reference-executed and realised-executed storage trajectories |
-| **Energy performance analytics** | Account for actual simulated energy flows, conversion activity and terminal inventories |
-| **Remote-community resilience studies** | Evaluate short-term reliability consequences under controlled demand/PV perturbations |
+| Research claim | Supporting file(s) |
+|---|---|
+| Original frozen case and trace evidence | [`evidence/original_24h/`](evidence/original_24h/) |
+| Original archival integrity | [`FROZEN_SHA256.json`](FROZEN_SHA256.json) and [`SCIENTIFIC_SOURCE_SHA256.json`](SCIENTIFIC_SOURCE_SHA256.json) |
+| Original electrolyser transition audit | [`evidence/original_24h/gate4g_boundary_audit/`](evidence/original_24h/gate4g_boundary_audit/) and [`evidence/original_24h/gate4h_targeted_check/`](evidence/original_24h/gate4h_targeted_check/) |
+| Four-cell control and intervention evidence | [`results/revision_validation/model_mismatch_pilot/`](results/revision_validation/model_mismatch_pilot/) |
+| HY2RES holdout | [`results/revision_validation/stage4/hy2res_validation.json`](results/revision_validation/stage4/hy2res_validation.json) |
+| One-hour fuel-cell witnesses | [`results/revision_validation/stage4/witness_summary.json`](results/revision_validation/stage4/witness_summary.json) |
+| Norwegian January case | [`results/revision_validation/stage4/norwegian_demand.json`](results/revision_validation/stage4/norwegian_demand.json) |
+| Jan reachability refinement | [`results/revision_validation/stage4c/`](results/revision_validation/stage4c/) |
+| 45-run campaign configuration | [`results/revision_validation/stage5/manifest.json`](results/revision_validation/stage5/manifest.json) |
+| 45-run outcomes and eligibility | [`results/revision_validation/stage5/summary.json`](results/revision_validation/stage5/summary.json) and [`comparison_table.csv`](results/revision_validation/stage5/comparison_table.csv) |
+| Forecast/command/execution records | [`results/revision_validation/stage5/certified_attempts.jsonl`](results/revision_validation/stage5/certified_attempts.jsonl) |
+| Dataset qualification rules | [`results/revision_validation/data_audit/qualification_report.md`](results/revision_validation/data_audit/qualification_report.md) |
 
-**Engineering boundary:** These are **potential applications**, not validated commercial capabilities. Deployment requires physical plant validation, safety engineering, electrical-dynamics studies and supervisory integration.
+## Verification and reproduction
 
-## Reproduce & verify
+### Requirements
 
-### First: verify the archived evidence (no optimiser rerun)
+- The frozen Windows reference run used **Python 3.14.7**, **NumPy 2.4.2** and **SciPy 1.17.1**. Use `requirements-win314-reference.txt` to inspect the archived reference package versions. Solver behavior can vary with platforms, package versions, tolerances and installed libraries.
+- `requirements.txt` lists general core dependencies for the baseline verification and plotting. `openpyxl` is also needed to re-extract the Norwegian `.xlsx` workbook with `stage4_data.py`; that package is **not currently listed in the supplied `requirements.txt`**.
+- The independent measured datasets must be obtained according to their publishers' licences and placed at the expected `data/external/` paths. **Do not assume that external datasets are redistributed in a GitHub or Zenodo software release.**
 
-This is the recommended first command for reviewers and other research users.
+### 1. Verify archived original evidence without solver reruns
+
+From the repository root in **Windows PowerShell**:
 
 ```powershell
 py -3.14 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python scripts\pipeline.py verify
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts\pipeline.py verify
 ```
 
-The repository's **frozen research archive** was checked before publication packaging: **12 evidence files** and **85 scientific source files** passed SHA-256 verification, together with the archived case-matrix and outcome invariants. The frozen evidence—not a newly generated solver run—is the basis of the manuscript's reported numerical claims.
+Verification checks the **12 frozen evidence files** and **85 original scientific source files** against their hash manifests and checks archived campaign invariants. README edits and supplementary evidence additions do not alter the frozen results. **Avoid automatically regenerating scientific source files, changing archived CSVs or rewriting line endings.**
 
-### Create publication tables and plots from frozen results
+### 2. Rebuild original publication materials from frozen evidence
 
 ```powershell
-.venv\Scripts\python scripts\pipeline.py publish --source frozen
+.\.venv\Scripts\python.exe scripts\pipeline.py publish --source frozen
 ```
 
-The pipeline writes publication material to `publication/tables/`, `publication/figures/` and `publication/reports/`. Figures 1 and 2 are separate architecture/workflow illustrations, not numerically generated by this command.
+**Caution:** this pipeline regenerates **original** publication tables and plots; it is not the generator for every newly revised table. For the final manuscript, use the accompanying revision evidence and manually reconciled LaTeX source. This command writes generated outputs and should be run on a working copy, **not** against an immutable archival snapshot.
 
-### Optional: repeat the computational experiments
+### 3. Run available regression tests without rewriting the archives
 
 ```powershell
-.venv\Scripts\python scripts\pipeline.py reproduce
+.\.venv\Scripts\python.exe -m pytest tests\release\test_publication_integrity.py -q
+.\.venv\Scripts\python.exe -m pytest tests\original24\test_model_mismatch_validation.py -q
+.\.venv\Scripts\python.exe -m pytest tests\original24\test_stage4_validation.py tests\original24\test_stage5_campaign.py -q
 ```
 
-This runs new experiments into a timestamped, ignored `runs/` directory. **Do not substitute new results for frozen manuscript evidence without a documented equivalence check.** The original simulations used Windows Python **3.14** and SciPy/HiGHS, and exact outcomes can be solver-sensitive. Other environment reference files are included for audit, not as guaranteed equivalent installations.
+Some historical tests require original developer fixtures or environment assumptions; report any failures rather than silently altering frozen scientific artifacts. These commands **have not been newly executed as part of the README revision**.
 
-<details>
-<summary><strong>Which files are required for each workflow?</strong></summary>
+### 4. Optional new experimental runs — separate output only
 
-| Workflow | Required material |
-|:--|:--|
-| Frozen evidence verification | `scripts/`, `src/`, `evidence/original_24h/`, `FROZEN_SHA256.json`, `SCIENTIFIC_SOURCE_SHA256.json` |
-| Generate publication tables/plots | The above plus Python dependencies in `requirements.txt` |
-| Fresh simulation replay | The above plus `data/external/public_monthly_sales.csv` and `data/external/shageluk_nsrdb_polar_2019.csv` |
-| Visual exploration | Four PNGs in `publication/figures/` and archived CSV tables |
+The original two-campaign runner is exposed through:
 
-`data/p4/P4_2019_hourly_inputs_reconstructed.csv.gz` is a supplied derived research input artifact. The replay code reconstructs its profiles from the original external inputs rather than automatically loading this archive. **If third-party source CSVs have not been released, only the frozen-evidence workflow is immediately reproducible.**
-
-</details>
-
-## Repository map
-
-```text
-hybrid_microgrid_ems/
-├── README.md                       Research landing page and navigation
-├── LICENSE                         Rights notice (not an open-source grant)
-├── requirements*.txt               General and environment-reference dependencies
-├── FROZEN_SHA256.json              Checksums for archived study evidence
-├── SCIENTIFIC_SOURCE_SHA256.json   Checksums for the scientific source snapshot
-├── data/
-│   ├── external/                   Source inputs and origin/licence metadata*
-│   └── p4/                         Derived hourly research input archive
-├── evidence/original_24h/          Frozen 24-hour campaign traces and diagnostics
-├── scripts/                        Verification, replay and publication pipeline
-├── src/                            Component, optimiser, forecast and simulator code
-└── publication/
-    ├── figures/                    Four explanatory and empirical PNG figures
-    └── tables/                     CSV research tables and supplementary summaries
+```powershell
+.\.venv\Scripts\python.exe scripts\pipeline.py reproduce
 ```
 
-<sub>*Availability of third-party source data depends on redistribution clearance. This map describes the intended research release, not a guarantee that every input file has already been published.</sub>
+The separate revision drivers include:
 
-### Direct research links
+```powershell
+.\.venv\Scripts\python.exe -m src.experiments.model_mismatch_validation --baseline-smoke --out runs\new_mismatch_smoke
+.\.venv\Scripts\python.exe -m src.experiments.stage4_data --out runs\new_measured_extract
+.\.venv\Scripts\python.exe -m src.experiments.stage4_validation witness --out runs\new_fc_witness
+.\.venv\Scripts\python.exe -m src.experiments.stage5_campaign --out runs\new_stage5
+```
 
-- **[Frozen aligned-input campaign](evidence/original_24h/gate4c_comparison/)** · **[Frozen mismatch campaign](evidence/original_24h/gate4f_forecast_consistency/)**
-- **[Boundary diagnostics](evidence/original_24h/gate4g_boundary_audit/)** · **[Targeted reoptimisation evidence](evidence/original_24h/gate4h_targeted_check/)**
-- **[Publication CSV tables](publication/tables/)** · **[Figures](publication/figures/)**
-- **[Independent simulator](src/sim/microgrid_simulator.py)** · **[Predictive optimisation](src/controllers/milp_deterministic.py)** · **[Adaptive reserve](src/controllers/gate4_adaptive_reserve.py)**
-- **[Research verification CLI](scripts/pipeline.py)**
+The data-extraction driver may require `openpyxl`; full campaigns can be computationally expensive and solver-sensitive. **Use fresh output directories.** The archived manuscript evidence is not overwritten or replaced by new results. Review driver-specific configuration and source-data prerequisites before running. For authoritative original figures, results and accepted classifications, use the evidence cited in this README rather than asserting that a fresh re-solve must be bit-for-bit identical.
 
-## Data provenance
+## Data provenance and licensing
 
-- **Community electricity:** 2019 Shageluk monthly sales, obtained from the **Alaska Center for Energy and Power / Alaska Energy Data Gateway** collection. Hourly load is a **modelled reconstruction**, not a measured Shageluk hourly trace. The supplied sales dataset documentation identifies **CC BY 4.0**; retain source attribution and licence information.
-- **Solar resource:** 2019 irradiance and temperature inputs from the **National Solar Radiation Database (NSRDB)**, used to produce a modelled tilted-array PV series. Confirm the applicable third-party data redistribution conditions before publicly mirroring the source CSV.
-- **Simulation data:** Independently generated dispatch requests, executed state trajectories, acceptance classifications and paired diagnostic outputs. The original 24-hour experiment artifacts in `evidence/` are frozen and checksummed.
+| Data source | Use in study | Citation and restrictions |
+|---|---|---|
+| **Alaska Energy Data Gateway** | 2019 Shageluk monthly electricity sales, reconstructed into assumed hourly demand | [Data portal](https://akenergygateway.alaska.edu/explore/data/public_monthly_sales); retain third-party attribution and assess redistribution permission |
+| **NREL NSRDB** | 2019 weather/irradiance for modelled PV output | [NSRDB](https://nsrdb.nrel.gov/); consult provider terms before mirroring raw input files |
+| **HY2RES pilot measurements** | Separately qualified electrolyser NL-domain flow relation | [Zenodo source DOI](https://doi.org/10.5281/zenodo.15166733); original providers retain dataset credit and licensing |
+| **Norwegian Energy Community Dataset, v3** | Residential measured demand, January case and dated sensitivity inputs | [Zenodo source DOI](https://doi.org/10.5281/zenodo.18018656); original providers retain dataset credit and licensing |
 
-Source links: [Alaska Energy Data Gateway source dataset](https://github.com/acep-aedg/aedg-data-pond) · [NSRDB](https://nsrdb.nrel.gov/).
+The pilot and Norwegian datasets come from **different installations/data sources** and **do not constitute a co-located operating PV–battery–hydrogen–diesel system**. They should not be rebranded as project-owned datasets or included in a software archive without permission.
 
-## Scope & limitations
+**Rights:** the supplied `LICENSE` is a **rights-clearance notice**, not an OSI-approved open-source licence. The source is visible for research scrutiny subject to applicable law and rights-holder permission; no commercial or redistribution rights are granted by the notice. Resolve contributor/institutional ownership and third-party redistribution terms **before** treating GitHub/Zenodo publication as permission to reuse the materials. Existing published GitHub visibility does not cure this issue.
 
-<details>
-<summary><strong>Read the scientific limitations before using these results</strong></summary>
+## Limitations and responsible interpretation
 
-- **Research simulation only.** No hardware-in-the-loop, field installation or physical grid stability validation is claimed.
-- **Synthetic community demand.** Monthly electricity sales are disaggregated using an assumed hourly shape; PV is derived from solar-resource modelling.
-- **Controlled perturbations.** Demand +5% and PV −5% are deterministic stress cases, not samples from a calibrated uncertainty distribution.
-- **Short horizon.** Four selected 24-hour windows do not establish seasonal, annual or multiday hydrogen-storage performance.
-- **Modelled diesel fuel.** Fuel consumption uses a prescribed linear relationship; it is not an empirical diesel-engine calibration.
-- **Unequal end inventories.** Cross-policy fuel differences are descriptive and must be read alongside terminal hydrogen and battery states.
-- **Platform sensitivity.** Passing a new solver run does not automatically reproduce archived numerical evidence exactly.
+- The original Shageluk demand is reconstructed from monthly sales rather than directly measured hourly demand; available PV is modelled from solar-resource data.
+- Forecast ±5% perturbations and four plant-parameter interventions are controlled stress/diagnostic conditions, not operational fault/error distributions.
+- The four-cell decomposition identifies simulated parameter *effects under imposed interventions*, not unknown field fault causes.
+- HY2RES provides pilot-scale measured production-flow evidence; the separately simulated fuel-cell witness is **not** measured fuel-cell validation.
+- The 45-run campaign spans only three dates from one measured-demand source. Lag-24 is a causal baseline, **not an advanced validated forecaster**.
+- The two-hour tank test deliberately excites hydrogen conversion using partly synthetic conditions; it is not a representative multi-day tank-sizing study.
+- Different terminal battery/hydrogen inventories invalidate many apparent fuel-saving comparisons. Completion, strict acceptance and comparison eligibility must not be conflated.
+- No field trial, hardware-in-the-loop validation, operational digital twin, SCADA integration, deadline guarantee, real-world protection certification or population-level performance claim is established.
 
-</details>
+## Citation and versioned archiving
 
-## Research and collaboration
+**Software/project:** *Hydrogen Microgrid EMS: Execution-Aware Dispatch and Validation*. Contributors: Adewale Ogabi, Michael Short, Geetika Aggarwal and Gobind Pillai (verify authorisation for repository/software metadata with all contributors). Cite an **immutable versioned GitHub release or its Zenodo software DOI**, once actually published.
 
-**Manuscript:** *Execution-Aware Hydrogen Dispatch for Resilient Islanded Energy Communities Under Forecast Uncertainty*
+**Manuscript:** *Execution-Aware Hydrogen Dispatch for Resilient Islanded Energy Communities Under Forecast Uncertainty*. Cite the journal article with its assigned bibliographic details **only after publication**.
 
-**Research team:** Adewale Ogabi, Michael Short, Geetika Aggarwal and Gobind Pillai
+**Important:** `https://doi.org/10.5281/zenodo.15166733` and `https://doi.org/10.5281/zenodo.18018656` are **upstream dataset records**. They are **not** the DOI for this project or its code. A separate software archive should have its **own DOI**.
 
-**Affiliation:** School of Computing, Engineering & Digital Technologies, Teesside University, United Kingdom.
+To prepare a versioned record, resolve rights, selectively stage the newly included revision evidence, check frozen hashes, tag a commit and publish a GitHub Release **after linking the GitHub repository to Zenodo**. Follow the separately supplied release guide; do **not** upload the entire local ZIP containing `.git/`, developer caches or unreviewed third-party files.
 
-For research discussion, technical verification or potential collaboration, please **[open a GitHub issue](https://github.com/ogatech4real/hybrid_microgrid_ems/issues)** or contact the corresponding author at **[hello@adewaleogabi.info](mailto:hello@adewaleogabi.info)**.
+## Contact and acknowledgements
 
-**Rights and reuse:** The supplied `LICENSE` is currently a **rights-clearance notice**, not an MIT/Apache or other open-source licence. Public visibility does not itself grant commercial reuse, redistribution or patent rights. Confirm software, figures and data rights with all relevant rights holders before making the repository public.
+**Research contributors:** Adewale Ogabi, Michael Short, Geetika Aggarwal, Gobind Pillai — Teesside University, United Kingdom.
 
-**Citation:** Please cite the final article after publication. A DOI and publication status are intentionally not asserted here until formally assigned.
+**Correspondence:** [hello@adewaleogabi.info](mailto:hello@adewaleogabi.info) · [GitHub Issues](https://github.com/ogatech4real/hybrid_microgrid_ems/issues)
 
----
-
-<div align="center">
-
-### Better energy decisions require more than better schedules.
-
-**They require evidence that the schedules can be executed.**
-
-[Back to the top](#hydrogen-ems)
-
-</div>
+All quantitative conclusions are limited to the stated data and experiments. The authors should review and approve the scientific release, rights/metadata statements and final reproducibility package before archival publication.

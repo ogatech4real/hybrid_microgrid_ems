@@ -1,0 +1,29 @@
+{
+  "dt_h": 1,
+  "time_limit_s": 12,
+  "horizon_hours": 12,
+  "archived_window_hours": 24,
+  "archived_offset": 1200,
+  "archived_planning_margin_kw": 0.0001,
+  "synthetic_planning_margin_kw": 0,
+  "synthetic": {
+    "start_index": 24,
+    "terminal_window_hours": 24,
+    "historical_and_future_load_kw": 5,
+    "historical_and_future_pv_kw": 0,
+    "initial_load_kw": 40,
+    "pv_headroom_above_nominal_10_kw_electrolysis_and_aux_kw": 0.25,
+    "initial_h2_rule": "FIX floor minus 10 kWh of nominal electrolysis production"
+  },
+  "cases": [
+    {"id":"archive_det", "policy":"deterministic", "source":"archive", "hours":3, "load_scale":1, "overrides":{}},
+    {"id":"archive_fix", "policy":"fixed_2kg", "source":"archive", "hours":3, "load_scale":1, "overrides":{}},
+    {"id":"archive_adapt_release", "policy":"adaptive_release", "source":"archive", "hours":10, "load_scale":1.05, "overrides":{}},
+    {"id":"el_matched", "policy":"fixed_2kg", "source":"synthetic", "hours":3, "load_scale":1, "overrides":{}},
+    {"id":"el_forecast_only", "policy":"fixed_2kg", "source":"synthetic", "hours":3, "load_scale":1.05, "overrides":{}},
+    {"id":"battery_efficiency", "policy":"fixed_2kg", "source":"archive", "hours":3, "load_scale":1, "overrides":{"battery.eta_ch":0.90}, "control":"archive_fix"},
+    {"id":"el_efficiency", "policy":"fixed_2kg", "source":"synthetic", "hours":3, "load_scale":1, "overrides":{"electrolyzer.eta":0.60}, "control":"el_matched"},
+    {"id":"el_minimum", "policy":"fixed_2kg", "source":"synthetic", "hours":3, "load_scale":1, "overrides":{"electrolyzer.p_kw_min":11}, "control":"el_matched"},
+    {"id":"el_combined", "policy":"fixed_2kg", "source":"synthetic", "hours":3, "load_scale":1.05, "overrides":{"electrolyzer.eta":0.60}, "control":"el_forecast_only"}
+  ]
+}

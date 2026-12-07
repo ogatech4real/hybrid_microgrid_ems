@@ -1,14 +1,29 @@
 <div align="center">
 
-# Hydrogen Microgrid EMS — Execution-Aware Dispatch and Validation
+# Hydrogen Microgrid EMS
 
-**Reliability-first predictive dispatch for a synthetic islanded PV–battery–hydrogen–diesel community microgrid**
+### Execution-Aware Dispatch & Validation
 
-*Optimisation · Executability · Forecast-input attribution · Controlled model–plant mismatch · Measured-data qualification*
+**Reliability-first predictive energy management for islanded PV–battery–hydrogen–diesel microgrids**
 
-**Research software and supporting evidence — not an operational controller**
+<p>
+  <img src="https://img.shields.io/badge/RESEARCH-Execution--aware%20EMS-0B3C5D?style=for-the-badge" alt="Execution-aware EMS research" />
+  <img src="https://img.shields.io/badge/METHOD-MILP%20%2B%20Simulation-007F86?style=for-the-badge" alt="MILP and simulation" />
+  <img src="https://img.shields.io/badge/VALIDATION-Controlled%20%2B%20Measured-7650A4?style=for-the-badge" alt="Controlled and measured-data evidence" />
+</p>
 
-[System](#system-and-study-boundary) · [Method](#execution-aware-method) · [Results](#verified-research-results) · [Evidence](#evidence-map) · [Reproduction](#verification-and-reproduction) · [Data](#data-provenance-and-licensing) · [Citation](#citation-and-versioned-archiving)
+<p>
+  <img src="https://img.shields.io/badge/Python-3.14%20reference-3776AB?logo=python&logoColor=white" alt="Python 3.14 reference environment" />
+  <img src="https://img.shields.io/badge/Optimisation-SciPy%20HiGHS-0F766E" alt="SciPy HiGHS" />
+  <img src="https://img.shields.io/badge/System-PV%20%7C%20Battery%20%7C%20H%E2%82%82%20%7C%20Diesel-B7791F" alt="PV battery hydrogen diesel" />
+  <img src="https://img.shields.io/badge/Status-Research%20prototype-64748B" alt="Research prototype" />
+</p>
+
+*Optimisation → Command certification → Independent execution → Diagnostic attribution → Operating-performance assessment*
+
+**Research software and supporting evidence. Not a deployed controller, certified safety system or physically validated digital twin.**
+
+[Overview](#research-overview) · [System](#system-and-study-boundary) · [Method](#execution-aware-method) · [Results](#verified-research-results) · [Evidence](#evidence-map) · [Reproduce](#verification-and-reproduction) · [Data](#data-provenance-and-licensing) · [Cite](#citing-this-repository)
 
 </div>
 
@@ -25,7 +40,7 @@ The study evaluates **three reserve policies** and separates:
 3. **Controlled parameter mismatch** using a four-cell diagnostic comparison.
 4. **Operational acceptability**, including unserved electricity, unexecuted electrolyser requests and terminal stored energy.
 
-The main manuscript is **“Execution-Aware Hydrogen Dispatch for Resilient Islanded Energy Communities Under Forecast Uncertainty”**, by Adewale Ogabi, Michael Short, Geetika Aggarwal and Gobind Pillai, School of Computing, Engineering & Digital Technologies, Teesside University, UK. **Do not treat this README as a claim that the manuscript has been accepted or published.**
+The main manuscript is **“Execution-Aware Hydrogen Dispatch for Resilient Islanded Energy Communities Under Forecast Uncertainty”**, by Adewale Ogabi, Michael Short, Geetika Aggarwal and Gobind Pillai, School of Computing, Engineering & Digital Technologies, Teesside University, UK. This repository documents the research implementation and its supporting evidence; manuscript acceptance or publication should not be inferred from the repository.
 
 ## System and study boundary
 
@@ -197,7 +212,7 @@ LICENSE                        Rights-clearance notice; not an open-source grant
 
 ## Evidence map
 
-Use the published files from the exact versioned GitHub/Zenodo release being cited. Links below resolve **only if the corresponding files have actually been committed to that release**. In the supplied local working copy, `results/` is ignored by `.gitignore` and therefore requires selective release staging.
+Use the files at the **exact Git commit or GitHub Release tag** you cite. The paths below are intended as a research evidence index; a link works only when that file is committed in the selected version. Some generated `results/` paths may be ignored by Git by default, so verify that required revision-evidence files are **tracked**, rather than assuming that local outputs are present in a public clone.
 
 | Research claim | Supporting file(s) |
 |---|---|
@@ -220,7 +235,7 @@ Use the published files from the exact versioned GitHub/Zenodo release being cit
 
 - The frozen Windows reference run used **Python 3.14.7**, **NumPy 2.4.2** and **SciPy 1.17.1**. Use `requirements-win314-reference.txt` to inspect the archived reference package versions. Solver behavior can vary with platforms, package versions, tolerances and installed libraries.
 - `requirements.txt` lists general core dependencies for the baseline verification and plotting. `openpyxl` is also needed to re-extract the Norwegian `.xlsx` workbook with `stage4_data.py`; that package is **not currently listed in the supplied `requirements.txt`**.
-- The independent measured datasets must be obtained according to their publishers' licences and placed at the expected `data/external/` paths. **Do not assume that external datasets are redistributed in a GitHub or Zenodo software release.**
+- Independent measured datasets must be obtained according to their source providers' conditions and placed at the paths required by the corresponding drivers (see the driver configuration). **Do not assume upstream datasets are distributed in this GitHub repository.**
 
 ### 1. Verify archived original evidence without solver reruns
 
@@ -277,12 +292,12 @@ The data-extraction driver may require `openpyxl`; full campaigns can be computa
 |---|---|---|
 | **Alaska Energy Data Gateway** | 2019 Shageluk monthly electricity sales, reconstructed into assumed hourly demand | [Data portal](https://akenergygateway.alaska.edu/explore/data/public_monthly_sales); retain third-party attribution and assess redistribution permission |
 | **NREL NSRDB** | 2019 weather/irradiance for modelled PV output | [NSRDB](https://nsrdb.nrel.gov/); consult provider terms before mirroring raw input files |
-| **HY2RES pilot measurements** | Separately qualified electrolyser NL-domain flow relation | [Zenodo source DOI](https://doi.org/10.5281/zenodo.15166733); original providers retain dataset credit and licensing |
-| **Norwegian Energy Community Dataset, v3** | Residential measured demand, January case and dated sensitivity inputs | [Zenodo source DOI](https://doi.org/10.5281/zenodo.18018656); original providers retain dataset credit and licensing |
+| **HY2RES pilot measurements** | Separately qualified electrolyser NL-domain flow relation | [Original dataset DOI](https://doi.org/10.5281/zenodo.15166733); dataset credit and licensing remain with its provider |
+| **Norwegian Energy Community Dataset, v3** | Residential measured demand, January case and dated sensitivity inputs | [Original dataset DOI](https://doi.org/10.5281/zenodo.18018656); dataset credit and licensing remain with its provider |
 
-The pilot and Norwegian datasets come from **different installations/data sources** and **do not constitute a co-located operating PV–battery–hydrogen–diesel system**. They should not be rebranded as project-owned datasets or included in a software archive without permission.
+The pilot and Norwegian datasets come from **different installations/data sources** and **do not constitute a co-located operating PV–battery–hydrogen–diesel system**. They should not be represented as project-owned datasets or redistributed without permission.
 
-**Rights:** the supplied `LICENSE` is a **rights-clearance notice**, not an OSI-approved open-source licence. The source is visible for research scrutiny subject to applicable law and rights-holder permission; no commercial or redistribution rights are granted by the notice. Resolve contributor/institutional ownership and third-party redistribution terms **before** treating GitHub/Zenodo publication as permission to reuse the materials. Existing published GitHub visibility does not cure this issue.
+**Rights:** the `LICENSE` file is described here as a **rights-clearance notice**, not an OSI-approved open-source licence. The source is visible for research scrutiny subject to applicable law and rights-holder permission; no commercial or redistribution rights are granted by the notice. Resolve contributor/institutional ownership and third-party redistribution terms **before** treating publication on GitHub as permission to reuse the materials. Existing published GitHub visibility does not cure this issue.
 
 ## Limitations and responsible interpretation
 
@@ -295,15 +310,23 @@ The pilot and Norwegian datasets come from **different installations/data source
 - Different terminal battery/hydrogen inventories invalidate many apparent fuel-saving comparisons. Completion, strict acceptance and comparison eligibility must not be conflated.
 - No field trial, hardware-in-the-loop validation, operational digital twin, SCADA integration, deadline guarantee, real-world protection certification or population-level performance claim is established.
 
-## Citation and versioned archiving
+## Citing this repository
 
-**Software/project:** *Hydrogen Microgrid EMS: Execution-Aware Dispatch and Validation*. Contributors: Adewale Ogabi, Michael Short, Geetika Aggarwal and Gobind Pillai (verify authorisation for repository/software metadata with all contributors). Cite an **immutable versioned GitHub release or its Zenodo software DOI**, once actually published.
+**This project's only software repository and release channel is GitHub:**
 
-**Manuscript:** *Execution-Aware Hydrogen Dispatch for Resilient Islanded Energy Communities Under Forecast Uncertainty*. Cite the journal article with its assigned bibliographic details **only after publication**.
+**[github.com/ogatech4real/hybrid_microgrid_ems](https://github.com/ogatech4real/hybrid_microgrid_ems)**
 
-**Important:** `https://doi.org/10.5281/zenodo.15166733` and `https://doi.org/10.5281/zenodo.18018656` are **upstream dataset records**. They are **not** the DOI for this project or its code. A separate software archive should have its **own DOI**.
+When referring to computational evidence, cite a **specific commit hash** or a **GitHub Release tag** rather than a changing branch. If a stable release is available, prefer its tag and link to its release page. A GitHub Release does **not** require an external archival service.
 
-To prepare a versioned record, resolve rights, selectively stage the newly included revision evidence, check frozen hashes, tag a commit and publish a GitHub Release **after linking the GitHub repository to Zenodo**. Follow the separately supplied release guide; do **not** upload the entire local ZIP containing `.git/`, developer caches or unreviewed third-party files.
+**Suggested software citation (complete the version and date before submission):**
+
+> Ogabi, A., Short, M., Aggarwal, G., and Pillai, G. *Hydrogen Microgrid EMS: Execution-Aware Dispatch and Validation*. Research software and supporting computational evidence. GitHub, version `[tag or commit]`, `[year]`. https://github.com/ogatech4real/hybrid_microgrid_ems
+
+Use contributor names in the software citation only after confirming the repository metadata and attribution with the contributors. For the manuscript, cite the paper's final journal bibliographic details only once those details exist.
+
+**Important data distinction:** The HY2RES and Norwegian dataset DOIs listed above identify **third-party source datasets**, not this repository, its code or a software release. The project is **not using an additional software-archiving or DOI service**.
+
+**Before fixing a submission version:** confirm contributor and institutional rights, ensure the evidence-map paths are tracked, check the 12 archived evidence-file and 85 scientific source-file hashes, record the selected Git commit, and optionally create a GitHub Release tag. Do not bundle `.git/`, caches, credentials or unreviewed third-party datasets.
 
 ## Contact and acknowledgements
 
@@ -311,4 +334,4 @@ To prepare a versioned record, resolve rights, selectively stage the newly inclu
 
 **Correspondence:** [hello@adewaleogabi.info](mailto:hello@adewaleogabi.info) · [GitHub Issues](https://github.com/ogatech4real/hybrid_microgrid_ems/issues)
 
-All quantitative conclusions are limited to the stated data and experiments. The authors should review and approve the scientific release, rights/metadata statements and final reproducibility package before archival publication.
+All quantitative conclusions are limited to the stated data and experiments. The authors should review and approve the scientific release, rights and metadata statements, and final reproducibility package before creating a public GitHub release.

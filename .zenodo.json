@@ -1,0 +1,43 @@
+{
+  "title": "Hydrogen Microgrid EMS: Execution-Aware Dispatch and Validation",
+  "description": "Research software and supporting computational evidence associated with the manuscript Execution-Aware Hydrogen Dispatch for Resilient Islanded Energy Communities Under Forecast Uncertainty. Includes a reliability-first predictive dispatch framework, deterministic and hydrogen-reserve policies, independent execution certification, controlled mismatch diagnostics and separately qualified measured-data evidence. Research implementation only; not a certified operational controller.",
+  "creators": [
+    {
+      "name": "Ogabi, Adewale",
+      "affiliation": "Teesside University, United Kingdom"
+    },
+    {
+      "name": "Short, Michael",
+      "affiliation": "Teesside University, United Kingdom"
+    },
+    {
+      "name": "Aggarwal, Geetika",
+      "affiliation": "Teesside University, United Kingdom"
+    },
+    {
+      "name": "Pillai, Gobind",
+      "affiliation": "Teesside University, United Kingdom"
+    }
+  ],
+  "upload_type": "software",
+  "keywords": [
+    "hydrogen energy storage",
+    "microgrids",
+    "predictive dispatch",
+    "MILP",
+    "forecast uncertainty",
+    "execution certification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.15166733",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.18018656",
+      "relation": "references",
+      "resource_type": "dataset"
+    }
+  ]
+}

@@ -233,8 +233,8 @@ Use the files at the **exact Git commit or GitHub Release tag** you cite. The pa
 
 ### Requirements
 
-- The frozen Windows reference run used **Python 3.14.7**, **NumPy 2.4.2** and **SciPy 1.17.1**. Use `requirements-win314-reference.txt` to inspect the archived reference package versions. Solver behavior can vary with platforms, package versions, tolerances and installed libraries.
-- `requirements.txt` lists general core dependencies for the baseline verification and plotting. `openpyxl` is also needed to re-extract the Norwegian `.xlsx` workbook with `stage4_data.py`; that package is **not currently listed in the supplied `requirements.txt`**.
+- The frozen Windows reference run used **Python 3.14** (historical patch version requires reconciliation), **NumPy 2.4.2** and **SciPy 1.17.1**. Use `requirements-win314-reference.txt` to inspect the archived reference package versions. Solver behavior can vary with platforms, package versions, tolerances and installed libraries.
+- `requirements.txt` lists general core dependencies for the baseline verification and plotting. `openpyxl` is included in the general requirements for re-extracting the Norwegian `.xlsx` workbook with `stage4_data.py`. Its historical reference version is not established.
 - Independent measured datasets must be obtained according to their source providers' conditions and placed at the paths required by the corresponding drivers (see the driver configuration). **Do not assume upstream datasets are distributed in this GitHub repository.**
 
 ### 1. Verify archived original evidence without solver reruns
@@ -260,7 +260,7 @@ Verification checks the **12 frozen evidence files** and **85 original scientifi
 ### 3. Run available regression tests without rewriting the archives
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests\release\test_publication_integrity.py -q
+.\.venv\Scripts\python.exe -m pytest tests\original24\test_model_mismatch_pilot.py -q
 .\.venv\Scripts\python.exe -m pytest tests\original24\test_model_mismatch_validation.py -q
 .\.venv\Scripts\python.exe -m pytest tests\original24\test_stage4_validation.py tests\original24\test_stage5_campaign.py -q
 ```
@@ -312,11 +312,11 @@ The pilot and Norwegian datasets come from **different installations/data source
 
 ## Citing this repository
 
-**This project's only software repository and release channel is GitHub:**
+**GitHub is the primary software repository and release channel; Zenodo is the intended permanent archival service for approved releases:**
 
 **[github.com/ogatech4real/hybrid_microgrid_ems](https://github.com/ogatech4real/hybrid_microgrid_ems)**
 
-When referring to computational evidence, cite a **specific commit hash** or a **GitHub Release tag** rather than a changing branch. If a stable release is available, prefer its tag and link to its release page. A GitHub Release does **not** require an external archival service.
+When referring to computational evidence, cite a **specific commit hash** or a **GitHub Release tag** rather than a changing branch. If a stable release is available, prefer its tag and link to its release page. After Zenodo archives an approved release, cite its version-specific DOI for the exact computational evidence. Until then, cite the GitHub tag or commit.
 
 **Suggested software citation (complete the version and date before submission):**
 
@@ -324,7 +324,7 @@ When referring to computational evidence, cite a **specific commit hash** or a *
 
 Use contributor names in the software citation only after confirming the repository metadata and attribution with the contributors. For the manuscript, cite the paper's final journal bibliographic details only once those details exist.
 
-**Important data distinction:** The HY2RES and Norwegian dataset DOIs listed above identify **third-party source datasets**, not this repository, its code or a software release. The project is **not using an additional software-archiving or DOI service**.
+**Important data distinction:** The HY2RES and Norwegian dataset DOIs listed above identify **third-party source datasets**, not this repository, its code or a software release. No project software DOI is asserted until the Zenodo archive is published.
 
 **Before fixing a submission version:** confirm contributor and institutional rights, ensure the evidence-map paths are tracked, check the 12 archived evidence-file and 85 scientific source-file hashes, record the selected Git commit, and optionally create a GitHub Release tag. Do not bundle `.git/`, caches, credentials or unreviewed third-party datasets.
 

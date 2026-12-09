@@ -1,15 +1,18 @@
-RESEARCH REPOSITORY — RIGHTS CLEARANCE PENDING
+MIT License
 
-Copyright (c) 2026 respective scientific code and documentation contributors.
-All rights reserved until contributor ownership, employer/university intellectual-property
-obligations, third-party components and data-source redistribution terms are verified.
+Copyright (c) 2026 Adewale Ogabi
 
-This distribution is provided for internal research verification and scientific audit.
-No open-source licence, permission to redistribute, commercial-use grant or
-patent licence is asserted by this notice.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
 
-Before publicly posting the repository, identify the copyright holders, obtain
-necessary contributor approvals and replace this notice with an appropriate
-approved licence (for example, MIT or Apache-2.0 if the rightsholders elect it).
-Public datasets and third-party files may have distinct terms and are NOT relicensed
-by any future licence chosen for the project code.
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.

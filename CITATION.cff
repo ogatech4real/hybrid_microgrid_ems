@@ -2,15 +2,21 @@ cff-version: 1.2.0
 message: "If you use this research software, please cite the specific archived version."
 title: "Hydrogen Microgrid EMS: Execution-Aware Dispatch and Validation"
 type: software
+version: 1.0.0
+license: MIT
 authors:
   - family-names: Ogabi
     given-names: Adewale
+    affiliation: "Teesside University, United Kingdom"
   - family-names: Short
     given-names: Michael
+    affiliation: "Teesside University, United Kingdom"
   - family-names: Aggarwal
     given-names: Geetika
+    affiliation: "Teesside University, United Kingdom"
   - family-names: Pillai
     given-names: Gobind
+    affiliation: "Teesside University, United Kingdom"
 repository-code: "https://github.com/ogatech4real/hybrid_microgrid_ems"
 abstract: "Research software and computational evidence for reliability-first predictive dispatch of an islanded PV-battery-hydrogen-diesel microgrid under forecast uncertainty and controlled plant-model mismatch."
 keywords:

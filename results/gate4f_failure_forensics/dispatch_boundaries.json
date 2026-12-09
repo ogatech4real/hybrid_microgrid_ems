@@ -1,0 +1,2079 @@
+{
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.2",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3"
+  },
+  "stress": "load_plus_5pct",
+  "baseline_stage2_tolerance_kwh": 1e-05,
+  "cases": [
+    {
+      "status": "optimal",
+      "adapter_certificate": {
+        "fc_guard_applied": false,
+        "available_fc_kw": 30.786889089295357,
+        "cleaned_el_off_kw": 0.0,
+        "solver_status": "optimal"
+      },
+      "reserve_decision": null,
+      "planned": {
+        "p_bat_ch_kw": 0.0,
+        "p_bat_dis_kw": 15.281610279578004,
+        "p_el_kw": 9.999999999999998,
+        "u_el": 1,
+        "p_fc_kw": 0.0,
+        "u_fc": 0,
+        "p_dg_kw": 43.69236954766099,
+        "u_dg": 1,
+        "predicted_unserved_kw": 1e-05,
+        "planned_soc": 0.495,
+        "planned_h2_kg": 1.874472306646775
+      },
+      "command": {
+        "p_bat_ch_kw": 0.0,
+        "p_bat_dis_kw": 15.281610279578004,
+        "p_el_kw": 9.999999999999998,
+        "u_el": 1,
+        "p_fc_kw": 0.0,
+        "u_fc": 0,
+        "p_dg_kw": 43.69236954766099,
+        "u_dg": 1
+      },
+      "stages": [
+        {
+          "stage": "reliability",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 0.0,
+          "shed_cap_kwh": null,
+          "shed_total_kwh": 0.0,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 15.281610279578004,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.495,
+            "el[0]": 10.00000000000001,
+            "ue[0]": 1.0,
+            "fc[0]": 0.0,
+            "uf[0]": 0.0,
+            "h2[0]": 1.8744723066467752,
+            "dg[0]": 43.692379547661005,
+            "ud[0]": 1.0,
+            "start[0]": 0.0,
+            "stop[0]": 0.0,
+            "shed[0]": 0.0,
+            "curt[0]": 0.0,
+            "dump[0]": 0.0
+          }
+        },
+        {
+          "stage": "fuel",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 12.612346582095697,
+          "shed_cap_kwh": 1e-05,
+          "shed_total_kwh": 1e-05,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 15.281610279578004,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.495,
+            "el[0]": 9.999999999999998,
+            "ue[0]": 1.0,
+            "fc[0]": 0.0,
+            "uf[0]": 0.0,
+            "h2[0]": 1.874472306646775,
+            "dg[0]": 43.69236954766099,
+            "ud[0]": 1.0,
+            "start[0]": 0.0,
+            "stop[0]": 0.0,
+            "shed[0]": 1e-05,
+            "curt[0]": 0.0,
+            "dump[0]": 0.0
+          }
+        }
+      ],
+      "selected_stage2_index": 1,
+      "actual": {
+        "ledger": {
+          "load_kw": 59.506180520077145,
+          "pv_kw": 8.796172799999999,
+          "p_pv_used_kw": 0.532200692838158,
+          "p_pv_curt_kw": 8.263972107161841,
+          "p_dump_kw": 0.0,
+          "p_surplus_kw": 8.263972107161841,
+          "p_served_kw": 59.506180520077145,
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 15.281610279578004,
+          "u_el": 0.0,
+          "p_el_kw": 0.0,
+          "p_comp_kw": 0.0,
+          "u_fc": 0.0,
+          "p_fc_kw": 0.0,
+          "u_dg": 1.0,
+          "p_dg_kw": 43.69236954766099,
+          "p_curt_kw": 8.263972107161841,
+          "p_unserved_kw": 0.0,
+          "p_balance_error_kw": 7.105427357601002e-15,
+          "h2_produced_kg": 0.0,
+          "h2_consumed_kg": 0.0,
+          "soc": 0.495,
+          "h2_kg": 1.67945280469658,
+          "diesel_fuel_l": 12.612321300485418,
+          "bat_throughput_kwh": 15.281610279578004,
+          "el_stress": 0.0,
+          "fc_stress": 0.0,
+          "p_bat_ch_requested_kw": 0.0,
+          "p_bat_dis_requested_kw": 15.281610279578004,
+          "p_el_requested_kw": 9.999999999999998,
+          "p_fc_requested_kw": 0.0,
+          "p_dg_requested_kw": 43.69236954766099
+        },
+        "execution_intermediates": {
+          "supply": 67.77015262723899,
+          "required_reduction": 2.8335376438132585,
+          "new_p_el": 7.193825295846207,
+          "min_on": 10.0,
+          "balance_excess": 8.263972107161841
+        },
+        "soc_residual": 0.0,
+        "h2_residual_kg": -0.19501950195019502
+      },
+      "reference": {
+        "ledger": {
+          "load_kw": 56.672652876263946,
+          "pv_kw": 8.796172799999999,
+          "p_pv_used_kw": 0.0,
+          "p_pv_curt_kw": 8.796172799999999,
+          "p_dump_kw": 2.3013269509750405,
+          "p_surplus_kw": 11.09749975097504,
+          "p_served_kw": 56.672652876263946,
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 15.281610279578004,
+          "u_el": 0.0,
+          "p_el_kw": 0.0,
+          "p_comp_kw": 0.0,
+          "u_fc": 0.0,
+          "p_fc_kw": 0.0,
+          "u_dg": 1.0,
+          "p_dg_kw": 43.69236954766099,
+          "p_curt_kw": 8.796172799999999,
+          "p_unserved_kw": 0.0,
+          "p_balance_error_kw": 5.329070518200751e-15,
+          "h2_produced_kg": 0.0,
+          "h2_consumed_kg": 0.0,
+          "soc": 0.495,
+          "h2_kg": 1.67945280469658,
+          "diesel_fuel_l": 12.612321300485418,
+          "bat_throughput_kwh": 15.281610279578004,
+          "el_stress": 0.0,
+          "fc_stress": 0.0,
+          "p_bat_ch_requested_kw": 0.0,
+          "p_bat_dis_requested_kw": 15.281610279578004,
+          "p_el_requested_kw": 9.999999999999998,
+          "p_fc_requested_kw": 0.0,
+          "p_dg_requested_kw": 43.69236954766099
+        },
+        "execution_intermediates": {
+          "supply": 67.77015262723899,
+          "required_reduction": 1.0000000060017555e-05,
+          "new_p_el": 9.999990096568059,
+          "min_on": 10.0,
+          "balance_excess": 11.09749975097504
+        },
+        "soc_residual": 0.0,
+        "h2_residual_kg": -0.19501950195019502
+      },
+      "offset": 1200,
+      "step_index": 1223,
+      "policy": "fixed_2kg",
+      "outcome": {
+        "policy": "fixed_2kg",
+        "offset": 1200,
+        "status": "STOPPED_UNCERTIFIED",
+        "completed_steps": 23,
+        "hours": 24,
+        "failure": "{'step_index': 1223, 'message': 'Physical balance or forecast-reference model/plant mismatch'}",
+        "terminal_soc": 0.5352147638936263,
+        "terminal_h2_kg": 1.67945280469658,
+        "joint_reserve_met": false,
+        "engineering_unserved_kwh": 31.732010755195226,
+        "el_clipping_kwh": 15.46364287108803,
+        "generic_fuel_l_diagnostic": 293.4501004557284,
+        "emergency_release_count": 0,
+        "cleaned_el_off_steps": 1,
+        "fc_guard_steps": 6,
+        "observed_history_steps": 23,
+        "terminal_enforced_h2_floor_kg": 1.75,
+        "strict_pass": false
+      },
+      "prior_state": {
+        "battery": {
+          "soc": 0.5352147638936263
+        },
+        "h2": {
+          "m_kg": 1.67945280469658
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 1,
+          "up_count": 6,
+          "down_count": 0
+        }
+      },
+      "params": {
+        "dt_h": 1.0,
+        "battery": {
+          "e_kwh": 400.0,
+          "p_kw": 120.0,
+          "soc_min": 0.2,
+          "soc_max": 0.9,
+          "eta_ch": 0.95,
+          "eta_dis": 0.95
+        },
+        "hydrogen": {
+          "lhv_kwh_per_kg": 33.33,
+          "tank_kg": 100.0
+        },
+        "electrolyzer": {
+          "p_kw_max": 80.0,
+          "p_kw_min": 10.0,
+          "ramp_kw_per_step": 20.0,
+          "eta": 0.65,
+          "aux_alpha_kw_per_kgph": 0.5,
+          "aux_beta_kw": 1.0,
+          "start_penalty": 0.05,
+          "ramp_penalty": 0.002
+        },
+        "fuelcell": {
+          "p_kw_max": 60.0,
+          "p_kw_min": 5.0,
+          "ramp_kw_per_step": 20.0,
+          "eta": 0.55,
+          "start_penalty": 0.05,
+          "ramp_penalty": 0.002
+        },
+        "diesel": {
+          "p_kw_max": 200.0,
+          "p_kw_min": 20.0,
+          "min_up_steps": 2,
+          "min_down_steps": 2,
+          "fuel_phi0_lph": 3.0,
+          "fuel_phi1_lph_per_kw": 0.22
+        }
+      },
+      "optimization_constraints": {
+        "time_limit_s": 12.0,
+        "hard_terminal_soc_floor": 0.495,
+        "hard_terminal_soc_ceiling": 0.505,
+        "hard_terminal_h2_floor_kg": 1.75,
+        "hard_terminal_h2_ceiling_kg": 2.25
+      },
+      "max_prefix_abs_delta": {
+        "soc": 0.0,
+        "h2_kg": 0.0,
+        "diesel_fuel_l": 0.0,
+        "forecast_reference_mismatch": 0.0
+      },
+      "gate4f_guard_predicates": {
+        "abs(actual.p_balance_error_kw) > 1e-6": false,
+        "abs(reference.p_balance_error_kw) > 1e-6": false,
+        "max(abs(reference SOC residual), abs(reference H2 residual)) > 1e-3": true
+      },
+      "planned_reference_balance_without_shed_kw": -1.0000000056242797e-05,
+      "planned_reference_balance_with_shed_kw": -5.624279626823946e-14,
+      "counterfactuals": [
+        {
+          "status": "optimal",
+          "adapter_certificate": {
+            "fc_guard_applied": false,
+            "available_fc_kw": 30.786889089295357,
+            "cleaned_el_off_kw": 0.0,
+            "solver_status": "optimal"
+          },
+          "reserve_decision": null,
+          "planned": {
+            "p_bat_ch_kw": 0.0,
+            "p_bat_dis_kw": 15.281610279578004,
+            "p_el_kw": 9.999999999999998,
+            "u_el": 1,
+            "p_fc_kw": 0.0,
+            "u_fc": 0,
+            "p_dg_kw": 43.69237954766099,
+            "u_dg": 1,
+            "predicted_unserved_kw": 0.0,
+            "planned_soc": 0.495,
+            "planned_h2_kg": 1.874472306646775
+          },
+          "command": {
+            "p_bat_ch_kw": 0.0,
+            "p_bat_dis_kw": 15.281610279578004,
+            "p_el_kw": 9.999999999999998,
+            "u_el": 1,
+            "p_fc_kw": 0.0,
+            "u_fc": 0,
+            "p_dg_kw": 43.69237954766099,
+            "u_dg": 1
+          },
+          "stages": [
+            {
+              "stage": "reliability",
+              "status_code": 0,
+              "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "objective": 0.0,
+              "shed_cap_kwh": null,
+              "shed_total_kwh": 0.0,
+              "first_hour_primal": {
+                "ch[0]": 0.0,
+                "dis[0]": 15.281610279578004,
+                "bdir[0]": 0.0,
+                "soc[0]": 0.495,
+                "el[0]": 10.00000000000001,
+                "ue[0]": 1.0,
+                "fc[0]": 0.0,
+                "uf[0]": 0.0,
+                "h2[0]": 1.8744723066467752,
+                "dg[0]": 43.692379547661005,
+                "ud[0]": 1.0,
+                "start[0]": 0.0,
+                "stop[0]": 0.0,
+                "shed[0]": 0.0,
+                "curt[0]": 0.0,
+                "dump[0]": 0.0
+              }
+            },
+            {
+              "stage": "fuel",
+              "status_code": 0,
+              "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "objective": 12.612348782095697,
+              "shed_cap_kwh": 0.0,
+              "shed_total_kwh": 0.0,
+              "first_hour_primal": {
+                "ch[0]": 0.0,
+                "dis[0]": 15.281610279578004,
+                "bdir[0]": 0.0,
+                "soc[0]": 0.495,
+                "el[0]": 9.999999999999998,
+                "ue[0]": 1.0,
+                "fc[0]": 0.0,
+                "uf[0]": 0.0,
+                "h2[0]": 1.874472306646775,
+                "dg[0]": 43.69237954766099,
+                "ud[0]": 1.0,
+                "start[0]": 0.0,
+                "stop[0]": 0.0,
+                "shed[0]": 0.0,
+                "curt[0]": 0.0,
+                "dump[0]": 0.0
+              }
+            }
+          ],
+          "selected_stage2_index": 1,
+          "stage2_tolerance_kwh": 0.0,
+          "actual": {
+            "ledger": {
+              "load_kw": 59.506180520077145,
+              "pv_kw": 8.796172799999999,
+              "p_pv_used_kw": 0.5321906928381548,
+              "p_pv_curt_kw": 8.263982107161844,
+              "p_dump_kw": 0.0,
+              "p_surplus_kw": 8.263982107161844,
+              "p_served_kw": 59.506180520077145,
+              "p_bat_ch_kw": 0.0,
+              "p_bat_dis_kw": 15.281610279578004,
+              "u_el": 0.0,
+              "p_el_kw": 0.0,
+              "p_comp_kw": 0.0,
+              "u_fc": 0.0,
+              "p_fc_kw": 0.0,
+              "u_dg": 1.0,
+              "p_dg_kw": 43.69237954766099,
+              "p_curt_kw": 8.263982107161844,
+              "p_unserved_kw": 0.0,
+              "p_balance_error_kw": 7.105427357601002e-15,
+              "h2_produced_kg": 0.0,
+              "h2_consumed_kg": 0.0,
+              "soc": 0.495,
+              "h2_kg": 1.67945280469658,
+              "diesel_fuel_l": 12.612323500485418,
+              "bat_throughput_kwh": 15.281610279578004,
+              "el_stress": 0.0,
+              "fc_stress": 0.0,
+              "p_bat_ch_requested_kw": 0.0,
+              "p_bat_dis_requested_kw": 15.281610279578004,
+              "p_el_requested_kw": 9.999999999999998,
+              "p_fc_requested_kw": 0.0,
+              "p_dg_requested_kw": 43.69237954766099
+            },
+            "execution_intermediates": {
+              "supply": 67.77016262723899,
+              "required_reduction": 2.8335276438132553,
+              "new_p_el": 7.193835199278093,
+              "min_on": 10.0,
+              "balance_excess": 8.263982107161844
+            },
+            "soc_residual": 0.0,
+            "h2_residual_kg": -0.19501950195019502
+          },
+          "reference": {
+            "ledger": {
+              "load_kw": 56.672652876263946,
+              "pv_kw": 8.796172799999999,
+              "p_pv_used_kw": 8.796172799999999,
+              "p_pv_curt_kw": 0.0,
+              "p_dump_kw": 0.0,
+              "p_surplus_kw": 0.0,
+              "p_served_kw": 56.67265287626389,
+              "p_bat_ch_kw": 0.0,
+              "p_bat_dis_kw": 15.281610279578004,
+              "u_el": 1.0,
+              "p_el_kw": 10.0,
+              "p_comp_kw": 1.0975097509750975,
+              "u_fc": 0.0,
+              "p_fc_kw": 0.0,
+              "u_dg": 1.0,
+              "p_dg_kw": 43.69237954766099,
+              "p_curt_kw": 0.0,
+              "p_unserved_kw": 5.5067062021407764e-14,
+              "p_balance_error_kw": 1.9984014443252818e-15,
+              "h2_produced_kg": 0.19501950195019502,
+              "h2_consumed_kg": 0.0,
+              "soc": 0.495,
+              "h2_kg": 1.874472306646775,
+              "diesel_fuel_l": 12.612323500485418,
+              "bat_throughput_kwh": 15.281610279578004,
+              "el_stress": 0.07,
+              "fc_stress": 0.0,
+              "p_bat_ch_requested_kw": 0.0,
+              "p_bat_dis_requested_kw": 15.281610279578004,
+              "p_el_requested_kw": 9.999999999999998,
+              "p_fc_requested_kw": 0.0,
+              "p_dg_requested_kw": 43.69237954766099
+            },
+            "execution_intermediates": {
+              "supply": 67.77016262723899,
+              "required_reduction": null,
+              "new_p_el": null,
+              "min_on": null,
+              "balance_excess": -5.5067062021407764e-14
+            },
+            "soc_residual": 0.0,
+            "h2_residual_kg": 0.0
+          },
+          "gate4f_guard_predicates": {
+            "abs(actual.p_balance_error_kw) > 1e-6": false,
+            "abs(reference.p_balance_error_kw) > 1e-6": false,
+            "max(abs(reference SOC residual), abs(reference H2 residual)) > 1e-3": false
+          },
+          "planned_reference_balance_without_shed_kw": -5.306866057708248e-14,
+          "planned_reference_balance_with_shed_kw": -5.306866057708248e-14
+        },
+        {
+          "status": "optimal",
+          "adapter_certificate": {
+            "fc_guard_applied": false,
+            "available_fc_kw": 30.786889089295357,
+            "cleaned_el_off_kw": 0.0,
+            "solver_status": "optimal"
+          },
+          "reserve_decision": null,
+          "planned": {
+            "p_bat_ch_kw": 0.0,
+            "p_bat_dis_kw": 15.281610279578004,
+            "p_el_kw": 9.999999999999998,
+            "u_el": 1,
+            "p_fc_kw": 0.0,
+            "u_fc": 0,
+            "p_dg_kw": 43.69237454766099,
+            "u_dg": 1,
+            "predicted_unserved_kw": 5e-06,
+            "planned_soc": 0.495,
+            "planned_h2_kg": 1.874472306646775
+          },
+          "command": {
+            "p_bat_ch_kw": 0.0,
+            "p_bat_dis_kw": 15.281610279578004,
+            "p_el_kw": 9.999999999999998,
+            "u_el": 1,
+            "p_fc_kw": 0.0,
+            "u_fc": 0,
+            "p_dg_kw": 43.69237454766099,
+            "u_dg": 1
+          },
+          "stages": [
+            {
+              "stage": "reliability",
+              "status_code": 0,
+              "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "objective": 0.0,
+              "shed_cap_kwh": null,
+              "shed_total_kwh": 0.0,
+              "first_hour_primal": {
+                "ch[0]": 0.0,
+                "dis[0]": 15.281610279578004,
+                "bdir[0]": 0.0,
+                "soc[0]": 0.495,
+                "el[0]": 10.00000000000001,
+                "ue[0]": 1.0,
+                "fc[0]": 0.0,
+                "uf[0]": 0.0,
+                "h2[0]": 1.8744723066467752,
+                "dg[0]": 43.692379547661005,
+                "ud[0]": 1.0,
+                "start[0]": 0.0,
+                "stop[0]": 0.0,
+                "shed[0]": 0.0,
+                "curt[0]": 0.0,
+                "dump[0]": 0.0
+              }
+            },
+            {
+              "stage": "fuel",
+              "status_code": 0,
+              "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "objective": 12.612347682095697,
+              "shed_cap_kwh": 5e-06,
+              "shed_total_kwh": 5e-06,
+              "first_hour_primal": {
+                "ch[0]": 0.0,
+                "dis[0]": 15.281610279578004,
+                "bdir[0]": 0.0,
+                "soc[0]": 0.495,
+                "el[0]": 9.999999999999998,
+                "ue[0]": 1.0,
+                "fc[0]": 0.0,
+                "uf[0]": 0.0,
+                "h2[0]": 1.874472306646775,
+                "dg[0]": 43.69237454766099,
+                "ud[0]": 1.0,
+                "start[0]": 0.0,
+                "stop[0]": 0.0,
+                "shed[0]": 5e-06,
+                "curt[0]": 0.0,
+                "dump[0]": 0.0
+              }
+            }
+          ],
+          "selected_stage2_index": 1,
+          "stage2_tolerance_kwh": 5e-06,
+          "actual": {
+            "ledger": {
+              "load_kw": 59.506180520077145,
+              "pv_kw": 8.796172799999999,
+              "p_pv_used_kw": 0.5321956928381422,
+              "p_pv_curt_kw": 8.263977107161857,
+              "p_dump_kw": 0.0,
+              "p_surplus_kw": 8.263977107161857,
+              "p_served_kw": 59.506180520077145,
+              "p_bat_ch_kw": 0.0,
+              "p_bat_dis_kw": 15.281610279578004,
+              "u_el": 0.0,
+              "p_el_kw": 0.0,
+              "p_comp_kw": 0.0,
+              "u_fc": 0.0,
+              "p_fc_kw": 0.0,
+              "u_dg": 1.0,
+              "p_dg_kw": 43.69237454766099,
+              "p_curt_kw": 8.263977107161857,
+              "p_unserved_kw": 0.0,
+              "p_balance_error_kw": -7.105427357601002e-15,
+              "h2_produced_kg": 0.0,
+              "h2_consumed_kg": 0.0,
+              "soc": 0.495,
+              "h2_kg": 1.67945280469658,
+              "diesel_fuel_l": 12.612322400485418,
+              "bat_throughput_kwh": 15.281610279578004,
+              "el_stress": 0.0,
+              "fc_stress": 0.0,
+              "p_bat_ch_requested_kw": 0.0,
+              "p_bat_dis_requested_kw": 15.281610279578004,
+              "p_el_requested_kw": 9.999999999999998,
+              "p_fc_requested_kw": 0.0,
+              "p_dg_requested_kw": 43.69237454766099
+            },
+            "execution_intermediates": {
+              "supply": 67.770157627239,
+              "required_reduction": 2.8335326438132427,
+              "new_p_el": 7.193830247562164,
+              "min_on": 10.0,
+              "balance_excess": 8.263977107161857
+            },
+            "soc_residual": 0.0,
+            "h2_residual_kg": -0.19501950195019502
+          },
+          "reference": {
+            "ledger": {
+              "load_kw": 56.672652876263946,
+              "pv_kw": 8.796172799999999,
+              "p_pv_used_kw": 0.0,
+              "p_pv_curt_kw": 8.796172799999999,
+              "p_dump_kw": 2.3013319509750563,
+              "p_surplus_kw": 11.097504750975055,
+              "p_served_kw": 56.672652876263946,
+              "p_bat_ch_kw": 0.0,
+              "p_bat_dis_kw": 15.281610279578004,
+              "u_el": 0.0,
+              "p_el_kw": 0.0,
+              "p_comp_kw": 0.0,
+              "u_fc": 0.0,
+              "p_fc_kw": 0.0,
+              "u_dg": 1.0,
+              "p_dg_kw": 43.69237454766099,
+              "p_curt_kw": 8.796172799999999,
+              "p_unserved_kw": 0.0,
+              "p_balance_error_kw": -8.881784197001252e-15,
+              "h2_produced_kg": 0.0,
+              "h2_consumed_kg": 0.0,
+              "soc": 0.495,
+              "h2_kg": 1.67945280469658,
+              "diesel_fuel_l": 12.612322400485418,
+              "bat_throughput_kwh": 15.281610279578004,
+              "el_stress": 0.0,
+              "fc_stress": 0.0,
+              "p_bat_ch_requested_kw": 0.0,
+              "p_bat_dis_requested_kw": 15.281610279578004,
+              "p_el_requested_kw": 9.999999999999998,
+              "p_fc_requested_kw": 0.0,
+              "p_dg_requested_kw": 43.69237454766099
+            },
+            "execution_intermediates": {
+              "supply": 67.770157627239,
+              "required_reduction": 5.000000044219632e-06,
+              "new_p_el": 9.999995048284015,
+              "min_on": 10.0,
+              "balance_excess": 11.097504750975055
+            },
+            "soc_residual": 0.0,
+            "h2_residual_kg": -0.19501950195019502
+          },
+          "gate4f_guard_predicates": {
+            "abs(actual.p_balance_error_kw) > 1e-6": false,
+            "abs(reference.p_balance_error_kw) > 1e-6": false,
+            "max(abs(reference SOC residual), abs(reference H2 residual)) > 1e-3": true
+          },
+          "planned_reference_balance_without_shed_kw": -5.000000040444874e-06,
+          "planned_reference_balance_with_shed_kw": -4.044487370745897e-14
+        }
+      ]
+    },
+    {
+      "status": "optimal",
+      "adapter_certificate": {
+        "fc_guard_applied": false,
+        "available_fc_kw": 16.70947801750809,
+        "cleaned_el_off_kw": 0.0,
+        "solver_status": "optimal"
+      },
+      "reserve_decision": {
+        "forecast_error_ratio": 0.047619047619047665,
+        "requested_reserve_kg": 0.9523809523809532,
+        "enforced_h2_floor_kg": 0.9523809523809532,
+        "emergency_checked": true,
+        "emergency_released": false,
+        "predicted_shed_normal_kw": 1e-05,
+        "predicted_shed_selected_kw": 1e-05
+      },
+      "planned": {
+        "p_bat_ch_kw": 0.0,
+        "p_bat_dis_kw": 15.281610279578004,
+        "p_el_kw": 9.999999999999998,
+        "u_el": 1,
+        "p_fc_kw": 0.0,
+        "u_fc": 0,
+        "p_dg_kw": 43.692369547660995,
+        "u_dg": 1,
+        "predicted_unserved_kw": 1e-05,
+        "planned_soc": 0.495,
+        "planned_h2_kg": 1.1065367273549949
+      },
+      "command": {
+        "p_bat_ch_kw": 0.0,
+        "p_bat_dis_kw": 15.281610279578004,
+        "p_el_kw": 9.999999999999998,
+        "u_el": 1,
+        "p_fc_kw": 0.0,
+        "u_fc": 0,
+        "p_dg_kw": 43.692369547660995,
+        "u_dg": 1
+      },
+      "stages": [
+        {
+          "stage": "reliability",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 0.0,
+          "shed_cap_kwh": null,
+          "shed_total_kwh": 0.0,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 15.281610279578004,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.495,
+            "el[0]": 9.999999999999998,
+            "ue[0]": 1.0,
+            "fc[0]": 0.0,
+            "uf[0]": 0.0,
+            "h2[0]": 1.1065367273549949,
+            "dg[0]": 43.692379547661,
+            "ud[0]": 1.0,
+            "start[0]": 0.0,
+            "stop[0]": 0.0,
+            "shed[0]": 0.0,
+            "curt[0]": 0.0,
+            "dump[0]": 0.0
+          }
+        },
+        {
+          "stage": "fuel",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 12.612346582095698,
+          "shed_cap_kwh": 1e-05,
+          "shed_total_kwh": 1e-05,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 15.281610279578004,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.495,
+            "el[0]": 9.999999999999998,
+            "ue[0]": 1.0,
+            "fc[0]": 0.0,
+            "uf[0]": 0.0,
+            "h2[0]": 1.1065367273549949,
+            "dg[0]": 43.692369547660995,
+            "ud[0]": 1.0,
+            "start[0]": 0.0,
+            "stop[0]": 0.0,
+            "shed[0]": 1e-05,
+            "curt[0]": 0.0,
+            "dump[0]": 0.0
+          }
+        },
+        {
+          "stage": "reliability",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 0.0,
+          "shed_cap_kwh": null,
+          "shed_total_kwh": 0.0,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 15.281610279578004,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.495,
+            "el[0]": -9.677899507428614e-14,
+            "ue[0]": -0.0,
+            "fc[0]": 16.709478017508054,
+            "uf[0]": 1.0,
+            "h2[0]": 0.0,
+            "dg[0]": 199.99999999999997,
+            "ud[0]": 1.0,
+            "start[0]": 0.0,
+            "stop[0]": 0.0,
+            "shed[0]": 0.0,
+            "curt[0]": 0.0,
+            "dump[0]": 184.11460822082222
+          }
+        },
+        {
+          "stage": "fuel",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 7.4000278764700775,
+          "shed_cap_kwh": 1e-05,
+          "shed_total_kwh": 1e-05,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 15.281610279578004,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.495,
+            "el[0]": -4.269661547394977e-15,
+            "ue[0]": 0.0,
+            "fc[0]": 12.5948597966859,
+            "uf[0]": 1.0,
+            "h2[0]": 0.22445616675243088,
+            "dg[0]": 20.000000000000004,
+            "ud[0]": 1.0,
+            "start[0]": 0.0,
+            "stop[0]": 0.0,
+            "shed[0]": 1e-05,
+            "curt[0]": 0.0,
+            "dump[0]": 0.0
+          }
+        }
+      ],
+      "selected_stage2_index": 1,
+      "actual": {
+        "ledger": {
+          "load_kw": 59.506180520077145,
+          "pv_kw": 8.796172799999999,
+          "p_pv_used_kw": 0.5322006928381438,
+          "p_pv_curt_kw": 8.263972107161855,
+          "p_dump_kw": 0.0,
+          "p_surplus_kw": 8.263972107161855,
+          "p_served_kw": 59.506180520077145,
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 15.281610279578004,
+          "u_el": 0.0,
+          "p_el_kw": 0.0,
+          "p_comp_kw": 0.0,
+          "u_fc": 0.0,
+          "p_fc_kw": 0.0,
+          "u_dg": 1.0,
+          "p_dg_kw": 43.692369547660995,
+          "p_curt_kw": 8.263972107161855,
+          "p_unserved_kw": 0.0,
+          "p_balance_error_kw": 0.0,
+          "h2_produced_kg": 0.0,
+          "h2_consumed_kg": 0.0,
+          "soc": 0.495,
+          "h2_kg": 0.9115172254047998,
+          "diesel_fuel_l": 12.61232130048542,
+          "bat_throughput_kwh": 15.281610279578004,
+          "el_stress": 0.0,
+          "fc_stress": 0.0,
+          "p_bat_ch_requested_kw": 0.0,
+          "p_bat_dis_requested_kw": 15.281610279578004,
+          "p_el_requested_kw": 9.999999999999998,
+          "p_fc_requested_kw": 0.0,
+          "p_dg_requested_kw": 43.692369547660995
+        },
+        "execution_intermediates": {
+          "supply": 67.770152627239,
+          "required_reduction": 2.8335376438132442,
+          "new_p_el": 7.193825295846221,
+          "min_on": 10.0,
+          "balance_excess": 8.263972107161855
+        },
+        "soc_residual": 0.0,
+        "h2_residual_kg": -0.19501950195019502
+      },
+      "reference": {
+        "ledger": {
+          "load_kw": 56.672652876263946,
+          "pv_kw": 8.796172799999999,
+          "p_pv_used_kw": 0.0,
+          "p_pv_curt_kw": 8.796172799999999,
+          "p_dump_kw": 2.3013269509750547,
+          "p_surplus_kw": 11.097499750975054,
+          "p_served_kw": 56.672652876263946,
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 15.281610279578004,
+          "u_el": 0.0,
+          "p_el_kw": 0.0,
+          "p_comp_kw": 0.0,
+          "u_fc": 0.0,
+          "p_fc_kw": 0.0,
+          "u_dg": 1.0,
+          "p_dg_kw": 43.692369547660995,
+          "p_curt_kw": 8.796172799999999,
+          "p_unserved_kw": 0.0,
+          "p_balance_error_kw": -1.7763568394002505e-15,
+          "h2_produced_kg": 0.0,
+          "h2_consumed_kg": 0.0,
+          "soc": 0.495,
+          "h2_kg": 0.9115172254047998,
+          "diesel_fuel_l": 12.61232130048542,
+          "bat_throughput_kwh": 15.281610279578004,
+          "el_stress": 0.0,
+          "fc_stress": 0.0,
+          "p_bat_ch_requested_kw": 0.0,
+          "p_bat_dis_requested_kw": 15.281610279578004,
+          "p_el_requested_kw": 9.999999999999998,
+          "p_fc_requested_kw": 0.0,
+          "p_dg_requested_kw": 43.692369547660995
+        },
+        "execution_intermediates": {
+          "supply": 67.770152627239,
+          "required_reduction": 1.00000000458067e-05,
+          "new_p_el": 9.999990096568073,
+          "min_on": 10.0,
+          "balance_excess": 11.097499750975054
+        },
+        "soc_residual": 0.0,
+        "h2_residual_kg": -0.19501950195019502
+      },
+      "offset": 1200,
+      "step_index": 1223,
+      "policy": "adaptive_release",
+      "outcome": {
+        "policy": "adaptive_release",
+        "offset": 1200,
+        "status": "STOPPED_UNCERTIFIED",
+        "completed_steps": 23,
+        "hours": 24,
+        "failure": "{'step_index': 1223, 'message': 'Physical balance or forecast-reference model/plant mismatch'}",
+        "terminal_soc": 0.5352147638936263,
+        "terminal_h2_kg": 0.9115172254047998,
+        "joint_reserve_met": false,
+        "engineering_unserved_kwh": 32.1515377129294,
+        "el_clipping_kwh": 22.095366184792617,
+        "generic_fuel_l_diagnostic": 286.73827825120657,
+        "emergency_release_count": 2,
+        "cleaned_el_off_steps": 1,
+        "fc_guard_steps": 13,
+        "observed_history_steps": 23,
+        "terminal_enforced_h2_floor_kg": 0.9523809523809532,
+        "strict_pass": false
+      },
+      "prior_state": {
+        "battery": {
+          "soc": 0.5352147638936263
+        },
+        "h2": {
+          "m_kg": 0.9115172254047998
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 1,
+          "up_count": 6,
+          "down_count": 0
+        }
+      },
+      "params": {
+        "dt_h": 1.0,
+        "battery": {
+          "e_kwh": 400.0,
+          "p_kw": 120.0,
+          "soc_min": 0.2,
+          "soc_max": 0.9,
+          "eta_ch": 0.95,
+          "eta_dis": 0.95
+        },
+        "hydrogen": {
+          "lhv_kwh_per_kg": 33.33,
+          "tank_kg": 100.0
+        },
+        "electrolyzer": {
+          "p_kw_max": 80.0,
+          "p_kw_min": 10.0,
+          "ramp_kw_per_step": 20.0,
+          "eta": 0.65,
+          "aux_alpha_kw_per_kgph": 0.5,
+          "aux_beta_kw": 1.0,
+          "start_penalty": 0.05,
+          "ramp_penalty": 0.002
+        },
+        "fuelcell": {
+          "p_kw_max": 60.0,
+          "p_kw_min": 5.0,
+          "ramp_kw_per_step": 20.0,
+          "eta": 0.55,
+          "start_penalty": 0.05,
+          "ramp_penalty": 0.002
+        },
+        "diesel": {
+          "p_kw_max": 200.0,
+          "p_kw_min": 20.0,
+          "min_up_steps": 2,
+          "min_down_steps": 2,
+          "fuel_phi0_lph": 3.0,
+          "fuel_phi1_lph_per_kw": 0.22
+        }
+      },
+      "optimization_constraints": {
+        "time_limit_s": 12.0,
+        "safety_h2_floor_kg": 0.0,
+        "hard_terminal_soc_floor": 0.495,
+        "hard_terminal_soc_ceiling": 0.505
+      },
+      "max_prefix_abs_delta": {
+        "soc": 0.0,
+        "h2_kg": 0.0,
+        "diesel_fuel_l": 0.0,
+        "forecast_reference_mismatch": 0.0
+      },
+      "gate4f_guard_predicates": {
+        "abs(actual.p_balance_error_kw) > 1e-6": false,
+        "abs(reference.p_balance_error_kw) > 1e-6": false,
+        "max(abs(reference SOC residual), abs(reference H2 residual)) > 1e-3": true
+      },
+      "planned_reference_balance_without_shed_kw": -1.0000000042031942e-05,
+      "planned_reference_balance_with_shed_kw": -4.203194155303746e-14,
+      "counterfactuals": [
+        {
+          "status": "optimal",
+          "adapter_certificate": {
+            "fc_guard_applied": false,
+            "available_fc_kw": 16.70947801750809,
+            "cleaned_el_off_kw": 0.0,
+            "solver_status": "optimal"
+          },
+          "reserve_decision": {
+            "forecast_error_ratio": 0.047619047619047665,
+            "requested_reserve_kg": 0.9523809523809532,
+            "enforced_h2_floor_kg": 0.9523809523809532,
+            "emergency_checked": false,
+            "emergency_released": false,
+            "predicted_shed_normal_kw": 0.0,
+            "predicted_shed_selected_kw": 0.0
+          },
+          "planned": {
+            "p_bat_ch_kw": 0.0,
+            "p_bat_dis_kw": 15.281610279578004,
+            "p_el_kw": 9.999999999999998,
+            "u_el": 1,
+            "p_fc_kw": 0.0,
+            "u_fc": 0,
+            "p_dg_kw": 43.692379547661,
+            "u_dg": 1,
+            "predicted_unserved_kw": 0.0,
+            "planned_soc": 0.495,
+            "planned_h2_kg": 1.1065367273549949
+          },
+          "command": {
+            "p_bat_ch_kw": 0.0,
+            "p_bat_dis_kw": 15.281610279578004,
+            "p_el_kw": 9.999999999999998,
+            "u_el": 1,
+            "p_fc_kw": 0.0,
+            "u_fc": 0,
+            "p_dg_kw": 43.692379547661,
+            "u_dg": 1
+          },
+          "stages": [
+            {
+              "stage": "reliability",
+              "status_code": 0,
+              "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "objective": 0.0,
+              "shed_cap_kwh": null,
+              "shed_total_kwh": 0.0,
+              "first_hour_primal": {
+                "ch[0]": 0.0,
+                "dis[0]": 15.281610279578004,
+                "bdir[0]": 0.0,
+                "soc[0]": 0.495,
+                "el[0]": 9.999999999999998,
+                "ue[0]": 1.0,
+                "fc[0]": 0.0,
+                "uf[0]": 0.0,
+                "h2[0]": 1.1065367273549949,
+                "dg[0]": 43.692379547661,
+                "ud[0]": 1.0,
+                "start[0]": 0.0,
+                "stop[0]": 0.0,
+                "shed[0]": 0.0,
+                "curt[0]": 0.0,
+                "dump[0]": 0.0
+              }
+            },
+            {
+              "stage": "fuel",
+              "status_code": 0,
+              "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "objective": 12.6123487820957,
+              "shed_cap_kwh": 0.0,
+              "shed_total_kwh": 0.0,
+              "first_hour_primal": {
+                "ch[0]": 0.0,
+                "dis[0]": 15.281610279578004,
+                "bdir[0]": 0.0,
+                "soc[0]": 0.495,
+                "el[0]": 9.999999999999998,
+                "ue[0]": 1.0,
+                "fc[0]": 0.0,
+                "uf[0]": 0.0,
+                "h2[0]": 1.1065367273549949,
+                "dg[0]": 43.692379547661,
+                "ud[0]": 1.0,
+                "start[0]": 0.0,
+                "stop[0]": 0.0,
+                "shed[0]": 0.0,
+                "curt[0]": 0.0,
+                "dump[0]": 0.0
+              }
+            }
+          ],
+          "selected_stage2_index": 1,
+          "stage2_tolerance_kwh": 0.0,
+          "actual": {
+            "ledger": {
+              "load_kw": 59.506180520077145,
+              "pv_kw": 8.796172799999999,
+              "p_pv_used_kw": 0.5321906928381406,
+              "p_pv_curt_kw": 8.263982107161858,
+              "p_dump_kw": 0.0,
+              "p_surplus_kw": 8.263982107161858,
+              "p_served_kw": 59.506180520077145,
+              "p_bat_ch_kw": 0.0,
+              "p_bat_dis_kw": 15.281610279578004,
+              "u_el": 0.0,
+              "p_el_kw": 0.0,
+              "p_comp_kw": 0.0,
+              "u_fc": 0.0,
+              "p_fc_kw": 0.0,
+              "u_dg": 1.0,
+              "p_dg_kw": 43.692379547661,
+              "p_curt_kw": 8.263982107161858,
+              "p_unserved_kw": 0.0,
+              "p_balance_error_kw": 0.0,
+              "h2_produced_kg": 0.0,
+              "h2_consumed_kg": 0.0,
+              "soc": 0.495,
+              "h2_kg": 0.9115172254047998,
+              "diesel_fuel_l": 12.61232350048542,
+              "bat_throughput_kwh": 15.281610279578004,
+              "el_stress": 0.0,
+              "fc_stress": 0.0,
+              "p_bat_ch_requested_kw": 0.0,
+              "p_bat_dis_requested_kw": 15.281610279578004,
+              "p_el_requested_kw": 9.999999999999998,
+              "p_fc_requested_kw": 0.0,
+              "p_dg_requested_kw": 43.692379547661
+            },
+            "execution_intermediates": {
+              "supply": 67.770162627239,
+              "required_reduction": 2.833527643813241,
+              "new_p_el": 7.193835199278107,
+              "min_on": 10.0,
+              "balance_excess": 8.263982107161858
+            },
+            "soc_residual": 0.0,
+            "h2_residual_kg": -0.19501950195019502
+          },
+          "reference": {
+            "ledger": {
+              "load_kw": 56.672652876263946,
+              "pv_kw": 8.796172799999999,
+              "p_pv_used_kw": 8.796172799999999,
+              "p_pv_curt_kw": 0.0,
+              "p_dump_kw": 0.0,
+              "p_surplus_kw": 0.0,
+              "p_served_kw": 56.6726528762639,
+              "p_bat_ch_kw": 0.0,
+              "p_bat_dis_kw": 15.281610279578004,
+              "u_el": 1.0,
+              "p_el_kw": 10.0,
+              "p_comp_kw": 1.0975097509750975,
+              "u_fc": 0.0,
+              "p_fc_kw": 0.0,
+              "u_dg": 1.0,
+              "p_dg_kw": 43.692379547661,
+              "p_curt_kw": 0.0,
+              "p_unserved_kw": 4.085620730620576e-14,
+              "p_balance_error_kw": 1.9984014443252818e-15,
+              "h2_produced_kg": 0.19501950195019502,
+              "h2_consumed_kg": 0.0,
+              "soc": 0.495,
+              "h2_kg": 1.1065367273549949,
+              "diesel_fuel_l": 12.61232350048542,
+              "bat_throughput_kwh": 15.281610279578004,
+              "el_stress": 0.07,
+              "fc_stress": 0.0,
+              "p_bat_ch_requested_kw": 0.0,
+              "p_bat_dis_requested_kw": 15.281610279578004,
+              "p_el_requested_kw": 9.999999999999998,
+              "p_fc_requested_kw": 0.0,
+              "p_dg_requested_kw": 43.692379547661
+            },
+            "execution_intermediates": {
+              "supply": 67.770162627239,
+              "required_reduction": null,
+              "new_p_el": null,
+              "min_on": null,
+              "balance_excess": -4.085620730620576e-14
+            },
+            "soc_residual": 0.0,
+            "h2_residual_kg": 0.0
+          },
+          "gate4f_guard_predicates": {
+            "abs(actual.p_balance_error_kw) > 1e-6": false,
+            "abs(reference.p_balance_error_kw) > 1e-6": false,
+            "max(abs(reference SOC residual), abs(reference H2 residual)) > 1e-3": false
+          },
+          "planned_reference_balance_without_shed_kw": -3.885780586188048e-14,
+          "planned_reference_balance_with_shed_kw": -3.885780586188048e-14
+        },
+        {
+          "status": "optimal",
+          "adapter_certificate": {
+            "fc_guard_applied": false,
+            "available_fc_kw": 16.70947801750809,
+            "cleaned_el_off_kw": 0.0,
+            "solver_status": "optimal"
+          },
+          "reserve_decision": {
+            "forecast_error_ratio": 0.047619047619047665,
+            "requested_reserve_kg": 0.9523809523809532,
+            "enforced_h2_floor_kg": 0.9523809523809532,
+            "emergency_checked": true,
+            "emergency_released": false,
+            "predicted_shed_normal_kw": 5e-06,
+            "predicted_shed_selected_kw": 5e-06
+          },
+          "planned": {
+            "p_bat_ch_kw": 0.0,
+            "p_bat_dis_kw": 15.281610279578004,
+            "p_el_kw": 9.999999999999998,
+            "u_el": 1,
+            "p_fc_kw": 0.0,
+            "u_fc": 0,
+            "p_dg_kw": 43.692374547661,
+            "u_dg": 1,
+            "predicted_unserved_kw": 5e-06,
+            "planned_soc": 0.495,
+            "planned_h2_kg": 1.1065367273549949
+          },
+          "command": {
+            "p_bat_ch_kw": 0.0,
+            "p_bat_dis_kw": 15.281610279578004,
+            "p_el_kw": 9.999999999999998,
+            "u_el": 1,
+            "p_fc_kw": 0.0,
+            "u_fc": 0,
+            "p_dg_kw": 43.692374547661,
+            "u_dg": 1
+          },
+          "stages": [
+            {
+              "stage": "reliability",
+              "status_code": 0,
+              "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "objective": 0.0,
+              "shed_cap_kwh": null,
+              "shed_total_kwh": 0.0,
+              "first_hour_primal": {
+                "ch[0]": 0.0,
+                "dis[0]": 15.281610279578004,
+                "bdir[0]": 0.0,
+                "soc[0]": 0.495,
+                "el[0]": 9.999999999999998,
+                "ue[0]": 1.0,
+                "fc[0]": 0.0,
+                "uf[0]": 0.0,
+                "h2[0]": 1.1065367273549949,
+                "dg[0]": 43.692379547661,
+                "ud[0]": 1.0,
+                "start[0]": 0.0,
+                "stop[0]": 0.0,
+                "shed[0]": 0.0,
+                "curt[0]": 0.0,
+                "dump[0]": 0.0
+              }
+            },
+            {
+              "stage": "fuel",
+              "status_code": 0,
+              "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "objective": 12.612347682095699,
+              "shed_cap_kwh": 5e-06,
+              "shed_total_kwh": 5e-06,
+              "first_hour_primal": {
+                "ch[0]": 0.0,
+                "dis[0]": 15.281610279578004,
+                "bdir[0]": 0.0,
+                "soc[0]": 0.495,
+                "el[0]": 9.999999999999998,
+                "ue[0]": 1.0,
+                "fc[0]": 0.0,
+                "uf[0]": 0.0,
+                "h2[0]": 1.1065367273549949,
+                "dg[0]": 43.692374547661,
+                "ud[0]": 1.0,
+                "start[0]": 0.0,
+                "stop[0]": 0.0,
+                "shed[0]": 5e-06,
+                "curt[0]": 0.0,
+                "dump[0]": 0.0
+              }
+            },
+            {
+              "stage": "reliability",
+              "status_code": 0,
+              "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "objective": 0.0,
+              "shed_cap_kwh": null,
+              "shed_total_kwh": 0.0,
+              "first_hour_primal": {
+                "ch[0]": 0.0,
+                "dis[0]": 15.281610279578004,
+                "bdir[0]": 0.0,
+                "soc[0]": 0.495,
+                "el[0]": -9.677899507428614e-14,
+                "ue[0]": -0.0,
+                "fc[0]": 16.709478017508054,
+                "uf[0]": 1.0,
+                "h2[0]": 0.0,
+                "dg[0]": 199.99999999999997,
+                "ud[0]": 1.0,
+                "start[0]": 0.0,
+                "stop[0]": 0.0,
+                "shed[0]": 0.0,
+                "curt[0]": 0.0,
+                "dump[0]": 184.11460822082222
+              }
+            },
+            {
+              "stage": "fuel",
+              "status_code": 0,
+              "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "objective": 7.400027876475073,
+              "shed_cap_kwh": 5e-06,
+              "shed_total_kwh": 5e-06,
+              "first_hour_primal": {
+                "ch[0]": 0.0,
+                "dis[0]": 15.281610279578004,
+                "bdir[0]": 0.0,
+                "soc[0]": 0.495,
+                "el[0]": 1.4232205157983254e-15,
+                "ue[0]": 0.0,
+                "fc[0]": 12.594864796685918,
+                "uf[0]": 1.0,
+                "h2[0]": 0.22445589399788182,
+                "dg[0]": 19.999999999999986,
+                "ud[0]": 1.0,
+                "start[0]": 0.0,
+                "stop[0]": 0.0,
+                "shed[0]": 5e-06,
+                "curt[0]": 0.0,
+                "dump[0]": 0.0
+              }
+            }
+          ],
+          "selected_stage2_index": 1,
+          "stage2_tolerance_kwh": 5e-06,
+          "actual": {
+            "ledger": {
+              "load_kw": 59.506180520077145,
+              "pv_kw": 8.796172799999999,
+              "p_pv_used_kw": 0.5321956928381422,
+              "p_pv_curt_kw": 8.263977107161857,
+              "p_dump_kw": 0.0,
+              "p_surplus_kw": 8.263977107161857,
+              "p_served_kw": 59.506180520077145,
+              "p_bat_ch_kw": 0.0,
+              "p_bat_dis_kw": 15.281610279578004,
+              "u_el": 0.0,
+              "p_el_kw": 0.0,
+              "p_comp_kw": 0.0,
+              "u_fc": 0.0,
+              "p_fc_kw": 0.0,
+              "u_dg": 1.0,
+              "p_dg_kw": 43.692374547661,
+              "p_curt_kw": 8.263977107161857,
+              "p_unserved_kw": 0.0,
+              "p_balance_error_kw": 0.0,
+              "h2_produced_kg": 0.0,
+              "h2_consumed_kg": 0.0,
+              "soc": 0.495,
+              "h2_kg": 0.9115172254047998,
+              "diesel_fuel_l": 12.61232240048542,
+              "bat_throughput_kwh": 15.281610279578004,
+              "el_stress": 0.0,
+              "fc_stress": 0.0,
+              "p_bat_ch_requested_kw": 0.0,
+              "p_bat_dis_requested_kw": 15.281610279578004,
+              "p_el_requested_kw": 9.999999999999998,
+              "p_fc_requested_kw": 0.0,
+              "p_dg_requested_kw": 43.692374547661
+            },
+            "execution_intermediates": {
+              "supply": 67.770157627239,
+              "required_reduction": 2.8335326438132427,
+              "new_p_el": 7.193830247562164,
+              "min_on": 10.0,
+              "balance_excess": 8.263977107161857
+            },
+            "soc_residual": 0.0,
+            "h2_residual_kg": -0.19501950195019502
+          },
+          "reference": {
+            "ledger": {
+              "load_kw": 56.672652876263946,
+              "pv_kw": 8.796172799999999,
+              "p_pv_used_kw": 0.0,
+              "p_pv_curt_kw": 8.796172799999999,
+              "p_dump_kw": 2.3013319509750563,
+              "p_surplus_kw": 11.097504750975055,
+              "p_served_kw": 56.672652876263946,
+              "p_bat_ch_kw": 0.0,
+              "p_bat_dis_kw": 15.281610279578004,
+              "u_el": 0.0,
+              "p_el_kw": 0.0,
+              "p_comp_kw": 0.0,
+              "u_fc": 0.0,
+              "p_fc_kw": 0.0,
+              "u_dg": 1.0,
+              "p_dg_kw": 43.692374547661,
+              "p_curt_kw": 8.796172799999999,
+              "p_unserved_kw": 0.0,
+              "p_balance_error_kw": -1.7763568394002505e-15,
+              "h2_produced_kg": 0.0,
+              "h2_consumed_kg": 0.0,
+              "soc": 0.495,
+              "h2_kg": 0.9115172254047998,
+              "diesel_fuel_l": 12.61232240048542,
+              "bat_throughput_kwh": 15.281610279578004,
+              "el_stress": 0.0,
+              "fc_stress": 0.0,
+              "p_bat_ch_requested_kw": 0.0,
+              "p_bat_dis_requested_kw": 15.281610279578004,
+              "p_el_requested_kw": 9.999999999999998,
+              "p_fc_requested_kw": 0.0,
+              "p_dg_requested_kw": 43.692374547661
+            },
+            "execution_intermediates": {
+              "supply": 67.770157627239,
+              "required_reduction": 5.000000044219632e-06,
+              "new_p_el": 9.999995048284015,
+              "min_on": 10.0,
+              "balance_excess": 11.097504750975055
+            },
+            "soc_residual": 0.0,
+            "h2_residual_kg": -0.19501950195019502
+          },
+          "gate4f_guard_predicates": {
+            "abs(actual.p_balance_error_kw) > 1e-6": false,
+            "abs(reference.p_balance_error_kw) > 1e-6": false,
+            "max(abs(reference SOC residual), abs(reference H2 residual)) > 1e-3": true
+          },
+          "planned_reference_balance_without_shed_kw": -5.000000040444874e-06,
+          "planned_reference_balance_with_shed_kw": -4.044487370745897e-14
+        }
+      ]
+    },
+    {
+      "status": "optimal",
+      "adapter_certificate": {
+        "fc_guard_applied": false,
+        "available_fc_kw": 31.531448667364433,
+        "cleaned_el_off_kw": 0.0,
+        "solver_status": "optimal"
+      },
+      "reserve_decision": null,
+      "planned": {
+        "p_bat_ch_kw": 0.0,
+        "p_bat_dis_kw": 9.537724488217622,
+        "p_el_kw": 9.99999098896942,
+        "u_el": 1,
+        "p_fc_kw": 0.0,
+        "u_fc": 0,
+        "p_dg_kw": 5.773159728050814e-15,
+        "u_dg": 0,
+        "predicted_unserved_kw": 0.0,
+        "planned_soc": 0.5502204156607958,
+        "planned_h2_kg": 1.9150885331762815
+      },
+      "command": {
+        "p_bat_ch_kw": 0.0,
+        "p_bat_dis_kw": 9.537724488217622,
+        "p_el_kw": 9.99999098896942,
+        "u_el": 1,
+        "p_fc_kw": 0.0,
+        "u_fc": 0,
+        "p_dg_kw": 5.773159728050814e-15,
+        "u_dg": 0
+      },
+      "stages": [
+        {
+          "stage": "reliability",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 0.0,
+          "shed_cap_kwh": null,
+          "shed_total_kwh": 0.0,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 0.0,
+            "bdir[0]": 1.0,
+            "soc[0]": 0.5753196906297895,
+            "el[0]": 0.0,
+            "ue[0]": 0.0,
+            "fc[0]": 0.0,
+            "uf[0]": 0.0,
+            "h2[0]": 1.720069206958756,
+            "dg[0]": 20.0,
+            "ud[0]": 1.0,
+            "start[0]": 1.0,
+            "stop[0]": 0.0,
+            "shed[0]": 0.0,
+            "curt[0]": 0.0,
+            "dump[0]": 21.559775262757512
+          }
+        },
+        {
+          "stage": "fuel",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 8.583494484465264,
+          "shed_cap_kwh": 1e-05,
+          "shed_total_kwh": 1e-05,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 9.537724488217622,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.5502204156607958,
+            "el[0]": 9.99999098896942,
+            "ue[0]": 0.9999990988969434,
+            "fc[0]": 0.0,
+            "uf[0]": 0.0,
+            "h2[0]": 1.9150885331762815,
+            "dg[0]": 5.773159728050814e-15,
+            "ud[0]": 0.0,
+            "start[0]": 0.0,
+            "stop[0]": 0.0,
+            "shed[0]": 0.0,
+            "curt[0]": 0.0,
+            "dump[0]": 0.0
+          }
+        }
+      ],
+      "selected_stage2_index": 1,
+      "actual": {
+        "ledger": {
+          "load_kw": 32.557216833479615,
+          "pv_kw": 32.566748437499996,
+          "p_pv_used_kw": 23.019492345261995,
+          "p_pv_curt_kw": 9.547256092238001,
+          "p_dump_kw": 0.0,
+          "p_surplus_kw": 9.547256092238001,
+          "p_served_kw": 32.557216833479615,
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 9.537724488217622,
+          "u_el": 0.0,
+          "p_el_kw": 0.0,
+          "p_comp_kw": 0.0,
+          "u_fc": 0.0,
+          "p_fc_kw": 0.0,
+          "u_dg": 0.0,
+          "p_dg_kw": 0.0,
+          "p_curt_kw": 9.547256092238001,
+          "p_unserved_kw": 0.0,
+          "p_balance_error_kw": 0.0,
+          "h2_produced_kg": 0.0,
+          "h2_consumed_kg": 0.0,
+          "soc": 0.5502204156607957,
+          "h2_kg": 1.720069206958756,
+          "diesel_fuel_l": 0.0,
+          "bat_throughput_kwh": 9.537724488217622,
+          "el_stress": 0.0,
+          "fc_stress": 0.0,
+          "p_bat_ch_requested_kw": 0.0,
+          "p_bat_dis_requested_kw": 9.537724488217622,
+          "p_el_requested_kw": 9.99999098896942,
+          "p_fc_requested_kw": 0.0,
+          "p_dg_requested_kw": 5.773159728050814e-15
+        },
+        "execution_intermediates": {
+          "supply": 42.104472925717616,
+          "required_reduction": 1.5502536587370983,
+          "new_p_el": 8.464716849035582,
+          "min_on": 10.0,
+          "balance_excess": 9.547256092238001
+        },
+        "soc_residual": -1.1102230246251565e-16,
+        "h2_residual_kg": -0.1950193262175255
+      },
+      "reference": {
+        "ledger": {
+          "load_kw": 31.006973174742487,
+          "pv_kw": 32.566748437499996,
+          "p_pv_used_kw": 21.469248686524868,
+          "p_pv_curt_kw": 11.097499750975128,
+          "p_dump_kw": 0.0,
+          "p_surplus_kw": 11.097499750975128,
+          "p_served_kw": 31.006973174742487,
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 9.537724488217622,
+          "u_el": 0.0,
+          "p_el_kw": 0.0,
+          "p_comp_kw": 0.0,
+          "u_fc": 0.0,
+          "p_fc_kw": 0.0,
+          "u_dg": 0.0,
+          "p_dg_kw": 0.0,
+          "p_curt_kw": 11.097499750975128,
+          "p_unserved_kw": 0.0,
+          "p_balance_error_kw": 3.552713678800501e-15,
+          "h2_produced_kg": 0.0,
+          "h2_consumed_kg": 0.0,
+          "soc": 0.5502204156607957,
+          "h2_kg": 1.720069206958756,
+          "diesel_fuel_l": 0.0,
+          "bat_throughput_kwh": 9.537724488217622,
+          "el_stress": 0.0,
+          "fc_stress": 0.0,
+          "p_bat_ch_requested_kw": 0.0,
+          "p_bat_dis_requested_kw": 9.537724488217622,
+          "p_el_requested_kw": 9.99999098896942,
+          "p_fc_requested_kw": 0.0,
+          "p_dg_requested_kw": 5.773159728050814e-15
+        },
+        "execution_intermediates": {
+          "supply": 42.104472925717616,
+          "required_reduction": 9.999999967647e-06,
+          "new_p_el": 9.99999009656815,
+          "min_on": 10.0,
+          "balance_excess": 11.097499750975128
+        },
+        "soc_residual": -1.1102230246251565e-16,
+        "h2_residual_kg": -0.1950193262175255
+      },
+      "offset": 3200,
+      "step_index": 3221,
+      "policy": "fixed_2kg",
+      "outcome": {
+        "policy": "fixed_2kg",
+        "offset": 3200,
+        "status": "STOPPED_UNCERTIFIED",
+        "completed_steps": 21,
+        "hours": 24,
+        "failure": "{'step_index': 3221, 'message': 'Physical balance or forecast-reference model/plant mismatch'}",
+        "terminal_soc": 0.5753196906297895,
+        "terminal_h2_kg": 1.720069206958756,
+        "joint_reserve_met": false,
+        "engineering_unserved_kwh": 17.94356364385144,
+        "el_clipping_kwh": 16.7784913279662,
+        "generic_fuel_l_diagnostic": 74.83986019133431,
+        "emergency_release_count": 0,
+        "cleaned_el_off_steps": 1,
+        "fc_guard_steps": 11,
+        "observed_history_steps": 21,
+        "terminal_enforced_h2_floor_kg": 1.75,
+        "strict_pass": false
+      },
+      "prior_state": {
+        "battery": {
+          "soc": 0.5753196906297895
+        },
+        "h2": {
+          "m_kg": 1.720069206958756
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 0,
+          "up_count": 0,
+          "down_count": 14
+        }
+      },
+      "params": {
+        "dt_h": 1.0,
+        "battery": {
+          "e_kwh": 400.0,
+          "p_kw": 120.0,
+          "soc_min": 0.2,
+          "soc_max": 0.9,
+          "eta_ch": 0.95,
+          "eta_dis": 0.95
+        },
+        "hydrogen": {
+          "lhv_kwh_per_kg": 33.33,
+          "tank_kg": 100.0
+        },
+        "electrolyzer": {
+          "p_kw_max": 80.0,
+          "p_kw_min": 10.0,
+          "ramp_kw_per_step": 20.0,
+          "eta": 0.65,
+          "aux_alpha_kw_per_kgph": 0.5,
+          "aux_beta_kw": 1.0,
+          "start_penalty": 0.05,
+          "ramp_penalty": 0.002
+        },
+        "fuelcell": {
+          "p_kw_max": 60.0,
+          "p_kw_min": 5.0,
+          "ramp_kw_per_step": 20.0,
+          "eta": 0.55,
+          "start_penalty": 0.05,
+          "ramp_penalty": 0.002
+        },
+        "diesel": {
+          "p_kw_max": 200.0,
+          "p_kw_min": 20.0,
+          "min_up_steps": 2,
+          "min_down_steps": 2,
+          "fuel_phi0_lph": 3.0,
+          "fuel_phi1_lph_per_kw": 0.22
+        }
+      },
+      "optimization_constraints": {
+        "time_limit_s": 12.0,
+        "hard_terminal_soc_floor": 0.495,
+        "hard_terminal_soc_ceiling": 0.505,
+        "hard_terminal_h2_floor_kg": 1.75,
+        "hard_terminal_h2_ceiling_kg": 2.25
+      },
+      "max_prefix_abs_delta": {
+        "soc": 0.0,
+        "h2_kg": 0.0,
+        "diesel_fuel_l": 0.0,
+        "forecast_reference_mismatch": 0.0
+      },
+      "gate4f_guard_predicates": {
+        "abs(actual.p_balance_error_kw) > 1e-6": false,
+        "abs(reference.p_balance_error_kw) > 1e-6": false,
+        "max(abs(reference SOC residual), abs(reference H2 residual)) > 1e-3": true
+      },
+      "planned_reference_balance_without_shed_kw": 8.881784197001252e-15,
+      "planned_reference_balance_with_shed_kw": 8.881784197001252e-15
+    },
+    {
+      "status": "optimal",
+      "adapter_certificate": {
+        "fc_guard_applied": false,
+        "available_fc_kw": 16.8567395071355,
+        "cleaned_el_off_kw": 0.0,
+        "solver_status": "optimal"
+      },
+      "reserve_decision": {
+        "forecast_error_ratio": 0.047619047619047644,
+        "requested_reserve_kg": 0.9523809523809529,
+        "enforced_h2_floor_kg": 0.9523809523809529,
+        "emergency_checked": true,
+        "emergency_released": false,
+        "predicted_shed_normal_kw": 1e-05,
+        "predicted_shed_selected_kw": 1e-05
+      },
+      "planned": {
+        "p_bat_ch_kw": 0.0,
+        "p_bat_dis_kw": 29.541658262622736,
+        "p_el_kw": 9.999999999999998,
+        "u_el": 1,
+        "p_fc_kw": 0.0,
+        "u_fc": 0,
+        "p_dg_kw": 20.000000000000004,
+        "u_dg": 1,
+        "predicted_unserved_kw": 1e-05,
+        "planned_soc": 0.5017175729034872,
+        "planned_h2_kg": 1.1145699755685843
+      },
+      "command": {
+        "p_bat_ch_kw": 0.0,
+        "p_bat_dis_kw": 29.541658262622736,
+        "p_el_kw": 9.999999999999998,
+        "u_el": 1,
+        "p_fc_kw": 0.0,
+        "u_fc": 0,
+        "p_dg_kw": 20.000000000000004,
+        "u_dg": 1
+      },
+      "stages": [
+        {
+          "stage": "reliability",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 0.0,
+          "shed_cap_kwh": null,
+          "shed_total_kwh": 0.0,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 32.094335965947856,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.495,
+            "el[0]": 10.00000000000001,
+            "ue[0]": 1.0,
+            "fc[0]": 0.0,
+            "uf[0]": 0.0,
+            "h2[0]": 1.1145699755685845,
+            "dg[0]": 42.02557739164769,
+            "ud[0]": 1.0,
+            "start[0]": 0.0,
+            "stop[0]": 0.0,
+            "shed[0]": 0.0,
+            "curt[0]": 0.0,
+            "dump[0]": 24.57824509497281
+          }
+        },
+        {
+          "stage": "fuel",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 7.400039541658264,
+          "shed_cap_kwh": 1e-05,
+          "shed_total_kwh": 1e-05,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 29.541658262622736,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.5017175729034872,
+            "el[0]": 9.999999999999998,
+            "ue[0]": 1.0,
+            "fc[0]": 0.0,
+            "uf[0]": 0.0,
+            "h2[0]": 1.1145699755685843,
+            "dg[0]": 20.000000000000004,
+            "ud[0]": 1.0,
+            "start[0]": 0.0,
+            "stop[0]": 0.0,
+            "shed[0]": 1e-05,
+            "curt[0]": 0.0,
+            "dump[0]": 0.0
+          }
+        },
+        {
+          "stage": "reliability",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 0.0,
+          "shed_cap_kwh": null,
+          "shed_total_kwh": 0.0,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 32.094335965947856,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.495,
+            "el[0]": 0.0,
+            "ue[0]": -0.0,
+            "fc[0]": 16.856739507135504,
+            "uf[0]": 1.0,
+            "h2[0]": 0.0,
+            "dg[0]": 30.754754630752018,
+            "ud[0]": 1.0,
+            "start[0]": 0.0,
+            "stop[0]": 0.0,
+            "shed[0]": 0.0,
+            "curt[0]": 0.0,
+            "dump[0]": 41.26167159218775
+          }
+        },
+        {
+          "stage": "fuel",
+          "status_code": 0,
+          "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective": 3.844414851351832e-05,
+          "shed_cap_kwh": 1e-05,
+          "shed_total_kwh": 1e-05,
+          "first_hour_primal": {
+            "ch[0]": 0.0,
+            "dis[0]": 32.094335965947856,
+            "bdir[0]": 0.0,
+            "soc[0]": 0.495,
+            "el[0]": 5.692882063193302e-15,
+            "ue[0]": 0.0,
+            "fc[0]": 6.349812545699763,
+            "uf[0]": 1.0,
+            "h2[0]": 0.5731624232297271,
+            "dg[0]": 8.503206209357732e-15,
+            "ud[0]": 0.0,
+            "start[0]": 0.0,
+            "stop[0]": 1.0,
+            "shed[0]": 1e-05,
+            "curt[0]": 0.0,
+            "dump[0]": 0.0
+          }
+        }
+      ],
+      "selected_stage2_index": 1,
+      "actual": {
+        "ledger": {
+          "load_kw": 44.12675126123001,
+          "pv_kw": 3.58141888,
+          "p_pv_used_kw": 0.0,
+          "p_pv_curt_kw": 3.58141888,
+          "p_dump_kw": 5.414907001392721,
+          "p_surplus_kw": 8.996325881392721,
+          "p_served_kw": 44.12675126123001,
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 29.541658262622736,
+          "u_el": 0.0,
+          "p_el_kw": 0.0,
+          "p_comp_kw": 0.0,
+          "u_fc": 0.0,
+          "p_fc_kw": 0.0,
+          "u_dg": 1.0,
+          "p_dg_kw": 20.000000000000004,
+          "p_curt_kw": 3.58141888,
+          "p_unserved_kw": 0.0,
+          "p_balance_error_kw": 6.217248937900877e-15,
+          "h2_produced_kg": 0.0,
+          "h2_consumed_kg": 0.0,
+          "soc": 0.5017175729034872,
+          "h2_kg": 0.9195504736183893,
+          "diesel_fuel_l": 7.400000000000001,
+          "bat_throughput_kwh": 29.541658262622736,
+          "el_stress": 0.0,
+          "fc_stress": 0.0,
+          "p_bat_ch_requested_kw": 0.0,
+          "p_bat_dis_requested_kw": 29.541658262622736,
+          "p_el_requested_kw": 9.999999999999998,
+          "p_fc_requested_kw": 0.0,
+          "p_dg_requested_kw": 20.000000000000004
+        },
+        "execution_intermediates": {
+          "supply": 53.12307714262273,
+          "required_reduction": 2.1011838695823783,
+          "new_p_el": 7.9191068675328875,
+          "min_on": 10.0,
+          "balance_excess": 8.996325881392721
+        },
+        "soc_residual": 0.0,
+        "h2_residual_kg": -0.19501950195019502
+      },
+      "reference": {
+        "ledger": {
+          "load_kw": 42.02557739164763,
+          "pv_kw": 3.58141888,
+          "p_pv_used_kw": 0.0,
+          "p_pv_curt_kw": 3.58141888,
+          "p_dump_kw": 7.516080870975103,
+          "p_surplus_kw": 11.097499750975103,
+          "p_served_kw": 42.02557739164763,
+          "p_bat_ch_kw": 0.0,
+          "p_bat_dis_kw": 29.541658262622736,
+          "u_el": 0.0,
+          "p_el_kw": 0.0,
+          "p_comp_kw": 0.0,
+          "u_fc": 0.0,
+          "p_fc_kw": 0.0,
+          "u_dg": 1.0,
+          "p_dg_kw": 20.000000000000004,
+          "p_curt_kw": 3.58141888,
+          "p_unserved_kw": 0.0,
+          "p_balance_error_kw": 6.217248937900877e-15,
+          "h2_produced_kg": 0.0,
+          "h2_consumed_kg": 0.0,
+          "soc": 0.5017175729034872,
+          "h2_kg": 0.9195504736183893,
+          "diesel_fuel_l": 7.400000000000001,
+          "bat_throughput_kwh": 29.541658262622736,
+          "el_stress": 0.0,
+          "fc_stress": 0.0,
+          "p_bat_ch_requested_kw": 0.0,
+          "p_bat_dis_requested_kw": 29.541658262622736,
+          "p_el_requested_kw": 9.999999999999998,
+          "p_fc_requested_kw": 0.0,
+          "p_dg_requested_kw": 20.000000000000004
+        },
+        "execution_intermediates": {
+          "supply": 53.12307714262273,
+          "required_reduction": 9.999999996068709e-06,
+          "new_p_el": 9.999990096568121,
+          "min_on": 10.0,
+          "balance_excess": 11.097499750975103
+        },
+        "soc_residual": 0.0,
+        "h2_residual_kg": -0.19501950195019502
+      },
+      "offset": 5200,
+      "step_index": 5223,
+      "policy": "adaptive_release",
+      "outcome": {
+        "policy": "adaptive_release",
+        "offset": 5200,
+        "status": "STOPPED_UNCERTIFIED",
+        "completed_steps": 23,
+        "hours": 24,
+        "failure": "{'step_index': 5223, 'message': 'Physical balance or forecast-reference model/plant mismatch'}",
+        "terminal_soc": 0.5794587788577575,
+        "terminal_h2_kg": 0.9195504736183893,
+        "joint_reserve_met": false,
+        "engineering_unserved_kwh": 27.99255112294219,
+        "el_clipping_kwh": 30.20373808763008,
+        "generic_fuel_l_diagnostic": 134.51384941955718,
+        "emergency_release_count": 1,
+        "cleaned_el_off_steps": 0,
+        "fc_guard_steps": 12,
+        "observed_history_steps": 23,
+        "terminal_enforced_h2_floor_kg": 0.9523809523809529,
+        "strict_pass": false
+      },
+      "prior_state": {
+        "battery": {
+          "soc": 0.5794587788577575
+        },
+        "h2": {
+          "m_kg": 0.9195504736183893
+        },
+        "el": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "fc": {
+          "u_on": 0,
+          "p_prev": 0.0
+        },
+        "dg": {
+          "u_on": 1,
+          "up_count": 2,
+          "down_count": 0
+        }
+      },
+      "params": {
+        "dt_h": 1.0,
+        "battery": {
+          "e_kwh": 400.0,
+          "p_kw": 120.0,
+          "soc_min": 0.2,
+          "soc_max": 0.9,
+          "eta_ch": 0.95,
+          "eta_dis": 0.95
+        },
+        "hydrogen": {
+          "lhv_kwh_per_kg": 33.33,
+          "tank_kg": 100.0
+        },
+        "electrolyzer": {
+          "p_kw_max": 80.0,
+          "p_kw_min": 10.0,
+          "ramp_kw_per_step": 20.0,
+          "eta": 0.65,
+          "aux_alpha_kw_per_kgph": 0.5,
+          "aux_beta_kw": 1.0,
+          "start_penalty": 0.05,
+          "ramp_penalty": 0.002
+        },
+        "fuelcell": {
+          "p_kw_max": 60.0,
+          "p_kw_min": 5.0,
+          "ramp_kw_per_step": 20.0,
+          "eta": 0.55,
+          "start_penalty": 0.05,
+          "ramp_penalty": 0.002
+        },
+        "diesel": {
+          "p_kw_max": 200.0,
+          "p_kw_min": 20.0,
+          "min_up_steps": 2,
+          "min_down_steps": 2,
+          "fuel_phi0_lph": 3.0,
+          "fuel_phi1_lph_per_kw": 0.22
+        }
+      },
+      "optimization_constraints": {
+        "time_limit_s": 12.0,
+        "safety_h2_floor_kg": 0.0,
+        "hard_terminal_soc_floor": 0.495,
+        "hard_terminal_soc_ceiling": 0.505
+      },
+      "max_prefix_abs_delta": {
+        "soc": 0.0,
+        "h2_kg": 0.0,
+        "diesel_fuel_l": 0.0,
+        "forecast_reference_mismatch": 0.0
+      },
+      "gate4f_guard_predicates": {
+        "abs(actual.p_balance_error_kw) > 1e-6": false,
+        "abs(reference.p_balance_error_kw) > 1e-6": false,
+        "max(abs(reference SOC residual), abs(reference H2 residual)) > 1e-3": true
+      },
+      "planned_reference_balance_without_shed_kw": -9.999999992293951e-06,
+      "planned_reference_balance_with_shed_kw": 7.706049950169554e-15
+    }
+  ]
+}

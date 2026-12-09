@@ -1,0 +1,4 @@
+# Preserve the exact bytes checked by the scientific and evidence SHA-256 manifests.
+src/** -text whitespace=cr-at-eol
+evidence/original_24h/** -text whitespace=cr-at-eol
+data/verification/gate3e_april_milp_trace.csv -text

@@ -1,0 +1,112 @@
+project:
+  name: hybrid_microgrid_paper_run
+  timezone: UTC
+  timestep_minutes: 30
+  results_dir: results
+  battery_soc_init: 0.6
+  hydrogen_tank_init_kg: 12
+
+seed: 42
+
+data:
+  community_scale: 30
+  load_csv: data/processed/community_load_30min.csv
+  load_time_col: datetime
+  load_power_col_kw: community_load_kw
+  meteo_csv: data/processed/pvgis_meteo_30min.csv
+  meteo_time_col: datetime
+  ghi_col: ghi
+  temp_air_col: temp_air
+  wind_speed_col: wind_speed
+
+pv:
+  rated_kw: 60
+  inverter_eff: 0.96
+  tilt: 35
+  azimuth: 180
+  latitude: 51.5074
+  longitude: -0.1278
+
+battery:
+  e_kwh: 500
+  p_kw: 120
+  soc_min: 0.2
+  soc_max: 0.9
+  eta_ch: 0.95
+  eta_dis: 0.95
+
+hydrogen:
+  lhv_kwh_per_kg: 33.33
+  tank_kg: 25
+
+electrolyzer:
+  p_kw_max: 80
+  p_kw_min: 10
+  ramp_kw_per_step: 20
+  eta: 0.65
+  aux_alpha_kw_per_kgph: 0.5
+  aux_beta_kw: 1.0
+  start_penalty: 0.05
+  ramp_penalty: 0.002
+
+fuelcell:
+  p_kw_max: 60
+  p_kw_min: 5
+  ramp_kw_per_step: 20
+  eta: 0.55
+  start_penalty: 0.05
+  ramp_penalty: 0.002
+
+diesel:
+  p_kw_max: 200
+  p_kw_min: 20
+  min_up_steps: 2
+  min_down_steps: 2
+  fuel_phi0_lph: 3.0
+  fuel_phi1_lph_per_kw: 0.22
+
+control:
+  horizon_steps: 24
+  mpc_stride: 1
+
+  weights:
+    diesel: 1.0
+    curtailment: 0.05
+    unmet_load: 15000.0
+
+  risk_epsilon: 0.05
+
+  rule_based:
+    soc_lo: 0.30
+    soc_hi: 0.85
+    h2_reserve_kg: 3
+
+  risk_mpc:
+    scenario_count: 16
+    pv_error_sigma: 0.15
+    load_error_sigma: 0.8
+    reserve_quantile: 0.90
+    reserve_kwh_per_kw_deficit: 0.9
+    pv_error_bias: 0.0
+    load_error_bias: 0.0
+
+forecasting:
+  method: persistence
+  window: 336
+  lags: 48
+  arima_order: [2, 0, 2]
+  gbm_params:
+    n_estimators: 250
+    max_depth: 3
+    learning_rate: 0.05
+    subsample: 0.8
+    random_state: 42
+  quantiles: [0.1, 0.5, 0.9]
+
+validation:
+  drought_window_weeks: 6
+  require_min_rows: 1000
+
+sensitivity:
+  pv_factors: [0.8, 1.0, 1.2, 1.4]
+  h2_caps_kg: [15, 20, 25, 30, 35]

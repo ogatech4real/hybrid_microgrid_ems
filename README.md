@@ -1,8 +1,6 @@
 <div align="center">
 
-# Hydrogen Microgrid EMS
-
-### Execution-Aware Dispatch & Validation
+# Hydrogen Microgrid EMS: Execution-Aware Dispatch and Validation
 
 **Reliability-first predictive energy management for islanded PV–battery–hydrogen–diesel microgrids**
 
@@ -16,6 +14,7 @@
   <img src="https://img.shields.io/badge/Python-3.14%20reference-3776AB?logo=python&logoColor=white" alt="Python 3.14 reference environment" />
   <img src="https://img.shields.io/badge/Optimisation-SciPy%20HiGHS-0F766E" alt="SciPy HiGHS" />
   <img src="https://img.shields.io/badge/System-PV%20%7C%20Battery%20%7C%20H%E2%82%82%20%7C%20Diesel-B7791F" alt="PV battery hydrogen diesel" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT licence" /></a>
   <img src="https://img.shields.io/badge/Status-Research%20prototype-64748B" alt="Research prototype" />
 </p>
 
@@ -205,14 +204,14 @@ publication/tables/            Original publication-generator CSVs, not all nine
 FROZEN_SHA256.json             Archived evidence hash manifest
 SCIENTIFIC_SOURCE_SHA256.json  Original scientific source hash manifest
 requirements*.txt              Dependency specifications
-LICENSE                        Rights-clearance notice; not an open-source grant
+LICENSE                        MIT licence for original research software
 ```
 
-**Important distinction:** the `publication/tables/` CSV generator predates the complete revised nine-table manuscript. Its existing CSVs must **not** be presented as a full mirror of the latest nine manuscript tables. The original archival evidence and subsequent revision evidence are separate sets. The manuscript PDF is not automatically updated by the original publication pipeline.
+The [revised manuscript table map](publication/REVISED_TABLE_EVIDENCE.md) identifies the authoritative records for Tables 4–9 and explains differences from the original CSV exports.
 
 ## Evidence map
 
-Use the files at the **exact Git commit or GitHub Release tag** you cite. The paths below are intended as a research evidence index; a link works only when that file is committed in the selected version. Some generated `results/` paths may be ignored by Git by default, so verify that required revision-evidence files are **tracked**, rather than assuming that local outputs are present in a public clone.
+Use the paths below at the exact Git commit or release tag you cite.
 
 | Research claim | Supporting file(s) |
 |---|---|
@@ -233,7 +232,7 @@ Use the files at the **exact Git commit or GitHub Release tag** you cite. The pa
 
 ### Requirements
 
-- The frozen Windows reference run used **Python 3.14** (historical patch version requires reconciliation), **NumPy 2.4.2** and **SciPy 1.17.1**. Use `requirements-win314-reference.txt` to inspect the archived reference package versions. Solver behavior can vary with platforms, package versions, tolerances and installed libraries.
+- The [Windows reference requirements](requirements-win314-reference.txt) record Python 3.14.0, NumPy 2.4.2 and SciPy 1.17.1 for the frozen baseline. The [Stage 5 summary](results/revision_validation/stage5/summary.json) records Python 3.14.7 for the later revision run. Fresh solver results can vary with platform, dependencies and tolerances.
 - `requirements.txt` lists general core dependencies for the baseline verification and plotting. `openpyxl` is included in the general requirements for re-extracting the Norwegian `.xlsx` workbook with `stage4_data.py`. Its historical reference version is not established.
 - Independent measured datasets must be obtained according to their source providers' conditions and placed at the paths required by the corresponding drivers (see the driver configuration). **Do not assume upstream datasets are distributed in this GitHub repository.**
 
@@ -255,17 +254,22 @@ Verification checks the **12 frozen evidence files** and **85 original scientifi
 .\.venv\Scripts\python.exe scripts\pipeline.py publish --source frozen
 ```
 
-**Caution:** this pipeline regenerates **original** publication tables and plots; it is not the generator for every newly revised table. For the final manuscript, use the accompanying revision evidence and manually reconciled LaTeX source. This command writes generated outputs and should be run on a working copy, **not** against an immutable archival snapshot.
+**Caution:** this pipeline regenerates **original** publication tables and plots; it is not the generator for every newly revised table. For the revised tables, use the linked table evidence map. This command writes generated outputs and should be run on a working copy, **not** against an immutable archival snapshot.
 
-### 3. Run available regression tests without rewriting the archives
+### 3. Run the public regression suite
+
+From the repository root:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests\original24\test_model_mismatch_pilot.py -q
-.\.venv\Scripts\python.exe -m pytest tests\original24\test_model_mismatch_validation.py -q
-.\.venv\Scripts\python.exe -m pytest tests\original24\test_stage4_validation.py tests\original24\test_stage5_campaign.py -q
+.\.venv\Scripts\python.exe -m pytest tests/original24 -q -rs
 ```
 
-Some historical tests require original developer fixtures or environment assumptions; report any failures rather than silently altering frozen scientific artifacts. These commands **have not been newly executed as part of the README revision**.
+Historical checks skip only when a named prerequisite is absent. Use authentic files supplied through the maintainer or historical project archive, subject to the original access and redistribution terms.
+
+| Checks | External prerequisites |
+|---|---|
+| Gate 1 trajectory (rule, MPC and risk MPC), Gate 1 replay causality, Gate 2 resource screening | `data/processed/community_load_30min.csv` and `data/processed/pvgis_meteo_30min.csv` as specified in [the historical configuration](configs/paper.yaml). |
+| Gate 3 closure phase A read-only audit | Original `G0_Research_Specification.md` at the repository root. |
 
 ### 4. Optional new experimental runs — separate output only
 
@@ -275,12 +279,15 @@ The original two-campaign runner is exposed through:
 .\.venv\Scripts\python.exe scripts\pipeline.py reproduce
 ```
 
-The separate revision drivers include:
+Download the two measured inputs listed in [third-party notices](THIRD_PARTY_NOTICES.md) before running Stage 4 data extraction or the measured January case. Stage 5 uses the archived dated demand extract and manifest as inputs. Copy these two files into a new output directory before starting the driver.
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.experiments.model_mismatch_validation --baseline-smoke --out runs\new_mismatch_smoke
-.\.venv\Scripts\python.exe -m src.experiments.stage4_data --out runs\new_measured_extract
-.\.venv\Scripts\python.exe -m src.experiments.stage4_validation witness --out runs\new_fc_witness
+.\.venv\Scripts\python.exe -m src.experiments.model_mismatch_pilot --manifest results/revision_validation/model_mismatch_pilot/manifest.json --out runs\new_mismatch_pilot
+.\.venv\Scripts\python.exe -m src.experiments.stage4_data --out runs\new_stage4
+.\.venv\Scripts\python.exe -m src.experiments.stage4_validation witness --out runs\new_stage4
+.\.venv\Scripts\python.exe -m src.experiments.stage4_validation measured --out runs\new_stage4
+New-Item -ItemType Directory -Path runs\new_stage5
+Copy-Item -Path results\revision_validation\stage5\manifest.json, results\revision_validation\stage5\measured_inputs.json -Destination runs\new_stage5
 .\.venv\Scripts\python.exe -m src.experiments.stage5_campaign --out runs\new_stage5
 ```
 
@@ -288,16 +295,9 @@ The data-extraction driver may require `openpyxl`; full campaigns can be computa
 
 ## Data provenance and licensing
 
-| Data source | Use in study | Citation and restrictions |
-|---|---|---|
-| **Alaska Energy Data Gateway** | 2019 Shageluk monthly electricity sales, reconstructed into assumed hourly demand | [Data portal](https://akenergygateway.alaska.edu/explore/data/public_monthly_sales); retain third-party attribution and assess redistribution permission |
-| **NREL NSRDB** | 2019 weather/irradiance for modelled PV output | [NSRDB](https://nsrdb.nrel.gov/); consult provider terms before mirroring raw input files |
-| **HY2RES pilot measurements** | Separately qualified electrolyser NL-domain flow relation | [Original dataset DOI](https://doi.org/10.5281/zenodo.15166733); dataset credit and licensing remain with its provider |
-| **Norwegian Energy Community Dataset, v3** | Residential measured demand, January case and dated sensitivity inputs | [Original dataset DOI](https://doi.org/10.5281/zenodo.18018656); dataset credit and licensing remain with its provider |
+The [MIT licence](LICENSE) applies to the original research software and other original materials covered by the grant. The [third-party notices](THIRD_PARTY_NOTICES.md) identify source terms, credit and download instructions for external datasets and derived records.
 
-The pilot and Norwegian datasets come from **different installations/data sources** and **do not constitute a co-located operating PV–battery–hydrogen–diesel system**. They should not be represented as project-owned datasets or redistributed without permission.
-
-**Rights:** the `LICENSE` file is described here as a **rights-clearance notice**, not an OSI-approved open-source licence. The source is visible for research scrutiny subject to applicable law and rights-holder permission; no commercial or redistribution rights are granted by the notice. Resolve contributor/institutional ownership and third-party redistribution terms **before** treating publication on GitHub as permission to reuse the materials. Existing published GitHub visibility does not cure this issue.
+The pilot and Norwegian measurements come from separate installations. The study uses them for component and demand assessment under the limits described below.
 
 ## Limitations and responsible interpretation
 
@@ -318,15 +318,9 @@ The pilot and Norwegian datasets come from **different installations/data source
 
 When referring to computational evidence, cite a **specific commit hash** or a **GitHub Release tag** rather than a changing branch. If a stable release is available, prefer its tag and link to its release page. After Zenodo archives an approved release, cite its version-specific DOI for the exact computational evidence. Until then, cite the GitHub tag or commit.
 
-**Suggested software citation (complete the version and date before submission):**
+> Ogabi, A., Short, M., Aggarwal, G., and Pillai, G. *Hydrogen Microgrid EMS: Execution-Aware Dispatch and Validation*. Cite the specific Git commit or archived version. See [CITATION.cff](CITATION.cff).
 
-> Ogabi, A., Short, M., Aggarwal, G., and Pillai, G. *Hydrogen Microgrid EMS: Execution-Aware Dispatch and Validation*. Research software and supporting computational evidence. GitHub, version `[tag or commit]`, `[year]`. https://github.com/ogatech4real/hybrid_microgrid_ems
-
-Use contributor names in the software citation only after confirming the repository metadata and attribution with the contributors. For the manuscript, cite the paper's final journal bibliographic details only once those details exist.
-
-**Important data distinction:** The HY2RES and Norwegian dataset DOIs listed above identify **third-party source datasets**, not this repository, its code or a software release. No project software DOI is asserted until the Zenodo archive is published.
-
-**Before fixing a submission version:** confirm contributor and institutional rights, ensure the evidence-map paths are tracked, check the 12 archived evidence-file and 85 scientific source-file hashes, record the selected Git commit, and optionally create a GitHub Release tag. Do not bundle `.git/`, caches, credentials or unreviewed third-party datasets.
+For the planned 1.0.0 archive, enable the repository in Zenodo and create the approved GitHub Release from the verified commit with tag `1.0.0`. Zenodo reads [`.zenodo.json`](.zenodo.json) and uses the release tag for the version. Check the imported files and metadata, including the third-party notices, and cite the version DOI once issued. See [Zenodo's GitHub archival instructions](https://help.zenodo.org/docs/vcs/github/).
 
 ## Contact and acknowledgements
 
@@ -334,4 +328,4 @@ Use contributor names in the software citation only after confirming the reposit
 
 **Correspondence:** [hello@adewaleogabi.info](mailto:hello@adewaleogabi.info) · [GitHub Issues](https://github.com/ogatech4real/hybrid_microgrid_ems/issues)
 
-All quantitative conclusions are limited to the stated data and experiments. The authors should review and approve the scientific release, rights and metadata statements, and final reproducibility package before creating a public GitHub release.
+All quantitative conclusions are limited to the stated data and experiments.
